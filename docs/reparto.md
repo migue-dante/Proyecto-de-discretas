@@ -1,71 +1,31 @@
-# Propuesta de reparto de módulos
+# Propuesta de reparto (3 integrantes)
 
-> Es una propuesta para discutir en el grupo. Cuando se acuerde, escriban el
-> nombre de cada responsable en la tabla y en el comentario de su `.h`.
+> Propuesta para discutir. Cuando la acuerden, escriban los nombres en la tabla final.
 
-## Módulos y alcance sugerido
+El enunciado pide un **informe** (4.0 puntos) y una **simulación** (1.0 punto).
+Cada persona toma una parte del informe **y** la parte del programa que
+corresponde a lo que modeló, así el código y la teoría quedan coherentes.
 
-El alcance definitivo depende del enunciado del profesor; esto es lo que
-normalmente se pide en cada tema.
+| | Persona A: Conjuntos y datos | Persona B: Relaciones, funciones e integridad | Persona C: Lógica y reservas |
+|---|---|---|---|
+| **Informe** | Conjuntos y elementos (0.5) · Propiedades de los conjuntos (0.5) · Ejemplo con datos (0.6) | Relaciones y funciones (0.5) · Reglas de integridad (0.7) | Propiedades en lógica de primer orden (0.7) · Conclusiones |
+| **Programa** | `src/entidades/`: usuarios, categorías, alojamientos; cargar `datos/` | `src/reglas/`: alojamiento con un solo anfitrión y una sola categoría, publicación duplicada | `src/reglas/` y `main.cpp`: crear reservas, estados (pendiente, completada, cancelada), rechazar reservar el propio alojamiento |
+| **Puntos del informe** | 1.6 | 1.2 | 0.7 + conclusiones |
 
-| # | Módulo | Carpeta | Qué podría incluir | Carga |
-|---|---|---|---|---|
-| 1 | Conjuntos | `src/conjuntos` | Leer conjuntos, pertenencia, unión, intersección, diferencia, diferencia simétrica, complemento, subconjunto, conjunto potencia, producto cartesiano | Media |
-| 2 | Relaciones | `src/relaciones` | Relación como conjunto de pares, matriz de relación, reflexiva, simétrica, antisimétrica, transitiva, equivalencia, orden parcial, clausuras | Alta |
-| 3 | Proposiciones | `src/proposiciones` | Conectivos (¬, ∧, ∨, →, ↔), tabla de verdad, tautología / contradicción / contingencia, equivalencia lógica | Alta |
-| 4 | Predicados | `src/predicados` | Predicados sobre un dominio finito, cuantificadores ∀ y ∃, negación de cuantificadores | Media |
-| 5 | Funciones | `src/funciones` | Verificar si una relación es función, dominio y rango, inyectiva, sobreyectiva, biyectiva, inversa, composición | Media |
-| – | Integración | `src/main.cpp`, README | Menú principal, revisar PRs, que todo compile junto, informe final | Baja–media |
+Entre los tres: redacción y notación (0.5), revisión cruzada de los PR y prueba final del menú.
+C tiene menos puntos del informe porque arma el menú y une el programa.
 
-**Dependencias:** Relaciones y Funciones se apoyan en el producto cartesiano y
-en los pares ordenados de Conjuntos. Predicados puede reutilizar la evaluación
-de expresiones de Proposiciones. Conviene que Conjuntos defina primero sus
-tipos básicos (por ejemplo `using Conjunto = std::set<int>;`) para que los
-demás los usen.
+## Dependencias y orden
 
-## Reparto según el tamaño del grupo
+1. **A** define primero cómo se representan los conjuntos y entidades (IDs, atributos) y los sube a `main`, aunque sea básico. Los demás lo usan.
+2. **B** y **C** escriben sus reglas sobre esas entidades. Las fórmulas de C (informe) y las validaciones de B y C (código) deben decir lo mismo.
+3. **A** prepara los datos del ejemplo (6 huéspedes, 3 anfitriones, 4 alojamientos, reservas válidas, rechazadas y conflictos). Sirven para el informe y para probar el programa.
+4. Al final: unir el informe, exportar a PDF y probar el programa completo con los datos.
 
-### 3 personas
-| Persona | Módulos |
+## Responsables
+
+| Parte | Responsable |
 |---|---|
-| A | Conjuntos + Funciones |
-| B | Relaciones |
-| C | Proposiciones + Predicados |
-
-La integración la asume quien termine primero (o A, porque Conjuntos es la base).
-
-### 4 personas
-| Persona | Módulos |
-|---|---|
-| A | Conjuntos + integración |
-| B | Relaciones |
-| C | Proposiciones + Predicados |
-| D | Funciones |
-
-### 5 personas
-| Persona | Módulo |
-|---|---|
-| A | Conjuntos + integración |
-| B | Relaciones |
-| C | Proposiciones |
-| D | Predicados |
-| E | Funciones |
-
-## Orden sugerido
-
-1. **Primero:** Conjuntos define sus tipos básicos y los sube a `main` (aunque
-   las operaciones no estén terminadas) para que Relaciones y Funciones puedan
-   arrancar.
-2. **En paralelo:** cada uno avanza su módulo en su propia rama.
-3. **Al final:** integración, pruebas del menú completo e informe.
-
-## Responsables (llenar cuando se acuerde)
-
-| Módulo | Responsable |
-|---|---|
-| Conjuntos | |
-| Relaciones | |
-| Proposiciones | |
-| Predicados | |
-| Funciones | |
-| Integración | |
+| A: Conjuntos y datos | |
+| B: Relaciones, funciones e integridad | |
+| C: Lógica y reservas | |

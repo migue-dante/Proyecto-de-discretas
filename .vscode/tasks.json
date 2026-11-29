@@ -8,13 +8,8 @@
       "args": [
         "-std=c++17", "-Wall", "-Wextra",
         "-Isrc",
-        "src/main.cpp",
-        "src/conjuntos/conjuntos.cpp",
-        "src/relaciones/relaciones.cpp",
-        "src/proposiciones/proposiciones.cpp",
-        "src/predicados/predicados.cpp",
-        "src/funciones/funciones.cpp",
-        "-o", "${workspaceFolder}/discretas"
+        "src/*.cpp", "src/*/*.cpp",
+        "-o", "${workspaceFolder}/airbnb"
       ],
       "options": { "cwd": "${workspaceFolder}" },
       "group": { "kind": "build", "isDefault": true },

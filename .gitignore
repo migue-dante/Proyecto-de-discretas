@@ -5,7 +5,7 @@ build/
 *.obj
 *.out
 a.out
-discretas
+airbnb
 
 # Editores / sistema
 .DS_Store

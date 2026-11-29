@@ -1,97 +1,83 @@
-# Proyecto final de Matemáticas Discretas I
+# Proyecto final de Matemáticas Discretas I: modelo de Airbnb
 
-Programa en C++ que trabaja los temas del curso: **conjuntos, relaciones,
-proposiciones, predicados y funciones**. Cada tema es un módulo independiente
-y el programa principal muestra un menú para entrar a cada uno.
+Modelamos formalmente un sistema de publicación y reserva de alojamientos
+inspirado en Airbnb usando **conjuntos, relaciones, funciones y lógica de
+primer orden**, y lo acompañamos con una **simulación en C++** para
+interactuar con el sistema.
 
-## Estructura del repositorio
+La entrega tiene dos partes:
+
+1. **Informe en PDF** con el modelo matemático, el ejemplo con datos y las conclusiones (carpeta [`informe/`](informe/)).
+2. **Programa** que simula el sistema (carpeta [`src/`](src/)), con los datos de ejemplo en [`datos/`](datos/).
+
+## Estructura
 
 ```
 .
+├── informe/          # Informe (LaTeX o el archivo que exporten a PDF)
+├── datos/            # Datos del ejemplo del modelo (usuarios, alojamientos, reservas)
 ├── src/
-│   ├── main.cpp                  # Menú principal (llama a cada módulo)
-│   ├── conjuntos/                # Módulo 1: conjuntos
-│   │   ├── conjuntos.h
-│   │   └── conjuntos.cpp
-│   ├── relaciones/               # Módulo 2: relaciones
-│   ├── proposiciones/            # Módulo 3: lógica proposicional
-│   ├── predicados/               # Módulo 4: lógica de predicados
-│   └── funciones/                # Módulo 5: funciones
-├── docs/
-│   └── reparto.md                # Propuesta de reparto de módulos
-└── .vscode/tasks.json            # Tarea para compilar con Ctrl+Shift+B
+│   ├── entidades/    # Usuarios, categorías, alojamientos, reservas
+│   ├── reglas/       # Validaciones (propiedades lógicas y reglas de integridad)
+│   └── main.cpp      # Menú de la simulación
+├── docs/reparto.md   # Quién hace qué
+└── .vscode/          # Tarea de compilación (Ctrl+Shift+B)
 ```
 
-Reglas sencillas para no pisarnos:
+## Normas del enunciado que afectan el código
 
-- Cada módulo vive en su carpeta y dentro de su propio `namespace`
-  (por ejemplo `conjuntos::union_(...)`).
-- Cada módulo expone una función `menu()` en su `.h`; `main.cpp` solo la llama.
-- Si necesitas algo de otro módulo, inclúyelo con su ruta
-  (`#include "conjuntos/conjuntos.h"`) y avísale al responsable.
-- `main.cpp` lo toca una sola persona (el integrador) para evitar conflictos.
+- Máximo **tres** integrantes.
+- **Todos** los archivos llevan este encabezado:
+
+  ```cpp
+  // Integrante1: PrimerNombre SegundoApellido – código1
+  // Integrante2: PrimerNombre SegundoApellido – código2
+  // Integrante3: PrimerNombre SegundoApellido – código3
+  // Docente: Luis Germán Toro Pareja
+  // Número de grupo:
+  // Proyecto Final
+  ```
+
+- Cada función con sus comentarios.
+- No se permite copiar código de Internet, de IA (ChatGPT, Claude, etc.) ni de compañeros.
+- No se permiten librerías que resuelvan el ejercicio completo.
 
 ## Cómo compilar y ejecutar
 
-Se necesita `g++` con soporte de C++17 (MinGW en Windows, o `g++` en Linux/Mac).
+Se necesita `g++` con C++17 (MinGW en Windows, o `g++` en Linux/Mac).
 
-### Desde VS Code
+- **VS Code:** abre la carpeta del repo y presiona **Ctrl+Shift+B**.
+- **Terminal**, desde la raíz del repo:
 
-1. Abre la carpeta del repositorio en VS Code.
-2. Presiona **Ctrl+Shift+B** (tarea "Compilar proyecto").
-3. Ejecuta en la terminal integrada:
-   - Windows: `.\discretas.exe`
-   - Linux/Mac: `./discretas`
+  ```bash
+  g++ -std=c++17 -Wall -Wextra -Isrc src/*.cpp src/*/*.cpp -o airbnb
+  ```
 
-### Desde la terminal
-
-Desde la raíz del repositorio (funciona igual en PowerShell, CMD y bash):
-
-```bash
-g++ -std=c++17 -Wall -Wextra -Isrc src/main.cpp src/conjuntos/conjuntos.cpp src/relaciones/relaciones.cpp src/proposiciones/proposiciones.cpp src/predicados/predicados.cpp src/funciones/funciones.cpp -o discretas
-```
-
-Si agregas un archivo `.cpp` nuevo, súmalo a ese comando **y** a
-`.vscode/tasks.json`.
+Luego ejecuta `.\airbnb.exe` (Windows) o `./airbnb` (Linux/Mac).
 
 ## Cómo trabajamos con Git
 
-### Ramas
-
-- `main`: siempre compila. **Nadie sube directo a `main`.**
-- Una rama por tarea, con este formato:
+- `main` siempre compila. **Nadie sube directo a `main`.**
+- Una rama por tarea, en minúsculas y con guiones:
 
 | Tipo | Formato | Ejemplo |
 |---|---|---|
-| Funcionalidad nueva | `feature/<modulo>-<descripcion>` | `feature/conjuntos-union` |
-| Corrección | `fix/<modulo>-<descripcion>` | `fix/relaciones-transitiva` |
-| Documentación | `docs/<descripcion>` | `docs/manual-usuario` |
-
-Todo en minúsculas, sin tildes ni espacios (usa guiones).
-
-### Flujo de trabajo
+| Código | `feature/<parte>-<descripcion>` | `feature/reglas-reserva-propia` |
+| Corrección | `fix/<parte>-<descripcion>` | `fix/entidades-precio` |
+| Informe | `informe/<seccion>` | `informe/formulas-logicas` |
 
 ```bash
 git checkout main
-git pull                                  # trae lo último
-git checkout -b feature/conjuntos-union   # crea tu rama
-# ... programas, compilas y pruebas ...
-git add src/conjuntos
-git commit -m "conjuntos: agrega union e interseccion"
-git push -u origin feature/conjuntos-union
+git pull
+git checkout -b feature/entidades-usuarios
+# ... trabajas, compilas, pruebas ...
+git add .
+git commit -m "entidades: agrega registro de usuarios"
+git push -u origin feature/entidades-usuarios
 ```
 
-Luego abre un **Pull Request** hacia `main` en GitHub. Antes de pedir que lo
-unan, revisa que:
+Luego abre un **Pull Request** hacia `main` y pide que otro integrante lo revise antes de unirlo.
 
-1. El proyecto compila sin errores con el comando de arriba.
-2. Probaste tu opción desde el menú.
-3. Otra persona del equipo lo revisó.
+## Reparto
 
-### Mensajes de commit
-
-Empieza con el módulo y di qué hiciste: `relaciones: verifica si es reflexiva`.
-
-## Reparto del trabajo
-
-La propuesta está en [`docs/reparto.md`](docs/reparto.md).
+Ver [`docs/reparto.md`](docs/reparto.md).

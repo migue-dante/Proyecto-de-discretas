@@ -62,18 +62,17 @@ Todos: redacción y notación (0.5), revisar el trabajo de los otros y
 preparar la sustentación. **Cada uno debe poder explicar las partes de los
 demás**, porque el profesor puede preguntarle a cualquiera.
 
-## 4. Fases
+## 4. Fases (entrega: 10 de diciembre)
 
-| Fase | Tiempo aprox. | Qué se hace | Entregable |
+La meta es tener todo listo el **5 de diciembre** y usar el resto solo para pulir.
+
+| Fechas | Fase | Qué se hace | Entregable |
 |---|---|---|---|
-| 0. Arranque | 1–2 días | Acordar reparto, ponerse de acuerdo en la notación (nombres de conjuntos y funciones), confirmar con el profe fecha de entrega y si se pueden usar `set`/`map` | Tabla de responsables llena |
-| 1. Modelo | ~1 semana | Cada uno escribe su sección del informe en borrador. Reunión al final para revisar que todo use la misma notación | Borrador del informe (secciones 1–5) |
-| 2. Datos | 2–3 días | A arma las tablas (6 huéspedes, 3 anfitriones, 4 alojamientos, reservas buenas, rechazadas y conflictos). B y C revisan que cada rechazo viole una regla escrita | Tablas del ejemplo + archivo en `datos/` |
-| 3. Simulación | ~1 semana | Programar las entidades, luego las reglas, luego el menú. Cada regla del informe se vuelve una validación | Programa que corre los casos del ejemplo |
-| 4. Cierre | 2–3 días | Conclusiones, unir el informe, exportar a PDF, probar todo, ensayar la sustentación | PDF + código en el campus |
-
-Orden importante: **el modelo va antes del código.** Si el código se escribe
-primero, después cuesta justificar en el informe por qué funciona así.
+| 29–30 nov | Arranque | Acordar reparto y notación (nombres de conjuntos y funciones). Confirmar con el profe si se pueden usar `set`/`map` | Tabla de responsables llena |
+| 1–3 dic | Modelo | Cada uno escribe su sección del informe en borrador. Al final, revisar que todos usen la misma notación | Borrador del informe (secciones 1–5) |
+| 3–5 dic | Datos y simulación (en paralelo) | A arma las tablas del ejemplo; B y C programan reglas y reservas sobre las entidades de A | Datos en `datos/` + programa que corre los casos del ejemplo |
+| 6–9 dic | Pulir | Conclusiones, unir el informe, exportar a PDF, probar todo y ensayar la sustentación | PDF y código finales |
+| 10 dic | Entrega | Subir al campus virtual | ✔ |
 
 ## 5. Buenas prácticas
 

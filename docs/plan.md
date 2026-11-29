@@ -56,7 +56,7 @@ inyectiva, sobreyectiva o biyectiva):
 | Informe | Conjuntos y elementos (0.5), propiedades (0.5), ejemplo con datos (0.6) | Relaciones y funciones (0.5), reglas de integridad (0.7) | Fórmulas lógicas (0.7), conclusiones |
 | Simulación | Entidades y carga de datos | Validaciones de publicación | Reservas, estados y menú |
 | Repasar | Conjuntos, comprensión/extensión, subconjuntos, operaciones, producto cartesiano | Relaciones y propiedades, matrices, equivalencia, funciones e inyectividad | Lógica proposicional y de predicados, cuantificadores, negación, equivalencias |
-| Material | *Clase Conjuntos.pdf*, *conjunto clase 15 octubre.pdf*, los `.py` de conjuntos, Rosen cap. 2 | *Relaciones1/2.pdf*, *Funciones_1*, *Función piso, techo y compuesta*, Rosen caps. 2 y 7 | *Clase1.pdf* (proposicional), *Clase2.pdf* (predicados), *Prenexa, Skolem.pdf*, notebook de predicados, Rosen cap. 1 |
+| Material | *Clase Conjuntos.pdf*, *conjunto clase 15 octubre.pdf*, los `.py` de conjuntos, Rosen (conjuntos) | *Relaciones1/2.pdf*, *Funciones_1*, *Función piso, techo y compuesta*, Rosen (relaciones y funciones) | *Clase1.pdf* (proposicional), *Clase2.pdf* (predicados), *Prenexa, Skolem.pdf*, notebook de predicados, Rosen (lógica) |
 
 Todos: redacción y notación (0.5), revisar el trabajo de los otros y
 preparar la sustentación. **Cada uno debe poder explicar las partes de los

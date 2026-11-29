@@ -64,18 +64,18 @@ Luego ejecuta `.\airbnb.exe` (Windows) o `./airbnb` (Linux/Mac).
 
 | Tipo | Formato | Ejemplo |
 |---|---|---|
-| Código | `feature/<parte>-<descripcion>` | `feature/reglas-reserva-propia` |
-| Corrección | `fix/<parte>-<descripcion>` | `fix/entidades-precio` |
+| Código | `feature/<parte>-<descripcion>` | `feature/reglas-no-auto-reserva` |
+| Corrección | `fix/<parte>-<descripcion>` | `fix/dominio-precio` |
 | Informe | `informe/<seccion>` | `informe/formulas-logicas` |
 
 ```bash
 git checkout main
 git pull
-git checkout -b feature/entidades-usuarios
+git checkout -b feature/dominio-usuarios
 # ... trabajas, compilas, pruebas ...
 git add .
-git commit -m "entidades: agrega registro de usuarios"
-git push -u origin feature/entidades-usuarios
+git commit -m "dominio: agrega registro de usuarios"
+git push -u origin feature/dominio-usuarios
 ```
 
 Luego abre un **Pull Request** hacia `main` y pide que otro integrante lo revise antes de unirlo.

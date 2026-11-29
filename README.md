@@ -15,12 +15,13 @@ La entrega tiene dos partes:
 ```
 .
 ├── informe/          # Informe (LaTeX o el archivo que exporten a PDF)
-├── datos/            # Datos del ejemplo del modelo (usuarios, alojamientos, reservas)
+├── datos/            # Datos del ejemplo del modelo
 ├── src/
-│   ├── entidades/    # Usuarios, categorías, alojamientos, reservas
-│   ├── reglas/       # Validaciones (propiedades lógicas y reglas de integridad)
-│   └── main.cpp      # Menú de la simulación
-├── docs/reparto.md   # Quién hace qué
+│   ├── dominio/      # Entidad, Usuario, Categoria, Alojamiento, Reserva
+│   ├── app/          # Resultado, Plataforma (operaciones y reglas), DatosEjemplo, Menu
+│   ├── discretas/    # Conjunto, Relacion, Funcion (nivel b)
+│   └── main.cpp      # Crea el menú y lo ejecuta
+├── docs/plan.md      # Plan, reparto y cronograma
 └── .vscode/          # Tarea de compilación (Ctrl+Shift+B)
 ```
 
@@ -39,6 +40,7 @@ La entrega tiene dos partes:
   ```
 
 - Cada función con sus comentarios.
+- Sin `new` ni `delete`.
 - Se puede usar IA como apoyo (el profesor lo permite), pero **cada integrante debe poder sustentar y explicar** todo el código que entregue. No se permite copiar código de compañeros ni de otros grupos.
 - No se permiten librerías que resuelvan el ejercicio completo.
 
@@ -80,4 +82,4 @@ Luego abre un **Pull Request** hacia `main` y pide que otro integrante lo revise
 
 ## Reparto
 
-Ver [`docs/reparto.md`](docs/reparto.md).
+Ver [`docs/plan.md`](docs/plan.md).

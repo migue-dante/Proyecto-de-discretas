@@ -1,94 +1,128 @@
 # Plan del proyecto final (modelo de Airbnb)
 
-## 1. La idea en una frase
+> Resumen del plan del equipo. La versión completa, con analogías y todas las
+> preguntas para la sustentación, está en el documento compartido del grupo.
 
-Primero se **modela** el sistema con matemáticas (conjuntos, relaciones,
-funciones y lógica) y después se **programa** ese mismo modelo. El programa
-no es un proyecto aparte: cada regla del código debe ser una fórmula del
-informe. Así el informe y la simulación se defienden juntos en la sustentación.
+## 1. La idea
 
-```
-Modelo matemático (informe)  ──►  Datos de ejemplo  ──►  Simulación (código)
-   conjuntos, funciones,             6 huéspedes,           cada fórmula se
-   fórmulas, reglas                  3 anfitriones, ...     vuelve una validación
-```
+El proyecto es sobre todo un **informe** (4.0 de 5.0) que modela Airbnb con
+conjuntos, relaciones, funciones y lógica de primer orden. El **programa en
+C++** (1.0) es la maqueta de ese informe: cada fórmula del informe se vuelve
+una comprobación del código, con el mismo nombre y número.
 
-## 2. Cómo se ve el modelo (borrador para discutir)
+Analogía: el informe es el plano de la casa y el programa es la maqueta. Primero
+el plano, después la maqueta, y los dos usan los mismos nombres.
 
-**Conjuntos:** U (usuarios), H (anfitriones), A (alojamientos), C (categorías),
-R (reservas), E = {pendiente, completada, cancelada} (estados).
-
-- H ⊆ U, definido por comprensión: H = { u ∈ U | ∃a ∈ A, anfitrion(a) = u }.
-- Huéspedes: los usuarios que aparecen en alguna reserva.
-
-**Funciones** (para cada una hay que decir dominio, codominio y si es
-inyectiva, sobreyectiva o biyectiva):
-
-- anfitrion: A → H (cada alojamiento tiene exactamente un anfitrión).
-- categoria: A → C (exactamente una categoría).
-- precio: A → ℝ⁺.
-- huesped: R → U, alojamiento: R → A, estado: R → E.
-
-**Relaciones:**
-
-- Publica ⊆ H × A, Reserva ⊆ U × A. Se analiza qué propiedades tienen
-  (reflexiva, simétrica, transitiva…) y se representan con matriz o grafo.
-- "Mismo anfitrión" sobre A es una **relación de equivalencia**; sus clases
-  agrupan los alojamientos de cada anfitrión. Lo mismo con "misma categoría".
-  Esto conecta directo con *Relaciones2.pdf*.
-
-**Fórmulas en lógica de primer orden** (ejemplos):
-
-- Todo alojamiento tiene un anfitrión registrado: ∀a ∈ A ∃h ∈ H (anfitrion(a) = h).
-- Nadie reserva su propio alojamiento: ∀r ∈ R (huesped(r) ≠ anfitrion(alojamiento(r))).
-- Sus negaciones, para describir los casos rechazados.
-
-**Reglas de integridad** (ejemplos):
-
-- No hay dos alojamientos del mismo anfitrión con igual precio y descripción.
-- Un alojamiento no tiene dos reservas activas en la misma fecha.
-- Toda reserva apunta a un usuario y un alojamiento que existen.
-
-## 3. Reparto entre 3 integrantes
-
-| | A: Conjuntos y datos | B: Relaciones, funciones e integridad | C: Lógica y reservas |
+| # | Criterio | Pts | Quién |
 |---|---|---|---|
-| Informe | Conjuntos y elementos (0.5), propiedades (0.5), ejemplo con datos (0.6) | Relaciones y funciones (0.5), reglas de integridad (0.7) | Fórmulas lógicas (0.7), conclusiones |
-| Simulación | Entidades y carga de datos | Validaciones de publicación | Reservas, estados y menú |
-| Repasar | Conjuntos, comprensión/extensión, subconjuntos, operaciones, producto cartesiano | Relaciones y propiedades, matrices, equivalencia, funciones e inyectividad | Lógica proposicional y de predicados, cuantificadores, negación, equivalencias |
-| Material | *Clase Conjuntos.pdf*, *conjunto clase 15 octubre.pdf*, los `.py` de conjuntos, Rosen (conjuntos) | *Relaciones1/2.pdf*, *Funciones_1*, *Función piso, techo y compuesta*, Rosen (relaciones y funciones) | *Clase1.pdf* (proposicional), *Clase2.pdf* (predicados), *Prenexa, Skolem.pdf*, notebook de predicados, Rosen (lógica) |
+| 1 | Conjuntos y sus elementos | 0.5 | Integrante 1 |
+| 2 | Propiedades de los conjuntos | 0.5 | Integrante 1 |
+| 3 | Relaciones y funciones | 0.5 | Integrante 1 |
+| 4 | Propiedades con fórmulas lógicas | 0.7 | Integrante 2 |
+| 5 | Reglas de integridad | 0.7 | Integrante 2 |
+| 6 | Ejemplo con datos y conflictos evitados | 0.6 | Integrante 3 |
+| 7 | Redacción, notación, PDF y conclusiones | 0.5 | Integrante 1 arma; los tres escriben |
+| 8 | Simulación | 1.0 | Los tres |
 
-Todos: redacción y notación (0.5), revisar el trabajo de los otros y
-preparar la sustentación. **Cada uno debe poder explicar las partes de los
-demás**, porque el profesor puede preguntarle a cualquiera.
+No entran: resolución, unificación, Skolem, prenexa, sucesiones, notación O ni demostraciones.
 
-## 4. Fases (entrega: 10 de diciembre)
+## 2. Reglas y decisiones
 
-La meta es tener todo listo el **5 de diciembre** y usar el resto solo para pulir.
+- Encabezado en todos los archivos (integrantes, docente, grupo, "Proyecto Final"), con `//`.
+- Comentario en cada función: qué hace, qué recibe, qué devuelve.
+- Sin `using namespace std`. Sin `new` ni `delete`.
+- Operaciones de conjuntos **a mano**; `std::vector`/`std::set` solo para guardar datos.
+- Propuesta **B por niveles**, solo (a) y (b). Las reglas son **métodos de Plataforma**.
+- IA permitida de palabra si se sustenta: pedir el permiso por escrito.
 
-| Fechas | Fase | Qué se hace | Entregable |
+## 3. Glosario
+
+**Conjuntos:** U usuarios · L alojamientos · C categorías · R reservas ·
+E = {pendiente, completada, cancelada} · F fechas.
+A (anfitriones) = {u ∈ U | ∃l ∈ L: anf(l) = u} · H (huéspedes) = {u ∈ U | ∃r ∈ R: hue(r) = u}.
+A y H se calculan, no se guardan.
+
+**Funciones (todas totales):** anf: L → U · cat: L → C · pre: L → ℕ⁺ · des: L → textos ·
+hue: R → U · alo: R → L · ane: R → U · est: R → E · id: U → identificadores (inyectiva).
+
+**Relaciones:** Publica ⊆ U × L · Reservó ⊆ U × L · la reserva como tupla en
+U × L × U × F × E · SeHospedóCon ⊆ U × U (irreflexiva por R3).
+
+## 4. Reglas
+
+| # | Regla | Fórmula | Método en Plataforma |
 |---|---|---|---|
-| 29–30 nov | Arranque | Acordar reparto y notación (nombres de conjuntos y funciones). Confirmar con el profe si se pueden usar `set`/`map` | Tabla de responsables llena |
-| 1–3 dic | Modelo | Cada uno escribe su sección del informe en borrador. Al final, revisar que todos usen la misma notación | Borrador del informe (secciones 1–5) |
-| 3–5 dic | Datos y simulación (en paralelo) | A arma las tablas del ejemplo; B y C programan reglas y reservas sobre las entidades de A | Datos en `datos/` + programa que corre los casos del ejemplo |
-| 6–9 dic | Pulir | Conclusiones, unir el informe, exportar a PDF, probar todo y ensayar la sustentación | PDF y código finales |
-| 10 dic | Entrega | Subir al campus virtual | ✔ |
+| R1 | Anfitrión registrado | ∀l ∈ L: anf(l) ∈ U | `verificarAnfitrionRegistrado()` |
+| R2 | Categoría única | ∀l ∈ L: cat(l) ∈ C | `verificarCategoriaUnica()` |
+| R3 | No auto-reserva | ∀r ∈ R: hue(r) ≠ ane(r) | `verificarNoAutoReserva()` |
+| R4 | Sin duplicados | ∀l₁, l₂ ∈ L: (anf(l₁) = anf(l₂) ∧ pre(l₁) = pre(l₂) ∧ des(l₁) = des(l₂)) → l₁ = l₂ | `verificarSinDuplicados()` |
+| R5 | Coherencia de la reserva | ∀r ∈ R: ane(r) = anf(alo(r)) | `verificarCoherenciaReserva()` |
 
-## 5. Buenas prácticas
+R1 usa ∈ y no ∃ porque, si anf es función de L en U, "∃u: anf(l) = u" siempre es
+verdadero. Lo que puede fallar es que el id del anfitrión no exista en U.
+Un rechazo es la negación: ¬∀x P(x) ≡ ∃x ¬P(x), y el programa muestra ese contraejemplo.
 
-- **Notación única:** un apartado al inicio del informe con todos los símbolos.
-  Lo hace A en la fase 0 y nadie inventa nombres nuevos sin avisar.
-- **Trazabilidad:** en el informe, numerar las reglas (R1, R2…) y en el código
-  poner el mismo número en el comentario de la función que la valida.
-- **Git:** una rama por tarea, PR a `main` y otro integrante revisa (ver README).
-- **Ejemplos que fallan:** cada regla debe tener al menos un caso del ejemplo
-  que la viola y el programa lo rechaza. Eso es lo que más se luce al sustentar.
-- **IA:** se permite como apoyo, pero solo se entrega lo que el equipo entienda
-  y pueda explicar.
+## 5. Diseño del programa
 
-## 6. Sobre el lenguaje
+- **Nivel (a), entregable por sí solo:** clases del dominio (`Entidad` base simple,
+  `Usuario`, `Categoria`, `Alojamiento`, `Reserva`, `enum class EstadoReserva`),
+  `Resultado`, `Plataforma` con las operaciones y R1…R5 escritas con `for`,
+  `DatosEjemplo`, `Menu` (única clase que usa `std::cin`/`std::cout`) y `main`.
+- **Nivel (b):** `Conjunto`, `Relacion` y `Funcion` (hereda de `Relacion`), más
+  vistas matemáticas en Plataforma (`anfitriones()`, `funcionAnfitrion()`,
+  `relacionSeHospedoCon()`…). Las reglas se reescriben con ellas.
+- Cada operación aplica el cambio, verifica las reglas y lo deshace si alguna falla.
 
-El enunciado acepta "Python o su lenguaje de preferencia" y los ejemplos del
-profe están en Python. C++ está bien y ya lo tienen configurado; solo tengan en
-cuenta que en Python los conjuntos y diccionarios son más directos
-(`set`, `dict`), y en C++ hay que usar `std::set` y `std::map` o hacerlos a mano.
+| Carpeta | Contenido | Nivel |
+|---|---|---|
+| `src/dominio/` | Entidad, Usuario, Categoria, Alojamiento, Reserva, EstadoReserva | a |
+| `src/app/` | Resultado, Plataforma (`Plataforma.cpp` y `PlataformaReglas.cpp`), DatosEjemplo, Menu | a |
+| `src/discretas/` | Conjunto, Relacion, Funcion | b |
+| `src/main.cpp` | Crea el Menu y lo ejecuta | a |
+
+## 6. Reparto
+
+| | Integrante 1: Conjuntos, relaciones y funciones | Integrante 2: Lógica y reglas | Integrante 3: Dominio, datos y menú |
+|---|---|---|---|
+| Informe | Criterios 1, 2, 3 y 7 (glosario y PDF en LaTeX) | Criterios 4 y 5 | Criterio 6 |
+| Código | `src/discretas/` (puede empezar ya) | `Resultado`, `PlataformaReglas.cpp`, vistas matemáticas | `src/dominio/`, `Plataforma.cpp`, DatosEjemplo, Menu, main |
+| Repasar | Conjuntos, relaciones y sus propiedades, funciones; clases, `const`, referencias, herencia | Predicados, cuantificadores, negación, implicación, composición e inyectividad; métodos en varios `.cpp` | Producto cartesiano y tuplas; herencia simple, constructores, `enum class`, composición, entrada con `std::getline` |
+| Material | *Clase Conjuntos*, *conjunto clase 15 octubre*, *Relaciones1/2*, *Funciones_1*, *Función piso, techo y compuesta* | *Clase1*, *Clase2*, notebook *logica_predicados_tarde* | Tablas 1 y 2 del anexo del enunciado |
+
+Antes de programar, los tres acuerdan los `.h` (nombres y firmas).
+Cada uno debe poder explicar las partes de los otros dos.
+
+| Integrante | Nombre |
+|---|---|
+| 1 | |
+| 2 | |
+| 3 | |
+
+## 7. Cronograma
+
+| Fechas | Qué |
+|---|---|
+| 29–30 nov | Glosario, reparto y `.h` acordados. Pedir permiso de IA por escrito y número de grupo |
+| 1–3 dic | Informe en borrador (secciones 1–5 y tablas). Empiezan Conjunto, dominio y Plataforma |
+| 3–5 dic | Relacion y Funcion, R1…R5, DatosEjemplo, Menu y main. Unir ramas a `main` |
+| **5 dic** | **Hito: nivel (a) corre el escenario y el informe está completo en borrador** |
+| 6–7 dic | Nivel (b). Si no va bien el 7, se queda en (a) |
+| 8–9 dic | Conclusiones, PDF, prueba cruzada y ensayo de la sustentación |
+| **10 dic** | **Entrega en el campus** |
+
+## 8. Escenario de prueba
+
+| # | Operación | Resultado | Regla |
+|---|---|---|---|
+| 1 | u1 publica un apartamento (c1, 180.000) | Aceptada: a1 | — |
+| 2 | u1 publica una cabaña (c2, 260.000) | Aceptada: a2 | — |
+| 3 | u3 publica un apartamento (c1, 150.000) | Aceptada: a3 | — |
+| 4 | u2 reserva a1 el 2026-03-14 | Aceptada: r1 | — |
+| 5 | u1 intenta reservar su cabaña a2 | Rechazada | R3 |
+| 6 | u1 publica de nuevo a1 (igual precio y descripción) | Rechazada | R4 |
+| 7 | u9 (no registrado) intenta publicar | Rechazada | R1 |
+| 8 | u4 reserva a3 el 2026-03-20 | Aceptada: r2 | — |
+| 9 | r1 pasa a completada | Aceptada | — |
+
+Falta un caso para R2 (categoría c9 inexistente). El ejemplo del informe debe
+tener al menos 6 huéspedes, 3 anfitriones y 4 alojamientos.

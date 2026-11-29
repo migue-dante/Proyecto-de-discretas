@@ -1,7 +1,8 @@
 # Código de la simulación (C++)
 
-Esta carpeta está vacía a propósito: **el código lo escribe el equipo**.
-El enunciado prohíbe copiar código de Internet, de IA o de compañeros.
+Esta carpeta está vacía por ahora: el código se escribirá más adelante.
+Se puede usar IA como apoyo, pero todo el equipo debe poder **sustentar y
+explicar** cada parte del código ante el profesor.
 
 Organización sugerida:
 

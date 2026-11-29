@@ -39,7 +39,7 @@ La entrega tiene dos partes:
   ```
 
 - Cada función con sus comentarios.
-- No se permite copiar código de Internet, de IA (ChatGPT, Claude, etc.) ni de compañeros.
+- Se puede usar IA como apoyo (el profesor lo permite), pero **cada integrante debe poder sustentar y explicar** todo el código que entregue. No se permite copiar código de compañeros ni de otros grupos.
 - No se permiten librerías que resuelvan el ejercicio completo.
 
 ## Cómo compilar y ejecutar

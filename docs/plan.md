@@ -17,12 +17,12 @@ el plano, después la maqueta, y los dos usan los mismos nombres.
 |---|---|---|---|
 | 1 | Conjuntos y sus elementos | 0.5 | Integrante 1 |
 | 2 | Propiedades de los conjuntos | 0.5 | Integrante 1 |
-| 3 | Relaciones y funciones | 0.5 | Integrante 1 |
-| 4 | Propiedades con fórmulas lógicas | 0.7 | Integrante 2 |
-| 5 | Reglas de integridad | 0.7 | Integrante 2 |
-| 6 | Ejemplo con datos y conflictos evitados | 0.6 | Integrante 3 |
-| 7 | Redacción, notación, PDF y conclusiones | 0.5 | Integrante 1 arma; los tres escriben |
-| 8 | Simulación | 1.0 | Los tres |
+| 3 | Relaciones y funciones | 0.5 | Integrante 2 |
+| 4 | Propiedades con fórmulas lógicas | 0.7 | Integrante 3 |
+| 5 | Reglas de integridad | 0.7 | Integrante 3 |
+| 6 | Ejemplo con datos y conflictos evitados | 0.6 | Integrante 4 |
+| 7 | Redacción, notación, PDF y conclusiones | 0.5 | Integrante 2 arma; los cuatro escriben |
+| 8 | Simulación | 1.0 | Los cuatro |
 
 No entran: resolución, unificación, Skolem, prenexa, sucesiones, notación O ni demostraciones.
 
@@ -80,31 +80,35 @@ Un rechazo es la negación: ¬∀x P(x) ≡ ∃x ¬P(x), y el programa muestra e
 | `src/discretas/` | Conjunto, Relacion, Funcion | b |
 | `src/main.cpp` | Crea el Menu y lo ejecuta | a |
 
-## 6. Reparto
+## 6. Reparto (4 integrantes)
 
-| | Integrante 1: Conjuntos, relaciones y funciones | Integrante 2: Lógica y reglas | Integrante 3: Dominio, datos y menú |
-|---|---|---|---|
-| Informe | Criterios 1, 2, 3 y 7 (glosario y PDF en LaTeX) | Criterios 4 y 5 | Criterio 6 |
-| Código | `src/discretas/` (puede empezar ya) | `Resultado`, `PlataformaReglas.cpp`, vistas matemáticas | `src/dominio/`, `Plataforma.cpp`, DatosEjemplo, Menu, main |
-| Repasar | Conjuntos, relaciones y sus propiedades, funciones; clases, `const`, referencias, herencia | Predicados, cuantificadores, negación, implicación, composición e inyectividad; métodos en varios `.cpp` | Producto cartesiano y tuplas; herencia simple, constructores, `enum class`, composición, entrada con `std::getline` |
-| Material | *Clase Conjuntos*, *conjunto clase 15 octubre*, *Relaciones1/2*, *Funciones_1*, *Función piso, techo y compuesta* | *Clase1*, *Clase2*, notebook *logica_predicados_tarde* | Tablas 1 y 2 del anexo del enunciado |
+> El enunciado dice "máximo tres estudiantes": confirmen con el profesor que acepta 4.
 
-Antes de programar, los tres acuerdan los `.h` (nombres y firmas).
-Cada uno debe poder explicar las partes de los otros dos.
+| | Integrante 1: Conjuntos y menú | Integrante 2: Relaciones, funciones y PDF | Integrante 3: Lógica y reglas | Integrante 4: Dominio y datos |
+|---|---|---|---|---|
+| Informe | Criterios 1 y 2 | Criterio 3 y criterio 7 (glosario y PDF en LaTeX) | Criterios 4 y 5 | Criterio 6 |
+| Código | `Conjunto` (b), `Menu` y `main` (a) | `Relacion`, `Funcion` y vistas matemáticas (b) | `Resultado` y `PlataformaReglas.cpp` (a) | `src/dominio/`, `Plataforma.cpp`, `DatosEjemplo` (a) |
+| Puntos del informe | 1.0 | 1.0 | 1.4 | 0.6 + más código |
+| Repasar | Conjuntos y operaciones; clases, `const`, referencias; `std::cin`/`std::getline` | Relaciones y propiedades, funciones; `std::pair`, herencia; LaTeX | Predicados, cuantificadores, negación, implicación, composición e inyectividad; métodos en varios `.cpp` | Producto cartesiano y tuplas; herencia simple, constructores, `enum class`, composición |
+| Material | *Clase Conjuntos*, *conjunto clase 15 octubre*, `.py` de conjuntos | *Relaciones1/2*, *Funciones_1*, *Función piso, techo y compuesta* | *Clase1*, *Clase2*, notebook *logica_predicados_tarde* | Tablas 1 y 2 del anexo |
+
+Antes de programar, los cuatro acuerdan los `.h` (nombres y firmas).
+Cada uno debe poder explicar las partes de los otros tres.
 
 | Integrante | Nombre |
 |---|---|
 | 1 | |
 | 2 | |
 | 3 | |
+| 4 | |
 
 ## 7. Cronograma
 
 | Fechas | Qué |
 |---|---|
-| 29–30 nov | Glosario, reparto y `.h` acordados. Pedir permiso de IA por escrito y número de grupo |
-| 1–3 dic | Informe en borrador (secciones 1–5 y tablas). Empiezan Conjunto, dominio y Plataforma |
-| 3–5 dic | Relacion y Funcion, R1…R5, DatosEjemplo, Menu y main. Unir ramas a `main` |
+| 1–2 dic | Reunión de los cuatro: glosario, reparto y `.h`. Pedir al profe por escrito: permiso de IA, número de grupo y grupo de 4 |
+| 2–4 dic | Informe en borrador (secciones 1–5 y tablas). `Conjunto`, `Relacion`, `Funcion`, dominio, Plataforma y R1…R5 |
+| 4–5 dic | `Menu`, `main`, `DatosEjemplo`. Unir ramas a `main` |
 | **5 dic** | **Hito: nivel (a) corre el escenario y el informe está completo en borrador** |
 | 6–7 dic | Nivel (b). Si no va bien el 7, se queda en (a) |
 | 8–9 dic | Conclusiones, PDF, prueba cruzada y ensayo de la sustentación |

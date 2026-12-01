@@ -27,13 +27,14 @@ La entrega tiene dos partes:
 
 ## Normas del enunciado que afectan el código
 
-- Máximo **tres** integrantes.
+- El enunciado dice máximo **tres** integrantes; el grupo es de cuatro (confirmar con el profesor).
 - **Todos** los archivos llevan este encabezado:
 
   ```cpp
   // Integrante1: PrimerNombre SegundoApellido – código1
   // Integrante2: PrimerNombre SegundoApellido – código2
   // Integrante3: PrimerNombre SegundoApellido – código3
+  // Integrante4: PrimerNombre SegundoApellido – código4
   // Docente: Luis Germán Toro Pareja
   // Número de grupo:
   // Proyecto Final

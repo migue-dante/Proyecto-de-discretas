@@ -82,7 +82,7 @@ Un rechazo es la negación: ¬∀x P(x) ≡ ∃x ¬P(x), y el programa muestra e
 
 ## 6. Reparto (4 integrantes)
 
-> El enunciado dice "máximo tres estudiantes": confirmen con el profesor que acepta 4.
+> El profesor autorizó por correo el grupo de 4 integrantes.
 
 | | Integrante 1: Conjuntos y menú | Integrante 2: Relaciones, funciones y PDF | Integrante 3: Lógica y reglas | Integrante 4: Dominio y datos |
 |---|---|---|---|---|
@@ -106,7 +106,7 @@ Cada uno debe poder explicar las partes de los otros tres.
 
 | Fechas | Qué |
 |---|---|
-| 1–2 dic | Reunión de los cuatro: glosario, reparto y `.h`. Pedir al profe por escrito: permiso de IA, número de grupo y grupo de 4 |
+| 1–2 dic | Reunión de los cuatro: glosario, reparto y `.h`. Pedir al profe por escrito: permiso de IA y número de grupo |
 | 2–4 dic | Informe en borrador (secciones 1–5 y tablas). `Conjunto`, `Relacion`, `Funcion`, dominio, Plataforma y R1…R5 |
 | 4–5 dic | `Menu`, `main`, `DatosEjemplo`. Unir ramas a `main` |
 | **5 dic** | **Hito: nivel (a) corre el escenario y el informe está completo en borrador** |

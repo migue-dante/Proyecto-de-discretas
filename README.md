@@ -27,7 +27,7 @@ La entrega tiene dos partes:
 
 ## Normas del enunciado que afectan el código
 
-- El enunciado dice máximo **tres** integrantes; el grupo es de cuatro (confirmar con el profesor).
+- Grupo de **cuatro** integrantes (autorizado por el profesor por correo).
 - **Todos** los archivos llevan este encabezado:
 
   ```cpp

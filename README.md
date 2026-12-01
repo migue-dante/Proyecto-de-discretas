@@ -80,6 +80,8 @@ git push -u origin feature/dominio-usuarios
 
 Luego abre un **Pull Request** hacia `main` y pide que otro integrante lo revise antes de unirlo.
 
+Hay ejemplos ilustrativos de cómo se vería el código en [`ejemplos/`](ejemplos/).
+
 ## Reparto
 
 Ver [`docs/plan.md`](docs/plan.md).

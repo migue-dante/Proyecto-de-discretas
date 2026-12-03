@@ -13,4 +13,6 @@ Thumbs.db
 .vscode/*
 !.vscode/tasks.json
 !.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/c_cpp_properties.json
 prueba_base

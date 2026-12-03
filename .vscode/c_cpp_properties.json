@@ -1,0 +1,11 @@
+{
+  "configurations": [
+    {
+      "name": "Proyecto",
+      "includePath": ["${workspaceFolder}/src"],
+      "cppStandard": "c++17",
+      "intelliSenseMode": "${default}"
+    }
+  ],
+  "version": 4
+}

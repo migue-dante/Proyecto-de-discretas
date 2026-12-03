@@ -4,15 +4,25 @@
     {
       "label": "Compilar proyecto",
       "type": "shell",
-      "command": "g++",
-      "args": [
-        "-std=c++17", "-Wall", "-Wextra",
-        "-Isrc",
-        "src/*.cpp", "src/*/*.cpp",
-        "-o", "${workspaceFolder}/airbnb"
-      ],
+      "command": "g++ -std=c++17 -Wall -Wextra -Isrc src/*.cpp src/*/*.cpp -o airbnb",
+      "windows": {
+        "command": "g++ -std=c++17 -Wall -Wextra -g -Isrc (Get-ChildItem src -Recurse -Filter *.cpp).FullName -o airbnb.exe",
+        "options": { "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-Command"] } }
+      },
       "options": { "cwd": "${workspaceFolder}" },
       "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "Compilar pruebas",
+      "type": "shell",
+      "command": "g++ -std=c++17 -Wall -Wextra -Isrc pruebas/prueba_base.cpp src/*/*.cpp -o prueba_base && ./prueba_base",
+      "windows": {
+        "command": "g++ -std=c++17 -Wall -Wextra -Isrc pruebas\\prueba_base.cpp (Get-ChildItem src -Recurse -Filter *.cpp | Where-Object Name -ne 'main.cpp').FullName -o prueba_base.exe; if ($?) { .\\prueba_base.exe }",
+        "options": { "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-Command"] } }
+      },
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "test",
       "problemMatcher": ["$gcc"]
     }
   ]

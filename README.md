@@ -50,13 +50,25 @@ La entrega tiene dos partes:
 Se necesita `g++` con C++17 (MinGW en Windows, o `g++` en Linux/Mac).
 
 - **VS Code:** abre la carpeta del repo y presiona **Ctrl+Shift+B**.
-- **Terminal**, desde la raíz del repo:
+- **PowerShell (Windows)**, desde la raíz del repo:
 
-  ```bash
-  g++ -std=c++17 -Wall -Wextra -Isrc src/*.cpp src/*/*.cpp -o airbnb
+  ```powershell
+  g++ -std=c++17 -Wall -Wextra -Isrc (Get-ChildItem src -Recurse -Filter *.cpp).FullName -o airbnb
+  .\airbnb.exe
   ```
 
-Luego ejecuta `.\airbnb.exe` (Windows) o `./airbnb` (Linux/Mac).
+- **Linux/Mac o Git Bash:**
+
+  ```bash
+  g++ -std=c++17 -Wall -Wextra -Isrc src/*.cpp src/*/*.cpp -o airbnb && ./airbnb
+  ```
+
+**Pruebas** (`pruebas/prueba_base.cpp`, todos los `.cpp` menos `main.cpp`):
+
+```powershell
+g++ -std=c++17 -Wall -Wextra -Isrc pruebas\prueba_base.cpp (Get-ChildItem src -Recurse -Filter *.cpp | Where-Object Name -ne 'main.cpp').FullName -o prueba_base
+.\prueba_base.exe
+```
 
 ## Cómo trabajamos con Git
 

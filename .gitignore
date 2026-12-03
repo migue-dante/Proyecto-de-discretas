@@ -14,3 +14,8 @@ Thumbs.db
 !.vscode/tasks.json
 !.vscode/extensions.json
 prueba_base
+*.aux
+*.log
+*.toc
+*.out
+informe/*.pdf

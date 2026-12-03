@@ -1,0 +1,99 @@
+% Sección: Propiedades de los conjuntos
+% Responsable: Miguel (criterio 2, 0.5 puntos)
+\section{Propiedades de los conjuntos}
+
+\subsection{Contenencias}
+
+Por la forma en que están definidos por comprensión, los anfitriones y los huéspedes
+son subconjuntos de los usuarios:
+\[
+  \A \subseteq \U \qquad\text{y}\qquad \Hu \subseteq \U .
+\]
+\textit{Justificación.} Sea $x \in \A$. Por la definición de $\A$, $x \in \U$ y existe
+$l \in \Lo$ con $\anf(l) = x$; en particular $x \in \U$. Como $x$ es arbitrario,
+$\forall x\,(x \in \A \rightarrow x \in \U)$, que es la definición de $\A \subseteq \U$.
+El mismo argumento vale para $\Hu$.
+
+Las contenencias pueden ser propias: un usuario recién registrado que no ha publicado
+ni reservado pertenece a $\U$ pero no a $\A$ ni a $\Hu$, es decir,
+$\U \setminus (\A \cup \Hu)$ puede no ser vacío.
+
+\subsection{Anfitriones y huéspedes no son disjuntos}
+
+El enunciado dice que un usuario puede ser anfitrión y huésped a la vez. Por eso, en
+general,
+\[
+  \A \cap \Hu \neq \varnothing
+\]
+es posible, y los usuarios en $\A \cap \Hu$ son los que publican alojamientos y además
+reservan alojamientos de otros. A su vez $\A \cup \Hu \subseteq \U$ son los usuarios
+\emph{activos}, y $\A \setminus \Hu$ son los anfitriones que nunca han reservado.
+
+\subsection{Conjuntos disjuntos entre sí}
+
+Los conjuntos básicos no comparten elementos, porque cada identificador tiene un
+prefijo distinto:
+\[
+  \U \cap \Lo = \U \cap \C = \U \cap \R = \Lo \cap \C = \Lo \cap \R = \C \cap \R
+  = \varnothing .
+\]
+Así, un mismo identificador nunca puede ser a la vez un usuario y un alojamiento.
+
+\subsection{Unicidad de los elementos}
+
+Un conjunto no tiene elementos repetidos: $\{u_1, u_1\} = \{u_1\}$. En el modelo esto
+significa que no hay dos usuarios con el mismo identificador, ni dos alojamientos, ni
+dos reservas. Formalmente, la función que asigna a cada usuario su identificador es
+inyectiva:
+\[
+  \forall u, v \in \U : \; \mathrm{id}(u) = \mathrm{id}(v) \rightarrow u = v .
+\]
+En la simulación, \texttt{Conjunto::agregar} no inserta un elemento que ya está y las
+operaciones de registro rechazan un identificador repetido.
+
+\subsection{Cardinalidades}
+
+Todos los conjuntos del modelo son finitos. Se cumplen las siguientes relaciones
+entre sus cardinalidades:
+\begin{itemize}
+  \item $|\A| \le |\U|$ y $|\Hu| \le |\U|$, porque son subconjuntos de $\U$.
+  \item $|\A| \le |\Lo|$: cada anfitrión tiene al menos un alojamiento y cada
+        alojamiento tiene un solo anfitrión, así que hay al menos tantos alojamientos
+        como anfitriones. (La función $\anf : \Lo \to \A$ es sobreyectiva.)
+  \item $|\Hu| \le |\R|$: cada huésped hizo al menos una reserva y cada reserva tiene un
+        solo huésped.
+  \item $|\E| = 3$ y, para las categorías del ejemplo, $|\C| = 5$.
+  \item Por el principio de inclusión y exclusión,
+        $|\A \cup \Hu| = |\A| + |\Hu| - |\A \cap \Hu|$.
+\end{itemize}
+
+\subsection{Partición de los alojamientos por categoría}
+
+Como cada alojamiento pertenece a exactamente una categoría, los conjuntos
+\[
+  \Lo_c = \{\, l \in \Lo \mid \cat(l) = c \,\}, \qquad c \in \C,
+\]
+son disjuntos dos a dos y su unión es $\Lo$. Si se descartan las categorías sin
+alojamientos, forman una partición de $\Lo$. En consecuencia
+\[
+  |\Lo| = \sum_{c \in \C} |\Lo_c| .
+\]
+
+\subsection{Propiedades que se verifican en la simulación}
+
+La clase \texttt{Conjunto} del programa implementa a mano las operaciones usadas en
+esta sección, y el archivo \texttt{pruebas/prueba\_base.cpp} comprueba sus propiedades:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Propiedad & Método \\
+\midrule
+$x \in A$ & \texttt{contiene} \\
+$A \cup B$, $A \cap B$, $A \setminus B$ & \texttt{unir}, \texttt{interseccion}, \texttt{diferencia} \\
+$A \subseteq B$ & \texttt{esSubconjuntoDe} \\
+$A = B$ (doble contenencia) & \texttt{esIgualA} \\
+$A \cap B = \varnothing$ & \texttt{sonDisjuntos} \\
+$|A|$ & \texttt{cardinalidad} \\
+\bottomrule
+\end{tabular}
+\end{center}

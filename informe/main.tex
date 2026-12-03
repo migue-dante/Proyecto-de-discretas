@@ -1,0 +1,63 @@
+% Integrante1: PrimerNombre SegundoApellido – código1
+% Integrante2: PrimerNombre SegundoApellido – código2
+% Integrante3: PrimerNombre SegundoApellido – código3
+% Integrante4: PrimerNombre SegundoApellido – código4
+% Docente: Luis Germán Toro Pareja
+% Número de grupo: 52
+% Proyecto Final
+%
+% Archivo principal del informe. Cada sección vive en secciones/ y la escribe
+% su responsable. El armado final del PDF es del integrante 4.
+% Compilar: pdflatex main.tex (dos veces, para el índice).
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+
+% ----- Notación común (glosario). Usar SIEMPRE estos comandos. -----
+\newcommand{\U}{\mathcal{U}}   % usuarios
+\newcommand{\A}{\mathcal{A}}   % anfitriones
+\newcommand{\Hu}{\mathcal{H}}  % huéspedes
+\newcommand{\Lo}{\mathcal{L}}  % alojamientos
+\newcommand{\C}{\mathcal{C}}   % categorías
+\newcommand{\R}{\mathcal{R}}   % reservas
+\newcommand{\E}{\mathcal{E}}   % estados
+\newcommand{\F}{\mathcal{F}}   % fechas
+\newcommand{\Tx}{\mathcal{T}}  % textos (cadenas)
+\newcommand{\anf}{\operatorname{anf}}
+\newcommand{\cat}{\operatorname{cat}}
+\newcommand{\pre}{\operatorname{pre}}
+\newcommand{\des}{\operatorname{des}}
+\newcommand{\hue}{\operatorname{hue}}
+\newcommand{\alo}{\operatorname{alo}}
+\newcommand{\ane}{\operatorname{ane}}
+\newcommand{\fec}{\operatorname{fec}}
+\newcommand{\est}{\operatorname{est}}
+
+\title{Modelamiento del sistema de publicación y reserva de alojamientos de Airbnb\\
+\large Proyecto Final · Matemáticas Discretas I · Grupo 52}
+\author{Integrante 1 \and Integrante 2 \and Integrante 3 \and Integrante 4\\
+Docente: Luis Germán Toro Pareja}
+\date{Diciembre de 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\input{secciones/00_introduccion}
+\input{secciones/01_conjuntos}       % Miguel   · criterio 1 (0.5)
+\input{secciones/02_propiedades}     % Miguel   · criterio 2 (0.5)
+\input{secciones/03_relaciones}      % Int. 2   · criterio 3 (0.5)
+\input{secciones/04_logica}          % Int. 3   · criterio 4 (0.7)
+\input{secciones/05_integridad}      % Int. 3   · criterio 5 (0.7)
+\input{secciones/06_ejemplo}         % Int. 4   · criterio 6 (0.6)
+\input{secciones/07_simulacion}      % Todos    · criterio 8 (1.0, el programa)
+\input{secciones/08_conclusiones}    % Int. 2   · conclusiones (criterio 7)
+
+\end{document}

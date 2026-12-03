@@ -76,7 +76,7 @@ Un rechazo es la negación: ¬∀x P(x) ≡ ∃x ¬P(x), y el programa muestra e
 | Carpeta | Contenido | Nivel |
 |---|---|---|
 | `src/dominio/` | Entidad, Usuario, Categoria, Alojamiento, Reserva, EstadoReserva | a |
-| `src/app/` | Resultado, Plataforma (`Plataforma.cpp` y `PlataformaReglas.cpp`), DatosEjemplo, Menu | a |
+| `src/app/` | Resultado, Plataforma (`PlataformaBase.cpp`, `PlataformaOperaciones.cpp`, `PlataformaReglas.cpp`, `PlataformaVistas.cpp`), DatosEjemplo, Menu | a |
 | `src/discretas/` | Conjunto, Relacion, Funcion | b |
 | `src/main.cpp` | Crea el Menu y lo ejecuta | a |
 
@@ -90,7 +90,7 @@ cada piso encima. Por eso su parte va primero.
 | | Miguel (1): Base e integración | Integrante 2: Relaciones y funciones | Integrante 3: Lógica, reglas y operaciones | Integrante 4: Datos, menú y PDF |
 |---|---|---|---|---|
 | Informe | Glosario. Criterios 1 y 2 | Criterio 3. Redacción final de conclusiones | Criterios 4 y 5 | Criterio 6. Armado del PDF (criterio 7) |
-| Código | Todos los `.h`, `src/dominio/`, `Resultado`, `Conjunto`, `main`. Une los PR | `Relacion`, `Funcion`, vistas matemáticas, R1/R4/R5 con ellas (nivel b) | `PlataformaReglas.cpp` (R1…R5) y `Plataforma.cpp` (operaciones) | `DatosEjemplo` y `Menu` |
+| Código | Todos los `.h`, `src/dominio/`, `Resultado`, `Conjunto`, `main`. Une los PR | `Relacion`, `Funcion`, vistas matemáticas, R1/R4/R5 con ellas (nivel b) | `PlataformaReglas.cpp` (R1…R5) y `PlataformaOperaciones.cpp` (operaciones) | `DatosEjemplo` y `Menu` |
 | Coordinación | Repo, ramas, reuniones, cronograma | | | |
 | Repasar | Conjuntos; clases, `const`, referencias, herencia simple, `enum class`, `.h`/`.cpp`; Git | Relaciones y propiedades, funciones; `std::pair`, herencia | Predicados, cuantificadores, negación, composición, inyectividad; deshacer cambios | Producto cartesiano y tuplas; `std::cin`/`std::getline`; LaTeX |
 | Material | *Clase Conjuntos*, *conjunto clase 15 octubre*, `.py` de conjuntos | *Relaciones1/2*, *Funciones_1*, *Función piso, techo y compuesta* | *Clase1*, *Clase2*, notebook *logica_predicados_tarde* | Tablas 1 y 2 del anexo, `ejemplo.tex` |

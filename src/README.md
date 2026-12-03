@@ -9,7 +9,7 @@ Organización (ver `docs/plan.md`):
 | Carpeta / archivo | Qué va ahí | Nivel |
 |---|---|---|
 | `dominio/` | Entidad, Usuario, Categoria, Alojamiento, Reserva, EstadoReserva | a |
-| `app/` | Resultado, Plataforma (`Plataforma.cpp` operaciones, `PlataformaReglas.cpp` reglas R1…R5), DatosEjemplo, Menu | a |
+| `app/` | Resultado, Plataforma (`PlataformaBase.cpp` Miguel, `PlataformaOperaciones.cpp` y `PlataformaReglas.cpp` integrante 3, `PlataformaVistas.cpp` integrante 2), DatosEjemplo, Menu | a |
 | `discretas/` | Conjunto, Relacion, Funcion, escritas a mano | b |
 | `main.cpp` | Crea el Menu y lo ejecuta | a |
 

@@ -7,61 +7,69 @@
 // Proyecto Final
 //
 // PlataformaVistas.cpp: A, H y las funciones/relaciones del modelo, construidas
-// a partir de los datos guardados. Responsable: integrante 2.
-//
-// VERSIÓN PROVISIONAL: devuelven vacío. El integrante 2 las completa.
+// a partir de los datos guardados. Así el programa puede mostrar el modelo
+// matemático tal como está en el informe. Responsable: integrante 2.
 #include "app/Plataforma.h"
 
-// A = {u ∈ U | ∃l ∈ L: anf(l) = u}. Devuelve: el conjunto de anfitriones.
+// A = {u ∈ U | ∃l ∈ L: anf(l) = u}. Es la imagen de anf.
+// Devuelve: el conjunto de anfitriones.
 Conjunto Plataforma::anfitriones() const {
-    // TODO(integrante 2)
-    return Conjunto();
+    return funcionAnfitrion().imagen();
 }
 
-// H = {u ∈ U | ∃r ∈ R: hue(r) = u}. Devuelve: el conjunto de huéspedes.
+// H = {u ∈ U | ∃r ∈ R: hue(r) = u}. Es la imagen de hue.
+// Devuelve: el conjunto de huéspedes.
 Conjunto Plataforma::huespedes() const {
-    // TODO(integrante 2)
-    return Conjunto();
+    return funcionHuesped().imagen();
 }
 
-// anf: L → U, pares (l, anf(l)). Devuelve: la función.
+// anf: L → U, con un par (l, anf(l)) por alojamiento. Devuelve: la función.
 Funcion Plataforma::funcionAnfitrion() const {
-    // TODO(integrante 2)
-    return Funcion();
+    Funcion f;
+    for (const Alojamiento& l : alojamientos) f.agregar(l.getId(), l.getIdAnfitrion());
+    return f;
 }
 
-// cat: L → C, pares (l, cat(l)). Devuelve: la función.
+// cat: L → C, con un par (l, cat(l)) por alojamiento. Devuelve: la función.
 Funcion Plataforma::funcionCategoria() const {
-    // TODO(integrante 2)
-    return Funcion();
+    Funcion f;
+    for (const Alojamiento& l : alojamientos) f.agregar(l.getId(), l.getIdCategoria());
+    return f;
 }
 
-// hue: R → U, pares (r, hue(r)). Devuelve: la función.
+// hue: R → U, con un par (r, hue(r)) por reserva. Devuelve: la función.
 Funcion Plataforma::funcionHuesped() const {
-    // TODO(integrante 2)
-    return Funcion();
+    Funcion f;
+    for (const Reserva& r : reservas) f.agregar(r.getId(), r.getIdHuesped());
+    return f;
 }
 
-// alo: R → L, pares (r, alo(r)). Devuelve: la función.
+// alo: R → L, con un par (r, alo(r)) por reserva. Devuelve: la función.
 Funcion Plataforma::funcionAlojamiento() const {
-    // TODO(integrante 2)
-    return Funcion();
+    Funcion f;
+    for (const Reserva& r : reservas) f.agregar(r.getId(), r.getIdAlojamiento());
+    return f;
 }
 
-// ane: R → U, pares (r, ane(r)). Devuelve: la función.
+// ane: R → U, con un par (r, ane(r)) por reserva. Devuelve: la función.
 Funcion Plataforma::funcionAnfitrionReserva() const {
-    // TODO(integrante 2)
-    return Funcion();
+    Funcion f;
+    for (const Reserva& r : reservas) f.agregar(r.getId(), r.getIdAnfitrion());
+    return f;
 }
 
-// Publica = {(u, l) | anf(l) = u}. Devuelve: la relación.
+// Publica = {(u, l) | anf(l) = u} ⊆ U × L. Es anf leída al revés.
+// Devuelve: la relación.
 Relacion Plataforma::relacionPublica() const {
-    // TODO(integrante 2)
-    return Relacion();
+    Relacion p;
+    for (const Alojamiento& l : alojamientos) p.agregar(l.getIdAnfitrion(), l.getId());
+    return p;
 }
 
-// SeHospedóCon = {(hue(r), ane(r)) | r ∈ R}. Devuelve: la relación.
+// SeHospedóCon = {(hue(r), ane(r)) | r ∈ R} ⊆ U × U. Por R3 es irreflexiva.
+// Devuelve: la relación.
 Relacion Plataforma::relacionSeHospedoCon() const {
-    // TODO(integrante 2)
-    return Relacion();
+    Relacion s;
+    for (const Reserva& r : reservas) s.agregar(r.getIdHuesped(), r.getIdAnfitrion());
+    return s;
 }

@@ -6,12 +6,13 @@
 // Número de grupo: 52
 // Proyecto Final
 //
-// prueba_base: pruebas rápidas de la base (Conjunto y dominio).
+// prueba_base: pruebas de Conjunto, Relacion, Funcion, reglas R1–R5 y escenario.
 // Compilar desde la raíz del repo:
 //   g++ -std=c++17 -Wall -Wextra -Isrc pruebas/prueba_base.cpp src/*/*.cpp -o prueba_base
 // Responsable: Miguel (base).
 #include <iostream>
 #include <string>
+#include "app/DatosEjemplo.h"
 #include "app/Plataforma.h"
 #include "discretas/Conjunto.h"
 
@@ -54,6 +55,45 @@ int main() {
             p.buscarAlojamiento("l1")->getIdAnfitrion() == "u1");
     revisar("buscar algo que no existe da nullptr", p.buscarUsuario("zz") == nullptr);
     revisar("L = {l1}", p.conjuntoAlojamientos().aTexto() == "{l1}");
+
+
+    std::cout << "Relacion y Funcion\n";
+    Relacion S;
+    S.agregar("u2", "u1"); S.agregar("u3", "u2");
+    revisar("S irreflexiva", S.esIrreflexiva());
+    revisar("S no simétrica", !S.esSimetrica());
+    revisar("S no transitiva (falta (u3, u1))", !S.esTransitiva());
+    revisar("dom(S) = {u2, u3}", S.dominio().aTexto() == "{u2, u3}");
+    revisar("|A × B| = |A|·|B| = 4", Relacion::productoCartesiano(A, B).cardinalidad() == 4);
+    Funcion f;
+    f.agregar("l1", "u1"); f.agregar("l2", "u1");
+    revisar("Funcion no acepta dos imágenes para l1", !f.agregar("l1", "u2"));
+    revisar("f no inyectiva (l1 y l2 van a u1)", !f.esInyectiva());
+
+    std::cout << "Escenario y reglas\n";
+    Plataforma e;
+    DatosEjemplo::cargar(e);
+    revisar("al menos 6 huéspedes", e.huespedes().cardinalidad() >= 6);
+    revisar("al menos 3 anfitriones", e.anfitriones().cardinalidad() >= 3);
+    revisar("al menos 4 alojamientos", e.getAlojamientos().size() >= 4);
+    revisar("R1–R5 se cumplen", e.verificarReglas().esExito());
+    int reservasAntes = static_cast<int>(e.getReservas().size());
+    int alojAntes = static_cast<int>(e.getAlojamientos().size());
+    revisar("R3 rechaza auto-reserva", !e.reservar("rx", "u1", "l2", "2027-01-01").esExito());
+    revisar("R4 rechaza duplicado",
+            !e.publicarAlojamiento("lx", "u1", "c1", 180000,
+                                   "Apartamento de dos habitaciones cerca al centro").esExito());
+    revisar("R1 rechaza anfitrión no registrado",
+            !e.publicarAlojamiento("ly", "u99", "c1", 1000, "x").esExito());
+    revisar("R2 rechaza categoría inexistente",
+            !e.publicarAlojamiento("lz", "u1", "c99", 1000, "x").esExito());
+    revisar("tras los rechazos nada cambió (deshacer)",
+            static_cast<int>(e.getReservas().size()) == reservasAntes &&
+            static_cast<int>(e.getAlojamientos().size()) == alojAntes);
+    revisar("SeHospedóCon es irreflexiva", e.relacionSeHospedoCon().esIrreflexiva());
+    revisar("A ⊆ U", e.anfitriones().esSubconjuntoDe(e.conjuntoUsuarios()));
+    Funcion comp = e.funcionAnfitrion().compuestaCon(e.funcionAlojamiento());
+    revisar("ane = anf ∘ alo (R5)", comp.cardinalidad() == e.funcionAnfitrionReserva().cardinalidad());
 
     std::cout << (fallos == 0 ? "Todo bien.\n" : "Hay fallos.\n");
     return fallos == 0 ? 0 : 1;

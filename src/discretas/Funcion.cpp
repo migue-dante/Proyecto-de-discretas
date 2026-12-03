@@ -18,6 +18,7 @@ bool Funcion::agregar(const std::string& a, const std::string& b) {
     return Relacion::agregar(a, b);
 }
 
+// f(a). Recibe: a. Devuelve: su imagen, o "" si a no está en el dominio.
 std::string Funcion::evaluar(const std::string& a) const {
     for (const auto& p : pares) {
         if (p.first == a) return p.second;

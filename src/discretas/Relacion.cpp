@@ -11,6 +11,7 @@
 // Los cuerpos de abajo son marcadores para que el proyecto compile.
 #include "discretas/Relacion.h"
 
+// ¿(a, b) ∈ R? Recibe: a y b. Devuelve: true si el par está.
 bool Relacion::contiene(const std::string& a, const std::string& b) const {
     for (const auto& p : pares) {
         if (p.first == a && p.second == b) return true;
@@ -18,14 +19,17 @@ bool Relacion::contiene(const std::string& a, const std::string& b) const {
     return false;
 }
 
+// Agrega (a, b) si no estaba. Recibe: a y b. Devuelve: true si lo agregó.
 bool Relacion::agregar(const std::string& a, const std::string& b) {
     if (contiene(a, b)) return false;
     pares.push_back(std::make_pair(a, b));
     return true;
 }
 
+// |R|. Devuelve: el número de pares.
 int Relacion::cardinalidad() const { return static_cast<int>(pares.size()); }
 
+// Devuelve: los pares (solo lectura).
 const std::vector<std::pair<std::string, std::string>>& Relacion::getPares() const {
     return pares;
 }

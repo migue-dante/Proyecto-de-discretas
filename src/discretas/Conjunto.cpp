@@ -9,6 +9,7 @@
 // Implementación de Conjunto. Responsable: Miguel (base).
 #include "discretas/Conjunto.h"
 
+// Crea el conjunto vacío ∅.
 Conjunto::Conjunto() {}
 
 // ∈ : recorre los elementos hasta encontrar x (un ∃ en código).
@@ -19,16 +20,20 @@ bool Conjunto::contiene(const std::string& x) const {
     return false;
 }
 
+// Agrega x solo si x ∉ A (un conjunto no tiene repetidos).
+// Recibe: x. Devuelve: true si lo agregó, false si ya estaba.
 bool Conjunto::agregar(const std::string& x) {
     if (contiene(x)) return false;
     elementos.push_back(x);
     return true;
 }
 
+// |A|: cuántos elementos tiene. Devuelve: el número.
 int Conjunto::cardinalidad() const {
     return static_cast<int>(elementos.size());
 }
 
+// ¿A = ∅? Devuelve: true si no tiene elementos.
 bool Conjunto::estaVacio() const {
     return elementos.empty();
 }
@@ -66,18 +71,23 @@ bool Conjunto::esSubconjuntoDe(const Conjunto& otro) const {
     return true;
 }
 
+// A = B por doble contención: A ⊆ B ∧ B ⊆ A (el orden no importa).
+// Recibe: B. Devuelve: true si son iguales.
 bool Conjunto::esIgualA(const Conjunto& otro) const {
     return esSubconjuntoDe(otro) && otro.esSubconjuntoDe(*this);
 }
 
+// ¿A ∩ B = ∅? Recibe: B. Devuelve: true si no comparten elementos.
 bool Conjunto::sonDisjuntos(const Conjunto& otro) const {
     return interseccion(otro).estaVacio();
 }
 
+// Devuelve: los elementos (solo lectura), para recorrerlos.
 const std::vector<std::string>& Conjunto::getElementos() const {
     return elementos;
 }
 
+// Notación por extensión. Devuelve: texto como "{u1, u2}".
 std::string Conjunto::aTexto() const {
     std::string s = "{";
     for (int i = 0; i < cardinalidad(); i++) {

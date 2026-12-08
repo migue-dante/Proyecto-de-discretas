@@ -1,12 +1,4 @@
-// Integrante1: PrimerNombre SegundoApellido – código1
-// Integrante2: PrimerNombre SegundoApellido – código2
-// Integrante3: PrimerNombre SegundoApellido – código3
-// Integrante4: PrimerNombre SegundoApellido – código4
-// Docente: Luis Germán Toro Pareja
-// Número de grupo: 52
-// Proyecto Final
-//
-// Implementación de Conjunto. Responsable: Miguel (base).
+// Implementación de Conjunto.
 #include "discretas/Conjunto.h"
 
 // Crea el conjunto vacío ∅.
@@ -87,8 +79,10 @@ const std::vector<std::string>& Conjunto::getElementos() const {
     return elementos;
 }
 
-// Notación por extensión. Devuelve: texto como "{u1, u2}".
+// Notación por extensión. Devuelve: texto como "{u1, u2}", o "∅" si no
+// tiene elementos (igual que en el informe).
 std::string Conjunto::aTexto() const {
+    if (estaVacio()) return "∅";
     std::string s = "{";
     for (int i = 0; i < cardinalidad(); i++) {
         if (i > 0) s += ", ";

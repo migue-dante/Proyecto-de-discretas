@@ -1,12 +1,4 @@
-// Integrante1: PrimerNombre SegundoApellido – código1
-// Integrante2: PrimerNombre SegundoApellido – código2
-// Integrante3: PrimerNombre SegundoApellido – código3
-// Integrante4: PrimerNombre SegundoApellido – código4
-// Docente: Luis Germán Toro Pareja
-// Número de grupo: 52
-// Proyecto Final
-//
-// Menu.cpp: menú de consola de la simulación. Responsable: integrante 4.
+// Menu.cpp: menú de consola de la simulación.
 #include "app/Menu.h"
 #include <iostream>
 #include "app/DatosEjemplo.h"
@@ -26,17 +18,24 @@ std::string Menu::leerTexto(const std::string& pregunta) {
     return texto;
 }
 
-// Muestra la pregunta y lee un entero; si no es número, vuelve a preguntar.
+// Muestra la pregunta y lee la línea completa como un entero positivo. Los
+// puntos y espacios se toman como separadores de miles ("180.000" = 180000);
+// cualquier otro carácter hace repetir la pregunta. Se leen como mucho 9
+// dígitos para que el número quepa en un int.
 // Recibe: la pregunta. Devuelve: el número leído (o 0 si se acabó la entrada).
 int Menu::leerEntero(const std::string& pregunta) {
     while (true) {
         std::cout << pregunta;
-        int n;
-        if (std::cin >> n) return n;
-        if (std::cin.eof()) return 0;
-        std::cin.clear();
-        std::cin.ignore(10000, '\n');
-        std::cout << "  Escribe un número.\n";
+        std::string linea;
+        if (!std::getline(std::cin, linea)) return 0;
+        std::string digitos;
+        bool valido = true;
+        for (char c : linea) {
+            if (c >= '0' && c <= '9') digitos += c;
+            else if (c != '.' && c != ' ' && c != '\r') valido = false;
+        }
+        if (valido && !digitos.empty() && digitos.size() <= 9) return std::stoi(digitos);
+        std::cout << "  Escribe un número entero, sin letras (por ejemplo 180000 o 180.000).\n";
     }
 }
 
@@ -151,6 +150,7 @@ void Menu::mostrarReglas() {
     mostrar(plataforma.verificarNoAutoReserva());
     mostrar(plataforma.verificarSinDuplicados());
     mostrar(plataforma.verificarCoherenciaReserva());
+    mostrar(plataforma.verificarSinDobleReserva());
 }
 
 // Ejecuta los intentos prohibidos del escenario y muestra por qué se rechazan.
@@ -190,10 +190,16 @@ void Menu::reservar() {
     mostrar(plataforma.reservar(id, hue, alo, fecha));
 }
 
-// Pide una reserva y el nuevo estado, y lo cambia.
+// Pide una reserva y el nuevo estado, y lo cambia. Solo acepta 1 o 2: si se
+// escribe otra cosa, vuelve a preguntar.
 void Menu::cambiarEstado() {
     std::string id = leerTexto("  id de la reserva: ");
     int op = leerEntero("  nuevo estado (1 = completada, 2 = cancelada): ");
+    while (op != 1 && op != 2) {
+        if (std::cin.eof()) return;
+        std::cout << "  Escribe 1 o 2.\n";
+        op = leerEntero("  nuevo estado (1 = completada, 2 = cancelada): ");
+    }
     EstadoReserva nuevo = (op == 1) ? EstadoReserva::COMPLETADA : EstadoReserva::CANCELADA;
     mostrar(plataforma.cambiarEstado(id, nuevo));
 }

@@ -1,14 +1,6 @@
-// Integrante1: PrimerNombre SegundoApellido – código1
-// Integrante2: PrimerNombre SegundoApellido – código2
-// Integrante3: PrimerNombre SegundoApellido – código3
-// Integrante4: PrimerNombre SegundoApellido – código4
-// Docente: Luis Germán Toro Pareja
-// Número de grupo: 52
-// Proyecto Final
-//
-// PlataformaReglas.cpp: las reglas R1–R5 escritas como cuantificadores.
+// PlataformaReglas.cpp: las reglas R1–R6 escritas como cuantificadores.
 // Cada ∀ es un bucle que se detiene en el primer contraejemplo: así se ve que
-// ¬∀x P(x) ≡ ∃x ¬P(x), y el mensaje de error ES ese x. Responsable: integrante 3.
+// ¬∀x P(x) ≡ ∃x ¬P(x), y el mensaje de error ES ese x.
 #include "app/Plataforma.h"
 
 // R1: ∀l ∈ L: anf(l) ∈ U. Todo alojamiento tiene un anfitrión registrado.
@@ -79,8 +71,30 @@ Resultado Plataforma::verificarCoherenciaReserva() const {
     return Resultado::ok("R5 se cumple.");
 }
 
-// R1 ∧ R2 ∧ R3 ∧ R4 ∧ R5. Como el && de C++, se corta en la primera falsa.
-// Devuelve: el primer error que encuentre, u ok si se cumplen las cinco.
+// R6: ∀r1, r2 ∈ R: (alo(r1) = alo(r2) ∧ fec(r1) = fec(r2) ∧ est(r1) ≠ cancelada
+//     ∧ est(r2) ≠ cancelada) → r1 = r2.
+// Un alojamiento no puede tener dos reservas activas el mismo día. Una reserva
+// cancelada libera el día, por eso no cuenta. Igual que en R4, se recorren los
+// pares i < j. Devuelve: ok, o error con las dos reservas que chocan.
+Resultado Plataforma::verificarSinDobleReserva() const {
+    int n = static_cast<int>(reservas.size());
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            const Reserva& a = reservas[i];
+            const Reserva& b = reservas[j];
+            if (a.getIdAlojamiento() == b.getIdAlojamiento() && a.getFecha() == b.getFecha() &&
+                a.getEstado() != EstadoReserva::CANCELADA &&
+                b.getEstado() != EstadoReserva::CANCELADA) {
+                return Resultado::error("R6: " + a.getId() + " y " + b.getId() + " reservan " +
+                                        a.getIdAlojamiento() + " el mismo día (" + a.getFecha() + ").");
+            }
+        }
+    }
+    return Resultado::ok("R6 se cumple.");
+}
+
+// R1 ∧ R2 ∧ R3 ∧ R4 ∧ R5 ∧ R6. Como el && de C++, se corta en la primera falsa.
+// Devuelve: el primer error que encuentre, u ok si se cumplen las seis.
 Resultado Plataforma::verificarReglas() const {
     Resultado r = verificarAnfitrionRegistrado();
     if (!r.esExito()) return r;
@@ -92,5 +106,7 @@ Resultado Plataforma::verificarReglas() const {
     if (!r.esExito()) return r;
     r = verificarCoherenciaReserva();
     if (!r.esExito()) return r;
-    return Resultado::ok("Se cumplen R1, R2, R3, R4 y R5.");
+    r = verificarSinDobleReserva();
+    if (!r.esExito()) return r;
+    return Resultado::ok("Se cumplen R1, R2, R3, R4, R5 y R6.");
 }

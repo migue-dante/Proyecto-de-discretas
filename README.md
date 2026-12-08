@@ -27,19 +27,6 @@ La entrega tiene dos partes:
 
 ## Normas del enunciado que afectan el código
 
-- Grupo de **cuatro** integrantes (autorizado por el profesor por correo).
-- **Todos** los archivos llevan este encabezado:
-
-  ```cpp
-  // Integrante1: PrimerNombre SegundoApellido – código1
-  // Integrante2: PrimerNombre SegundoApellido – código2
-  // Integrante3: PrimerNombre SegundoApellido – código3
-  // Integrante4: PrimerNombre SegundoApellido – código4
-  // Docente: Luis Germán Toro Pareja
-  // Número de grupo:
-  // Proyecto Final
-  ```
-
 - Cada función con sus comentarios.
 - Sin `new` ni `delete`.
 - Se puede usar IA como apoyo (el profesor lo permite), pero **cada integrante debe poder sustentar y explicar** todo el código que entregue. No se permite copiar código de compañeros ni de otros grupos.

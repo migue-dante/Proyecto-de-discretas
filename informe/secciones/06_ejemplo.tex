@@ -143,10 +143,12 @@ R6 & Los dos alojamientos con más de una reserva son $l_1$ ($r_1$ el 2026-12-14
 \subsection{Conflictos evitados}
 \label{sec:ejemplo-conflictos}
 
-Después de cargar los datos, el programa intenta siete operaciones que el modelo prohíbe.
-Todas son rechazadas y los datos quedan como estaban (se aplica el cambio, se comprueban
-las reglas y se deshace). Para cada una se da el \emph{contraejemplo}, es decir, el
-elemento que hace falsa la fórmula.
+Con la opción 8 del menú (\texttt{DatosEjemplo::probarConflictos}), el programa intenta
+siete operaciones que el modelo prohíbe. Todas son rechazadas y los datos quedan como
+estaban: en los casos 1 a 5 se aplica el cambio, se comprueban las reglas y se deshace; en
+los casos 6 y 7 la operación se rechaza antes de aplicarse, porque falla una condición de
+entrada. Para cada una se da el \emph{contraejemplo}, es decir, el elemento que hace falsa
+la fórmula.
 
 \begin{center}
 \small

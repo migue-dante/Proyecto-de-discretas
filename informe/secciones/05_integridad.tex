@@ -17,13 +17,20 @@ Un estado del sistema (los conjuntos $\U$, $\C$, $\Lo$, $\R$ con sus funciones) 
   \mathrm{R1} \wedge \mathrm{R2} \wedge \mathrm{R3} \wedge \mathrm{R4} \wedge
   \mathrm{R5} \wedge \mathrm{R6}.
 \]
-Toda operación (registrar, publicar, reservar, cambiar el estado) sigue el mismo patrón:
+Las operaciones que agregan un elemento (registrar un usuario, crear una categoría,
+publicar un alojamiento y reservar) siguen el mismo patrón:
 \begin{enumerate}
   \item se aplica el cambio;
   \item se comprueba la conjunción anterior;
   \item si alguna regla es falsa, se deshace el cambio y se informa de qué regla falló y
         cuál es el contraejemplo.
 \end{enumerate}
+Antes del paso 1 se revisan los datos de entrada
+(sección~\ref{sec:otras-condiciones}); si no pasan, la operación se rechaza sin tocar
+nada. Cambiar el estado de una reserva no necesita los pasos 2 y 3: pasar de
+\emph{pendiente} a \emph{completada} o a \emph{cancelada} no modifica $\anf$, $\cat$,
+$\hue$, $\alo$, $\ane$ ni $\fec$, y una reserva cancelada deja de contar en R6, así que
+ninguna regla puede volverse falsa.
 Así el sistema pasa siempre de un estado válido a otro estado válido, y una operación
 rechazada deja los datos exactamente como estaban.
 

@@ -1,5 +1,4 @@
 % Sección: Relaciones y funciones
-% Responsable: Integrante 2 (criterio 3, 0.5 puntos)
 \section{Relaciones y funciones}
 \label{sec:relaciones-funciones}
 
@@ -18,8 +17,8 @@ El modelo define dos relaciones principales a partir de las entidades básicas:
   \[
     \Publica = \{ (u, l) \in \U \times \Lo \mid \anf(l) = u \}.
   \]
-  Su dominio es el conjunto de anfitriones $\operatorname{Dom}(\Publica) = \A = \{u_1, u_3, u_5\}$ y su
-  rango es el total de alojamientos publicados $\operatorname{Ran}(\Publica) = \Lo = \{l_1, l_2, l_3, l_4, l_5\}$.
+  Su dominio es el conjunto de anfitriones $\Dom(\Publica) = \A = \{u_1, u_3, u_5\}$ y su
+  rango es el total de alojamientos publicados $\Ran(\Publica) = \Lo = \{l_1, l_2, l_3, l_4, l_5\}$.
   Con los datos de la sección~\ref{sec:ejemplo}, la relación por extensión es:
   \[
     \Publica = \{ (u_1, l_1),\, (u_1, l_2),\, (u_3, l_3),\, (u_5, l_4),\, (u_5, l_5) \}.
@@ -92,7 +91,7 @@ $\SeHospedoCon \subseteq \U \times \U$ & No (irreflexiva) & No & Sí (en el ejem
 \end{tabular}
 \end{center}
 
-\subsection{Funciones del modelo y análisis de $\Publica$}
+\subsection{Funciones del modelo y análisis de \texorpdfstring{$\Publica$}{Publica}}
 \label{sec:funciones-modelo}
 
 Para que una relación $f \subseteq X \times Y$ sea una \emph{función} ($f : X \to Y$), debe cumplir dos
@@ -134,3 +133,66 @@ $\est$ & $\R \to \E$ & Estado de la reserva ($\text{pendiente}$, $\text{completa
 \bottomrule
 \end{tabular}
 \end{center}
+
+\paragraph{Inyectividad y sobreyectividad.} Con los datos de la sección~\ref{sec:ejemplo}
+(son los mismos que muestra la opción 5 del menú):
+\begin{center}
+\small
+\begin{tabular}{@{}lllp{6.2cm}@{}}
+\toprule
+Función & Inyectiva & Sobreyectiva & Testigo en el ejemplo \\
+\midrule
+$\anf$ & No & Sobre $\U$ no; sobre $\A$ sí & $\anf(l_1) = \anf(l_2) = u_1$; $u_2$ no publica nada \\
+$\cat$ & No & No & $\cat(l_1) = \cat(l_3) = c_1$; ningún alojamiento está en $c_2$ \\
+$\pre$ & No se exige & No & En el ejemplo los cinco precios son distintos, pero dos
+         alojamientos podrían costar lo mismo \\
+$\des$ & No se exige & No & Igual que $\pre$: solo R4 impide repetir la terna completa \\
+$\hue$ & No se exige & Sobre $\U$ no; sobre $\Hu$ sí & $u_1$ y $u_5$ no reservan; $\Hu$ es
+         justamente la imagen de $\hue$ \\
+$\alo$ & No & Sí (en el ejemplo) & $\alo(r_1) = \alo(r_6) = l_1$; los cinco alojamientos
+         tienen alguna reserva \\
+$\ane$ & No & Sobre $\U$ no; sobre $\A$ sí (en el ejemplo) & $\ane(r_1) = \ane(r_4) = u_1$ \\
+$\fec$ & No se exige & No & R6 permite la misma fecha en alojamientos distintos \\
+$\est$ & No & Sí & $\est(r_2) = \est(r_4) = \text{pendiente}$; aparecen los tres estados \\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{No se exige} quiere decir que en el ejemplo la función resulta inyectiva, pero
+ninguna regla lo obliga: otro conjunto de datos válido podría no serlo.
+
+\subsection{Composición de funciones}
+\label{sec:composicion}
+
+El anfitrión de una reserva es el dueño del alojamiento reservado. Como el codominio de
+$\alo$ ($\Lo$) es el dominio de $\anf$, se pueden componer:
+\[
+  \ane = \anf \circ \alo, \qquad \ane(r) = \anf(\alo(r)) \quad \forall r \in \R .
+\]
+Por ejemplo, $\alo(r_2) = l_3$ y $\anf(l_3) = u_3$, así que $\ane(r_2) = u_3$. Esta igualdad
+es la regla R5 (sección~\ref{sec:r5}), y el programa la comprueba en la opción 5 del menú
+comparando los pares de $\ane$ con los de $\anf \circ \alo$.
+
+\subsection{Conexión con el programa}
+\label{sec:relaciones-programa}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{5cm}p{10.4cm}@{}}
+\toprule
+Clase o método & Qué representa \\
+\midrule
+\texttt{Relacion} & Una relación $R \subseteq X \times Y$, guardada como lista de pares $(a, b)$ \\
+\texttt{dominio}, \texttt{imagen} & $\Dom(R)$ y $\Ran(R)$ \\
+\texttt{esIrreflexiva}, \texttt{esSimetrica}, \texttt{esAntisimetrica}, \texttt{esTransitiva}
+  & Las propiedades de la tabla anterior, cada una como un $\forall$ \\
+\texttt{esFuncion} & Unicidad de la imagen; para $\Publica$ da \emph{no} \\
+\texttt{Funcion} & Hereda de \texttt{Relacion} porque una función es una relación; su
+  \texttt{agregar} rechaza una segunda imagen para el mismo elemento \\
+\texttt{esTotal}, \texttt{esInyectiva}, \texttt{esSobreyectiva} & Existencia, inyectividad
+  y sobreyectividad sobre un conjunto dado \\
+\texttt{compuestaCon} & $f \circ g$; \texttt{anf.compuestaCon(alo)} da $\ane$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+La opción 5 del menú imprime las funciones con estas propiedades y la opción 6 imprime
+$\Publica$ y $\SeHospedoCon$ con las suyas.

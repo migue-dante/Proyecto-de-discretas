@@ -1,6 +1,202 @@
 % Sección: Propiedades en lógica de primer orden
-% Responsable: Integrante 3 (criterio 4)
+% Responsable: Integrante 3 (criterio 4, 0.7 puntos)
 \section{Propiedades en lógica de primer orden}
+\label{sec:logica}
 
-% TODO(Integrante 3 (criterio 4)): escribir esta sección. Usar la notación de main.tex (\U, \Lo, \anf, ...).
-\textit{Pendiente.}
+En esta sección se expresan con lógica de primer orden las propiedades del modelo. Las
+fórmulas de este apartado \emph{describen} cómo es el sistema; las condiciones que el
+sistema \emph{obliga} a cumplir (reglas de integridad) se estudian en la
+sección~\ref{sec:integridad}.
+
+\subsection{El lenguaje}
+\label{sec:lenguaje}
+
+\paragraph{Dominio y variables.} Las variables se escriben con la letra del conjunto al
+que pertenecen: $u, v \in \U$; $l, l_1, l_2 \in \Lo$; $c \in \C$; $r, r_1, r_2 \in \R$.
+Cada cuantificador indica su conjunto: $\forall l \in \Lo : P(l)$ abrevia
+$\forall l\,(l \in \Lo \rightarrow P(l))$ y $\exists l \in \Lo : P(l)$ abrevia
+$\exists l\,(l \in \Lo \wedge P(l))$.
+
+\paragraph{Símbolos de función.} Son las funciones del modelo (todas totales):
+\[
+\begin{aligned}
+  &\anf : \Lo \to \U, \quad \cat : \Lo \to \C, \quad \pre : \Lo \to \mathbb{N}^{+}, \quad
+    \des : \Lo \to \Tx,\\
+  &\hue : \R \to \U, \quad \alo : \R \to \Lo, \quad \ane : \R \to \U, \quad
+    \fec : \R \to \F, \quad \est : \R \to \E .
+\end{aligned}
+\]
+
+\paragraph{Predicados.} Además de la igualdad ($=$) y la pertenencia ($\in$), se usan dos
+predicados definidos con las funciones anteriores:
+\begin{align*}
+  \Publica(u, l) &\;:\Longleftrightarrow\; \anf(l) = u, \\
+  \SeHospedoCon(u, v) &\;:\Longleftrightarrow\; \exists r \in \R :
+      \bigl(\hue(r) = u \wedge \ane(r) = v\bigr).
+\end{align*}
+$\Publica(u, l)$ se lee <<$u$ publica $l$>> y $\SeHospedoCon(u, v)$ se lee <<$u$ se
+hospedó con $v$>>. Son las relaciones $\Publica \subseteq \U \times \Lo$ y
+$\SeHospedoCon \subseteq \U \times \U$ del modelo.
+
+\paragraph{Conectivos.} Se usan $\neg$, $\wedge$, $\vee$, $\rightarrow$ y
+$\leftrightarrow$. Para el tipo de una función se escribe $\to$ y para la implicación
+lógica $\rightarrow$.
+
+\subsection{Propiedades estructurales}
+\label{sec:propiedades-estructurales}
+
+Cada propiedad lleva su fórmula, su lectura en español y si se cumple en el ejemplo de la
+sección~\ref{sec:ejemplo}. P1 a P4 se deducen de las definiciones de $\A$ y $\Hu$, de que
+las funciones son totales y de las reglas R1 y R2; P5 a P7 pueden ser verdaderas o falsas
+según los datos.
+
+\begin{description}
+  \item[P1.\ Todo alojamiento tiene un anfitrión.]
+  \[
+    \forall l \in \Lo : \exists u \in \A : \anf(l) = u .
+  \]
+  Cada alojamiento lo publica alguien que, por R1, está en $\U$ y, por la definición de
+  $\A$, es anfitrión. Es el ejemplo típico de un $\forall$ seguido de un $\exists$: el
+  anfitrión \emph{depende} del alojamiento.
+
+  \item[P2.\ Todo anfitrión tiene al menos un alojamiento.]
+  \[
+    \forall u \in \A : \exists l \in \Lo : \anf(l) = u .
+  \]
+  Es la definición de $\A$ leída al revés.
+
+  \item[P3.\ Todo huésped hizo al menos una reserva.]
+  \[
+    \forall u \in \Hu : \exists r \in \R : \hue(r) = u .
+  \]
+
+  \item[P4.\ Todo alojamiento tiene exactamente una categoría.]
+  \[
+    \forall l \in \Lo : \exists c \in \C : \bigl(\cat(l) = c \wedge
+       \forall c' \in \C : (\cat(l) = c' \rightarrow c' = c)\bigr),
+  \]
+  que se abrevia $\forall l \in \Lo : \exists!\, c \in \C : \cat(l) = c$. La existencia
+  en $\C$ la garantiza R2 y la unicidad viene de que $\cat$ es función: un mismo $l$ no
+  puede tener dos imágenes distintas.
+
+  \item[P5.\ Un anfitrión puede tener varios alojamientos.]
+  \[
+    \exists l_1, l_2 \in \Lo : \bigl(l_1 \neq l_2 \wedge \anf(l_1) = \anf(l_2)\bigr).
+  \]
+  Se cumple en el ejemplo: $l_1$ y $l_2$ son de $u_1$. Equivale a decir que $\anf$ \emph{no}
+  es inyectiva (sección~\ref{sec:negaciones}).
+
+  \item[P6.\ Un usuario puede ser anfitrión y huésped a la vez.]
+  \[
+    \exists u \in \U : (u \in \A \wedge u \in \Hu),
+  \]
+  es decir, $\A \cap \Hu \neq \varnothing$. Se cumple en el ejemplo con $u_3$, que publica
+  $l_3$ y reserva $l_4$.
+
+  \item[P7.\ No hay un usuario que sea anfitrión de todos los alojamientos.]
+  \[
+    \neg\, \exists u \in \U : \forall l \in \Lo : \anf(l) = u .
+  \]
+  Se cumple en el ejemplo, porque hay tres anfitriones distintos. No es una regla: si un
+  único usuario publicara todo, el modelo seguiría siendo válido y esta fórmula sería
+  falsa.
+\end{description}
+
+\subsection{Orden de los cuantificadores}
+\label{sec:orden-cuantificadores}
+
+Cambiar el orden de $\forall$ y $\exists$ cambia el significado. Con los mismos símbolos:
+\begin{align*}
+  &\forall l \in \Lo : \exists u \in \U : \anf(l) = u
+    && \text{(cada alojamiento tiene \emph{algún} anfitrión),}\\
+  &\exists u \in \U : \forall l \in \Lo : \anf(l) = u
+    && \text{(hay \emph{un} usuario que es anfitrión de todos).}
+\end{align*}
+La primera es verdadera en todo estado válido; la segunda es la negación de P7 y es falsa
+en el ejemplo. La segunda implica la primera, pero no al revés: $\exists\forall$ implica
+$\forall\exists$, y $\forall\exists$ no implica $\exists\forall$.
+
+\subsection{Negaciones y contraejemplos}
+\label{sec:negaciones}
+
+Para refutar una propiedad $\forall$ basta un contraejemplo; para refutar una $\exists$
+hay que probar que falla para todos los elementos. Se usan las equivalencias
+\[
+  \neg\forall x\, P(x) \equiv \exists x\, \neg P(x), \qquad
+  \neg\exists x\, P(x) \equiv \forall x\, \neg P(x), \qquad
+  \neg(p \rightarrow q) \equiv p \wedge \neg q .
+\]
+
+\paragraph{Ejemplo 1: $\anf$ no es inyectiva.} Que $\anf$ fuera inyectiva se escribiría
+$\forall l_1, l_2 \in \Lo : (\anf(l_1) = \anf(l_2) \rightarrow l_1 = l_2)$. Su negación
+es
+\[
+  \exists l_1, l_2 \in \Lo : \bigl(\anf(l_1) = \anf(l_2) \wedge l_1 \neq l_2\bigr),
+\]
+que es P5. En el ejemplo, el contraejemplo es el par $(l_1, l_2)$.
+
+\paragraph{Ejemplo 2: $\hue$ es inyectiva en el ejemplo, pero no por regla.} En los
+datos cada huésped aparece en una sola reserva, así que
+$\forall r_1, r_2 \in \R : (\hue(r_1) = \hue(r_2) \rightarrow r_1 = r_2)$ es verdadera.
+No es una propiedad que el sistema obligue a cumplir: si $u_2$ reservara una segunda vez,
+la fórmula sería falsa y el modelo seguiría siendo válido.
+
+\paragraph{Ejemplo 3: <<nadie reserva su propio alojamiento>>.} Estas dos formas son
+equivalentes:
+\[
+  \forall r \in \R : \hue(r) \neq \ane(r)
+  \quad\equiv\quad
+  \neg\,\exists r \in \R : \hue(r) = \ane(r).
+\]
+La segunda es la que usa el programa al rechazar una reserva: el $r$ que aparece en la
+negación es el contraejemplo que se muestra en el mensaje de error.
+
+\subsection{Consecuencias de las reglas}
+\label{sec:consecuencias}
+
+Algunas propiedades no se imponen: se deducen de las reglas R1 a R6 de la
+sección~\ref{sec:integridad}.
+
+\paragraph{C1. $\SeHospedoCon$ es irreflexiva.} Es decir,
+$\forall u \in \U : \neg\,\SeHospedoCon(u, u)$.
+\emph{Justificación.} Si fuera $\SeHospedoCon(u, u)$ para algún $u$, existiría $r \in \R$
+con $\hue(r) = u$ y $\ane(r) = u$, luego $\hue(r) = \ane(r)$, y eso contradice R3.
+
+\paragraph{C2. Todo anfitrión de una reserva es un anfitrión del sistema.} Es decir,
+$\forall r \in \R : \ane(r) \in \A$.
+\emph{Justificación.} Por R5, $\ane(r) = \anf(\alo(r))$. Como $\alo(r) \in \Lo$, hay un
+alojamiento $l = \alo(r)$ cuyo anfitrión es $\ane(r)$; por R1 ese anfitrión está en $\U$
+y, por la definición de $\A$, $\ane(r) \in \A$.
+
+\paragraph{C3. Un huésped nunca reserva un alojamiento propio.} Es decir,
+$\forall r \in \R : \hue(r) \neq \anf(\alo(r))$.
+\emph{Justificación.} Por R5, $\ane(r) = \anf(\alo(r))$; sustituyendo en R3
+($\hue(r) \neq \ane(r)$) queda $\hue(r) \neq \anf(\alo(r))$.
+
+\subsection{Resumen}
+\label{sec:resumen-logica}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{7cm}l@{}}
+\toprule
+ & Propiedad & ¿Se cumple en el ejemplo? \\
+\midrule
+P1 & Todo alojamiento tiene un anfitrión en $\A$ & Sí \\
+P2 & Todo anfitrión tiene al menos un alojamiento & Sí \\
+P3 & Todo huésped hizo al menos una reserva & Sí \\
+P4 & Todo alojamiento tiene exactamente una categoría & Sí \\
+P5 & Un anfitrión tiene varios alojamientos ($\anf$ no inyectiva) & Sí ($l_1, l_2$) \\
+P6 & Hay un usuario en $\A \cap \Hu$ & Sí ($u_3$) \\
+P7 & Nadie es anfitrión de todos los alojamientos & Sí \\
+C1 & $\SeHospedoCon$ es irreflexiva & Sí \\
+C2 & $\forall r \in \R : \ane(r) \in \A$ & Sí \\
+C3 & $\forall r \in \R : \hue(r) \neq \anf(\alo(r))$ & Sí \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+En el programa, las propiedades sobre funciones y relaciones se comprueban con las
+clases \texttt{Funcion} y \texttt{Relacion}. Por ejemplo, el método
+\texttt{esIrreflexiva} de \texttt{Relacion} comprueba C1 sobre la relación
+$\SeHospedoCon$.

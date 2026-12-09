@@ -1,6 +1,6 @@
 % Sección: Propiedades de los conjuntos
 % Responsable: Miguel (criterio 2, 0.5 puntos)
-\section{Propiedades de los conjuntos}
+\section{Propiedades de los conjuntos}\label{sec:propiedades}
 
 \subsection{Contenencias}
 
@@ -46,7 +46,7 @@ significa que no hay dos usuarios con el mismo identificador, ni dos alojamiento
 dos reservas. Formalmente, la función que asigna a cada usuario su identificador es
 inyectiva:
 \[
-  \forall u, v \in \U : \; \mathrm{id}(u) = \mathrm{id}(v) \rightarrow u = v .
+  \forall u, v \in \U : \; \id(u) = \id(v) \rightarrow u = v .
 \]
 En la simulación, \texttt{Conjunto::agregar} no inserta un elemento que ya está y las
 operaciones de registro rechazan un identificador repetido.
@@ -59,7 +59,7 @@ entre sus cardinalidades:
   \item $|\A| \le |\U|$ y $|\Hu| \le |\U|$, porque son subconjuntos de $\U$.
   \item $|\A| \le |\Lo|$: cada anfitrión tiene al menos un alojamiento y cada
         alojamiento tiene un solo anfitrión, así que hay al menos tantos alojamientos
-        como anfitriones. (La función $\anf : \Lo \to \A$ es sobreyectiva.)
+        como anfitriones. (La función $\anf$, con su codominio restringido a $\A$, es sobreyectiva.)
   \item $|\Hu| \le |\R|$: cada huésped hizo al menos una reserva y cada reserva tiene un
         solo huésped.
   \item $|\E| = 3$ y, para las categorías del ejemplo, $|\C| = 5$.
@@ -86,14 +86,14 @@ esta sección, y el archivo \texttt{pruebas/prueba\_base.cpp} comprueba sus prop
 \begin{center}
 \begin{tabular}{@{}ll@{}}
 \toprule
-Propiedad & Método \\
+Propiedad ($X, Y$ conjuntos cualesquiera) & Método \\
 \midrule
-$x \in A$ & \texttt{contiene} \\
-$A \cup B$, $A \cap B$, $A \setminus B$ & \texttt{unir}, \texttt{interseccion}, \texttt{diferencia} \\
-$A \subseteq B$ & \texttt{esSubconjuntoDe} \\
-$A = B$ (doble contenencia) & \texttt{esIgualA} \\
-$A \cap B = \varnothing$ & \texttt{sonDisjuntos} \\
-$|A|$ & \texttt{cardinalidad} \\
+$x \in X$ & \texttt{contiene} \\
+$X \cup Y$, $X \cap Y$, $X \setminus Y$ & \texttt{unir}, \texttt{interseccion}, \texttt{diferencia} \\
+$X \subseteq Y$ & \texttt{esSubconjuntoDe} \\
+$X = Y$ (doble contenencia) & \texttt{esIgualA} \\
+$X \cap Y = \varnothing$ & \texttt{sonDisjuntos} \\
+$|X|$ & \texttt{cardinalidad} \\
 \bottomrule
 \end{tabular}
 \end{center}

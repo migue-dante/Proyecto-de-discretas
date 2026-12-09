@@ -1,6 +1,206 @@
 % Sección: Reglas de integridad
-% Responsable: Integrante 3 (criterio 5)
+% Responsable: Integrante 3 (criterio 5, 0.7 puntos)
 \section{Reglas de integridad}
+\label{sec:integridad}
 
-% TODO(Integrante 3 (criterio 5)): escribir esta sección. Usar la notación de main.tex (\U, \Lo, \anf, ...).
-\textit{Pendiente.}
+Una \emph{regla de integridad} es una fórmula que el sistema debe cumplir siempre. El
+modelo tiene seis, R1 a R6. Cada una se presenta con su fórmula, su lectura, lo que
+significa que se viole (la negación, que entrega el contraejemplo) y el método de la clase
+\texttt{Plataforma} que la comprueba.
+
+\subsection{Cómo se aplican}
+\label{sec:como-se-aplican}
+
+Un estado del sistema (los conjuntos $\U$, $\C$, $\Lo$, $\R$ con sus funciones) es
+\emph{válido} cuando cumple todas las reglas a la vez:
+\[
+  \mathrm{R1} \wedge \mathrm{R2} \wedge \mathrm{R3} \wedge \mathrm{R4} \wedge
+  \mathrm{R5} \wedge \mathrm{R6}.
+\]
+Toda operación (registrar, publicar, reservar, cambiar el estado) sigue el mismo patrón:
+\begin{enumerate}
+  \item se aplica el cambio;
+  \item se comprueba la conjunción anterior;
+  \item si alguna regla es falsa, se deshace el cambio y se informa de qué regla falló y
+        cuál es el contraejemplo.
+\end{enumerate}
+Así el sistema pasa siempre de un estado válido a otro estado válido, y una operación
+rechazada deja los datos exactamente como estaban.
+
+Como cada regla empieza con $\forall$, su negación empieza con $\exists$
+($\neg\forall x\, P(x) \equiv \exists x\, \neg P(x)$). Ese $x$ es el contraejemplo, y es
+el que el programa muestra: cada método recorre los elementos con un bucle y se detiene en
+el primero que no cumple $P$.
+
+\subsection{R1 --- Anfitrión registrado}
+\label{sec:r1}
+
+\[
+  \forall l \in \Lo : \anf(l) \in \U .
+\]
+\textit{Lectura.} El anfitrión de todo alojamiento es un usuario registrado.
+
+\textit{Por qué se usa $\in$ y no $\exists$.} Escribir $\forall l \in \Lo :
+\exists u \in \U : \anf(l) = u$ sería casi lo mismo, pero en un modelo donde $\anf$ es una
+función $\Lo \to \U$ esa fórmula es trivial. En el programa el anfitrión se guarda como un
+identificador de texto, que puede no corresponder a nadie, y R1 pide justamente que el
+identificador sea un elemento de $\U$.
+
+\textit{Violación.} $\exists l \in \Lo : \anf(l) \notin \U$. En el ejemplo:
+$u_{90}$ intenta publicar un alojamiento sin estar registrado.
+
+\textit{Método:} \texttt{verificarAnfitrionRegistrado()}.
+
+\subsection{R2 --- Categoría existente y única}
+\label{sec:r2}
+
+\[
+  \forall l \in \Lo : \cat(l) \in \C .
+\]
+\textit{Lectura.} Todo alojamiento pertenece a una categoría que existe.
+
+La \emph{unicidad} no hace falta escribirla: como $\cat$ es una función, cada
+alojamiento tiene una sola categoría (propiedad P4 de la sección~\ref{sec:logica}).
+R2 añade lo que la función no garantiza: que esa categoría sea un elemento de $\C$.
+
+\textit{Violación.} $\exists l \in \Lo : \cat(l) \notin \C$. En el ejemplo: $u_2$ publica
+un alojamiento con la categoría $c_9$, que no existe.
+
+\textit{Método:} \texttt{verificarCategoriaUnica()}.
+
+\subsection{R3 --- No auto-reserva}
+\label{sec:r3}
+
+\[
+  \forall r \in \R : \hue(r) \neq \ane(r) .
+\]
+\textit{Lectura.} Ningún usuario reserva un alojamiento suyo.
+
+\textit{Violación.} $\exists r \in \R : \hue(r) = \ane(r)$. En el ejemplo: $u_1$ intenta
+reservar $l_2$, que es su propia cabaña.
+
+\textit{Consecuencia.} $\SeHospedoCon$ es irreflexiva (C1,
+sección~\ref{sec:consecuencias}).
+
+\textit{Método:} \texttt{verificarNoAutoReserva()}.
+
+\subsection{R4 --- Sin alojamientos duplicados}
+\label{sec:r4}
+
+\[
+  \forall l_1, l_2 \in \Lo :
+  \bigl(\anf(l_1) = \anf(l_2) \wedge \pre(l_1) = \pre(l_2) \wedge
+        \des(l_1) = \des(l_2)\bigr) \rightarrow l_1 = l_2 .
+\]
+\textit{Lectura.} Un anfitrión no puede publicar dos veces el mismo alojamiento con igual
+precio y descripción.
+
+\textit{Interpretación.} Equivale a decir que la función
+$l \mapsto (\anf(l), \pre(l), \des(l))$ de $\Lo$ en $\U \times \mathbb{N}^{+} \times \Tx$
+es inyectiva. Fíjese en que $\anf$ \emph{por sí sola} no es inyectiva (P5): un anfitrión
+puede tener varios alojamientos, pero distintos entre sí por precio o por descripción.
+
+\textit{Violación.} Por $\neg(p \rightarrow q) \equiv p \wedge \neg q$:
+\[
+  \exists l_1, l_2 \in \Lo :
+  \bigl(\anf(l_1) = \anf(l_2) \wedge \pre(l_1) = \pre(l_2) \wedge
+        \des(l_1) = \des(l_2) \wedge l_1 \neq l_2\bigr).
+\]
+En el ejemplo: $u_1$ vuelve a publicar el apartamento $l_1$, con el mismo precio y la
+misma descripción.
+
+\textit{Método:} \texttt{verificarSinDuplicados()}. Recorre cada pareja $(l_i, l_j)$ con
+$i < j$ una sola vez, porque la fórmula es simétrica en $l_1$ y $l_2$.
+
+\subsection{R5 --- Coherencia de la reserva}
+\label{sec:r5}
+
+\[
+  \forall r \in \R : \ane(r) = \anf(\alo(r)) .
+\]
+\textit{Lectura.} El anfitrión guardado en una reserva es el dueño del alojamiento
+reservado. Aquí se usa la composición de funciones:
+$\anf \circ \alo : \R \to \U$ debe ser igual a $\ane$.
+
+\textit{Violación.} $\exists r \in \R : \ane(r) \neq \anf(\alo(r))$: una reserva que dice
+tener un anfitrión distinto del dueño real.
+
+\textit{Cómo se evita.} La operación \texttt{reservar} no recibe el anfitrión: lo calcula
+como $\anf(\alo(r))$. Por eso R5 no se puede violar con una operación del menú; se
+mantiene como regla porque un error de programación o unos datos cargados de otra fuente sí
+podrían romperla.
+
+\textit{Método:} \texttt{verificarCoherenciaReserva()}.
+
+\subsection{R6 --- Sin doble reserva}
+\label{sec:r6}
+
+\[
+\begin{aligned}
+  \forall r_1, r_2 \in \R :\;
+  \bigl(&\alo(r_1) = \alo(r_2) \wedge \fec(r_1) = \fec(r_2) \\
+        &\wedge\, \est(r_1) \neq \text{cancelada} \wedge \est(r_2) \neq \text{cancelada}\bigr)
+  \rightarrow r_1 = r_2 .
+\end{aligned}
+\]
+\textit{Lectura.} Un alojamiento no puede tener dos reservas activas el mismo día. Una
+reserva cancelada deja libre el día, y por eso no cuenta.
+
+\textit{Violación.} $\exists r_1, r_2 \in \R$ distintas, con el mismo alojamiento y la misma
+fecha, ninguna cancelada. En el ejemplo: $u_8$ intenta reservar $l_3$ el 2026-12-20, día en
+que ya existe la reserva pendiente $r_2$.
+
+\textit{Método:} \texttt{verificarSinDobleReserva()}, con el mismo recorrido de parejas
+$i < j$ que R4.
+
+\subsection{Otras condiciones que el sistema comprueba}
+\label{sec:otras-condiciones}
+
+Además de R1 a R6, las operaciones validan los datos antes de aplicarlos. No son reglas
+sobre el estado, sino condiciones de entrada que mantienen bien definido el modelo:
+\begin{itemize}
+  \item \emph{Los conjuntos básicos son disjuntos.} El identificador de un usuario empieza
+        por \texttt{u}, el de una categoría por \texttt{c}, el de un alojamiento por
+        \texttt{l} y el de una reserva por \texttt{r} (sección~\ref{sec:conjuntos}); así
+        $\U \cap \Lo = \varnothing$ y los demás pares.
+  \item \emph{Unicidad de identificadores y de correo.} La función
+        $\id : \U \to \text{identificadores}$ es inyectiva y dos usuarios no comparten correo.
+  \item \emph{Tipos de las funciones.} En una reserva, el huésped debe ser un elemento de
+        $\U$ ($\hue : \R \to \U$), el alojamiento un elemento de $\Lo$
+        ($\alo : \R \to \Lo$) y la fecha un elemento de $\F$, es decir, una fecha del
+        calendario escrita AAAA-MM-DD ($\fec : \R \to \F$). El precio debe ser positivo
+        ($\pre : \Lo \to \mathbb{N}^{+}$).
+  \item \emph{Cambio de estado.} Solo una reserva \emph{pendiente} puede pasar a
+        \emph{completada} o a \emph{cancelada}; una reserva en cualquiera de esos dos
+        estados ya no cambia:
+        \[
+          \forall r \in \R :
+          \bigl(\est_{\text{antes}}(r) \neq \text{pendiente} \rightarrow
+                \est_{\text{después}}(r) = \est_{\text{antes}}(r)\bigr).
+        \]
+\end{itemize}
+
+\subsection{Resumen}
+\label{sec:resumen-integridad}
+
+\begin{center}
+\small
+\begin{tabular}{@{}llp{3.2cm}l@{}}
+\toprule
+ & Fórmula & Se viola cuando\ldots & Método \\
+\midrule
+R1 & $\forall l \in \Lo : \anf(l) \in \U$ & el anfitrión no está registrado &
+     \texttt{verificarAnfitrionRegistrado} \\
+R2 & $\forall l \in \Lo : \cat(l) \in \C$ & la categoría no existe &
+     \texttt{verificarCategoriaUnica} \\
+R3 & $\forall r \in \R : \hue(r) \neq \ane(r)$ & alguien reserva lo suyo &
+     \texttt{verificarNoAutoReserva} \\
+R4 & $(\anf, \pre, \des)$ es inyectiva & hay un alojamiento repetido &
+     \texttt{verificarSinDuplicados} \\
+R5 & $\forall r \in \R : \ane(r) = \anf(\alo(r))$ & el anfitrión de la reserva no es el dueño &
+     \texttt{verificarCoherenciaReserva} \\
+R6 & sin dos reservas activas el mismo día & un alojamiento se reserva dos veces el mismo día &
+     \texttt{verificarSinDobleReserva} \\
+\bottomrule
+\end{tabular}
+\end{center}

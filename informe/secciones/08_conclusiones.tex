@@ -1,5 +1,29 @@
 % Sección: Conclusiones
 \section{Conclusiones}
+\label{sec:conclusiones}
 
-% TODO(Integrante 2): escribir esta sección. Usar la notación de main.tex (\U, \Lo, \anf, ...).
-\textit{Pendiente.}
+El modelamiento formal del sistema de publicación y reserva de alojamientos mediante conjuntos,
+relaciones, funciones y lógica de primer orden permitió traducir reglas de negocio cotidianas en
+invariantes matemáticos verificables sin ambigüedad. Definir subconjuntos por comprensión como
+$\A$ y $\Hu$ a partir de $\U$, en lugar de almacenarlos como entidades independientes, elimina la
+redundancia de datos y evita inconsistencias de sincronización cuando un usuario cambia de rol o
+actúa simultáneamente como anfitrión y huésped ($\A \cap \Hu \neq \varnothing$).
+
+Asimismo, la distinción entre relaciones y funciones resultó determinante para estructurar la
+arquitectura del sistema: mientras la relación $\Publica \subseteq \U \times \Lo$ es de uno a
+muchos (impidiendo modelarla como función de $\U$ en $\Lo$), su inversa $\anf : \Lo \to \U$ y la
+composición $\ane = \anf \circ \alo$ garantizan que cada alojamiento y cada reserva tengan un
+propietario único y trazable. Por su parte, las reglas de integridad R1 a R6 formalizadas con
+cuantificadores universales permiten detectar y bloquear estados inválidos ---como auto-reservas,
+publicaciones duplicadas o colisiones de fecha en un mismo alojamiento--- antes de comprometer
+el estado del sistema.
+
+En el contexto de los sistemas reales de comercio electrónico y plataformas colaborativas como
+Airbnb, este enfoque constituye la base conceptual del diseño de bases de datos relacionales
+(llaves primarias, llaves foráneas y restricciones \texttt{UNIQUE} o \texttt{CHECK}) y de la
+validación transaccional en el \emph{backend}. No obstante, el análisis crítico evidencia
+limitaciones propias de un modelo discreto estático: las reservas se abstraen como fechas puntuales
+en lugar de intervalos continuos de entrada y salida, y no se incorporan aspectos operativos como
+pasarelas de pago, reputación o políticas dinámicas de reembolso. Aun así, el prototipo en C++
+demuestra que las estructuras discretas fundamentan directamente la integridad del software en
+producción.

@@ -1,12 +1,4 @@
-// Integrante1: PrimerNombre SegundoApellido – código1
-// Integrante2: PrimerNombre SegundoApellido – código2
-// Integrante3: PrimerNombre SegundoApellido – código3
-// Integrante4: PrimerNombre SegundoApellido – código4
-// Docente: Luis Germán Toro Pareja
-// Número de grupo: 52
-// Proyecto Final
-//
-// Implementación de Categoria. Responsable: Miguel (base).
+// Implementación de Categoria.
 #include "dominio/Categoria.h"
 
 // Constructor. Recibe: id y nombre de la categoría.

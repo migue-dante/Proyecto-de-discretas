@@ -1,20 +1,12 @@
-// Integrante1: PrimerNombre SegundoApellido – código1
-// Integrante2: PrimerNombre SegundoApellido – código2
-// Integrante3: PrimerNombre SegundoApellido – código3
-// Integrante4: PrimerNombre SegundoApellido – código4
-// Docente: Luis Germán Toro Pareja
-// Número de grupo: 52
-// Proyecto Final
-//
 // Plataforma: el "universo" del modelo. Guarda los conjuntos U, C, L y R,
 // ofrece las operaciones (registrar, publicar, reservar...) y verifica que
-// después de cada cambio se cumplan las reglas R1–R5 (invariantes).
+// después de cada cambio se cumplan las reglas R1–R6 (invariantes).
 //
-// La implementación está repartida en varios .cpp para que no haya choques en Git:
-//   PlataformaBase.cpp        -> Miguel        (búsquedas, getters, conjuntos U, L, C)
-//   PlataformaOperaciones.cpp -> integrante 3  (registrar, publicar, reservar, cambiarEstado)
-//   PlataformaReglas.cpp      -> integrante 3  (R1–R5)
-//   PlataformaVistas.cpp      -> integrante 2  (A, H, funciones y relaciones del modelo)
+// La implementación está repartida en varios .cpp, uno por tema:
+//   PlataformaBase.cpp        búsquedas, getters y los conjuntos U, C, L, R
+//   PlataformaOperaciones.cpp registrar, crear, publicar, reservar, cambiarEstado
+//   PlataformaReglas.cpp      reglas R1–R6
+//   PlataformaVistas.cpp      A, H y las funciones y relaciones del modelo
 #pragma once
 
 #include <string>
@@ -37,7 +29,7 @@ private:
     std::vector<Reserva> reservas;          // R
 
 public:
-    // ---------- Operaciones (PlataformaOperaciones.cpp, integrante 3) ----------
+    // ---------- Operaciones (PlataformaOperaciones.cpp) ----------
     // Patrón de todas: aplicar el cambio, verificarReglas() y, si alguna regla
     // falla, deshacer (pop_back) y devolver el error con el contraejemplo.
 
@@ -61,7 +53,7 @@ public:
     // Cambia est(r). Recibe: id de la reserva y el nuevo estado.
     Resultado cambiarEstado(const std::string& idReserva, EstadoReserva nuevo);
 
-    // ---------- Reglas R1–R5 (PlataformaReglas.cpp, integrante 3) ----------
+    // ---------- Reglas R1–R6 (PlataformaReglas.cpp) ----------
     // Cada una devuelve ok o error con el contraejemplo que la viola.
 
     Resultado verificarAnfitrionRegistrado() const; // R1: ∀l ∈ L: anf(l) ∈ U
@@ -69,11 +61,12 @@ public:
     Resultado verificarNoAutoReserva() const;       // R3: ∀r ∈ R: hue(r) ≠ ane(r)
     Resultado verificarSinDuplicados() const;       // R4: (anf, pre, des) inyectiva
     Resultado verificarCoherenciaReserva() const;   // R5: ∀r ∈ R: ane(r) = anf(alo(r))
+    Resultado verificarSinDobleReserva() const;     // R6: un alojamiento, una reserva activa por día
 
-    // Conjunción R1 ∧ R2 ∧ R3 ∧ R4 ∧ R5. Devuelve: el primer error, u ok.
+    // Conjunción R1 ∧ R2 ∧ R3 ∧ R4 ∧ R5 ∧ R6. Devuelve: el primer error, u ok.
     Resultado verificarReglas() const;
 
-    // ---------- Búsquedas y acceso (PlataformaBase.cpp, Miguel) ----------
+    // ---------- Búsquedas y acceso (PlataformaBase.cpp) ----------
 
     bool existeUsuario(const std::string& id) const;     // ¿id ∈ U?
     bool existeCategoria(const std::string& id) const;   // ¿id ∈ C?
@@ -93,13 +86,13 @@ public:
     const std::vector<Alojamiento>& getAlojamientos() const;
     const std::vector<Reserva>& getReservas() const;
 
-    // ---------- Vistas como conjuntos (PlataformaBase.cpp, Miguel) ----------
+    // ---------- Vistas como conjuntos (PlataformaBase.cpp) ----------
     Conjunto conjuntoUsuarios() const;      // U
     Conjunto conjuntoCategorias() const;    // C
     Conjunto conjuntoAlojamientos() const;  // L
     Conjunto conjuntoReservas() const;      // R
 
-    // ---------- Vistas matemáticas (PlataformaVistas.cpp, integrante 2) ----------
+    // ---------- Vistas matemáticas (PlataformaVistas.cpp) ----------
     Conjunto anfitriones() const;  // A = {u ∈ U | ∃l ∈ L: anf(l) = u}
     Conjunto huespedes() const;    // H = {u ∈ U | ∃r ∈ R: hue(r) = u}
 

@@ -1,14 +1,5 @@
-// Integrante1: PrimerNombre SegundoApellido – código1
-// Integrante2: PrimerNombre SegundoApellido – código2
-// Integrante3: PrimerNombre SegundoApellido – código3
-// Integrante4: PrimerNombre SegundoApellido – código4
-// Docente: Luis Germán Toro Pareja
-// Número de grupo: 52
-// Proyecto Final
-//
 // DatosEjemplo.cpp: el escenario del informe. Cumple los mínimos del enunciado
 // (6 huéspedes, 3 anfitriones, 4 alojamientos) y deja ejemplos de conflictos.
-// Responsable: integrante 4.
 #include "app/DatosEjemplo.h"
 
 // Carga el escenario válido. Todas estas operaciones deben ser aceptadas.
@@ -54,25 +45,30 @@ void DatosEjemplo::cargar(Plataforma& p) {
 }
 
 // Intenta operaciones prohibidas; cada una debe ser rechazada y la plataforma
-// queda igual que antes. Recibe: la plataforma ya cargada.
+// queda igual que antes. Usa ids de la serie 90 (r90, l90, u90...), que el menú
+// no sugiere, para que lo que se cree a mano en la demo no choque con estos
+// intentos. Recibe: la plataforma ya cargada.
 // Devuelve: lista de (qué se intentó, resultado).
 std::vector<std::pair<std::string, Resultado>> DatosEjemplo::probarConflictos(Plataforma& p) {
     std::vector<std::pair<std::string, Resultado>> lista;
     lista.push_back(std::make_pair(
         std::string("u1 intenta reservar su propia cabaña l2"),
-        p.reservar("r8", "u1", "l2", "2027-02-01")));
+        p.reservar("r90", "u1", "l2", "2027-02-01")));
     lista.push_back(std::make_pair(
         std::string("u1 publica otra vez el apartamento de l1 (mismo precio y descripción)"),
-        p.publicarAlojamiento("l6", "u1", "c1", 180000, "Apartamento de dos habitaciones cerca al centro")));
+        p.publicarAlojamiento("l90", "u1", "c1", 180000, "Apartamento de dos habitaciones cerca al centro")));
     lista.push_back(std::make_pair(
-        std::string("u10 (no registrado) intenta publicar una casa"),
-        p.publicarAlojamiento("l7", "u10", "c2", 300000, "Casa campestre")));
+        std::string("u90 (no registrado) intenta publicar una casa"),
+        p.publicarAlojamiento("l91", "u90", "c2", 300000, "Casa campestre")));
     lista.push_back(std::make_pair(
         std::string("u2 publica con la categoría c9, que no existe"),
-        p.publicarAlojamiento("l8", "u2", "c9", 90000, "Glamping")));
+        p.publicarAlojamiento("l92", "u2", "c9", 90000, "Glamping")));
     lista.push_back(std::make_pair(
-        std::string("u20 (no registrado) intenta reservar l3"),
-        p.reservar("r9", "u20", "l3", "2027-02-10")));
+        std::string("u8 intenta reservar l3 el 2026-12-20, día que ya tiene r2"),
+        p.reservar("r91", "u8", "l3", "2026-12-20")));
+    lista.push_back(std::make_pair(
+        std::string("u91 (no registrado) intenta reservar l3"),
+        p.reservar("r92", "u91", "l3", "2027-02-10")));
     lista.push_back(std::make_pair(
         std::string("Volver a cambiar r1, que ya está completada"),
         p.cambiarEstado("r1", EstadoReserva::CANCELADA)));

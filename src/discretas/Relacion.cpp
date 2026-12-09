@@ -1,13 +1,4 @@
-// Integrante1: PrimerNombre SegundoApellido – código1
-// Integrante2: PrimerNombre SegundoApellido – código2
-// Integrante3: PrimerNombre SegundoApellido – código3
-// Integrante4: PrimerNombre SegundoApellido – código4
-// Docente: Luis Germán Toro Pareja
-// Número de grupo: 52
-// Proyecto Final
-//
 // Implementación de Relacion.
-// Responsable: integrante 2.
 #include "discretas/Relacion.h"
 
 // ¿(a, b) ∈ R? Recibe: a y b. Devuelve: true si el par está.
@@ -108,8 +99,10 @@ bool Relacion::esTransitiva() const {
     return true;
 }
 
-// Notación por extensión. Devuelve: texto como "{(u1, l1), (u2, l3)}".
+// Notación por extensión. Devuelve: texto como "{(u1, l1), (u2, l3)}", o "∅"
+// si no tiene pares.
 std::string Relacion::aTexto() const {
+    if (pares.empty()) return "∅";
     std::string s = "{";
     for (int i = 0; i < cardinalidad(); i++) {
         if (i > 0) s += ", ";

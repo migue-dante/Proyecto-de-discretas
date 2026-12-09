@@ -1,14 +1,6 @@
-// Integrante1: PrimerNombre SegundoApellido – código1
-// Integrante2: PrimerNombre SegundoApellido – código2
-// Integrante3: PrimerNombre SegundoApellido – código3
-// Integrante4: PrimerNombre SegundoApellido – código4
-// Docente: Luis Germán Toro Pareja
-// Número de grupo: 52
-// Proyecto Final
-//
 // PlataformaVistas.cpp: A, H y las funciones/relaciones del modelo, construidas
 // a partir de los datos guardados. Así el programa puede mostrar el modelo
-// matemático tal como está en el informe. Responsable: integrante 2.
+// matemático tal como está en el informe.
 #include "app/Plataforma.h"
 
 // A = {u ∈ U | ∃l ∈ L: anf(l) = u}. Es la imagen de anf.

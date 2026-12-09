@@ -1,16 +1,8 @@
-// Integrante1: PrimerNombre SegundoApellido – código1
-// Integrante2: PrimerNombre SegundoApellido – código2
-// Integrante3: PrimerNombre SegundoApellido – código3
-// Integrante4: PrimerNombre SegundoApellido – código4
-// Docente: Luis Germán Toro Pareja
-// Número de grupo: 52
-// Proyecto Final
-//
 // Implementación de Funcion.
-// Responsable: integrante 2.
 #include "discretas/Funcion.h"
 
-// agregar y evaluar ya están porque Plataforma los necesita para las vistas.
+// Agrega (a, b) solo si a todavía no tiene imagen, para que siga siendo función.
+// Recibe: a y b. Devuelve: true si lo agregó, false si a ya tenía imagen.
 bool Funcion::agregar(const std::string& a, const std::string& b) {
     for (const auto& p : pares) {
         if (p.first == a) return false;   // a ya tiene imagen

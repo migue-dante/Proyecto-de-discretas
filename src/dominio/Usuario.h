@@ -1,15 +1,6 @@
-// Integrante1: PrimerNombre SegundoApellido – código1
-// Integrante2: PrimerNombre SegundoApellido – código2
-// Integrante3: PrimerNombre SegundoApellido – código3
-// Integrante4: PrimerNombre SegundoApellido – código4
-// Docente: Luis Germán Toro Pareja
-// Número de grupo: 52
-// Proyecto Final
-//
 // Usuario: elemento del conjunto U.
 // Un usuario puede ser anfitrión y huésped a la vez, por eso NO hay clases
 // Anfitrion ni Huesped: los conjuntos A y H se calculan en Plataforma.
-// Responsable: Miguel (base).
 #pragma once
 
 #include <string>

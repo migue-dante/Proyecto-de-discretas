@@ -1,14 +1,5 @@
-// Integrante1: PrimerNombre SegundoApellido – código1
-// Integrante2: PrimerNombre SegundoApellido – código2
-// Integrante3: PrimerNombre SegundoApellido – código3
-// Integrante4: PrimerNombre SegundoApellido – código4
-// Docente: Luis Germán Toro Pareja
-// Número de grupo: 52
-// Proyecto Final
-//
 // DatosEjemplo: carga el escenario de prueba del informe (sección 6) y prepara
 // los intentos que deben ser rechazados (conflictos evitados).
-// Responsable: integrante 4.
 #pragma once
 
 #include <string>

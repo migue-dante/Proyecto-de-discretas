@@ -1,14 +1,5 @@
-// Integrante1: PrimerNombre SegundoApellido – código1
-// Integrante2: PrimerNombre SegundoApellido – código2
-// Integrante3: PrimerNombre SegundoApellido – código3
-// Integrante4: PrimerNombre SegundoApellido – código4
-// Docente: Luis Germán Toro Pareja
-// Número de grupo: 52
-// Proyecto Final
-//
 // Relacion: relación binaria R ⊆ A × B, guardada como lista de pares (a, b).
 // Ejemplos del modelo: Publica ⊆ U × L, SeHospedóCon ⊆ U × U.
-// Responsable de la implementación (Relacion.cpp): integrante 2.
 #pragma once
 
 #include <string>
@@ -57,7 +48,7 @@ public:
     // Devuelve los pares (solo lectura).
     const std::vector<std::pair<std::string, std::string>>& getPares() const;
 
-    // Notación por extensión: "{(u1, a1), (u1, a2)}".
+    // Notación por extensión: "{(u1, l1), (u1, l2)}". La vacía se escribe ∅.
     std::string aTexto() const;
 
     // Producto cartesiano A × B = {(a, b) | a ∈ A ∧ b ∈ B}.

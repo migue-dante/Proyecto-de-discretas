@@ -1,15 +1,6 @@
-// Integrante1: PrimerNombre SegundoApellido – código1
-// Integrante2: PrimerNombre SegundoApellido – código2
-// Integrante3: PrimerNombre SegundoApellido – código3
-// Integrante4: PrimerNombre SegundoApellido – código4
-// Docente: Luis Germán Toro Pareja
-// Número de grupo: 52
-// Proyecto Final
-//
 // Funcion: una relación donde cada elemento tiene UNA sola imagen.
 // Hereda de Relacion porque en el curso una función ES una relación.
 // Ejemplos del modelo: anf: L → U, cat: L → C, hue: R → U, alo: R → L.
-// Responsable de la implementación (Funcion.cpp): integrante 2.
 #pragma once
 
 #include <string>

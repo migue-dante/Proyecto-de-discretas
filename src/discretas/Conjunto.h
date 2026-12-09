@@ -1,15 +1,6 @@
-// Integrante1: PrimerNombre SegundoApellido – código1
-// Integrante2: PrimerNombre SegundoApellido – código2
-// Integrante3: PrimerNombre SegundoApellido – código3
-// Integrante4: PrimerNombre SegundoApellido – código4
-// Docente: Luis Germán Toro Pareja
-// Número de grupo: 52
-// Proyecto Final
-//
-// Conjunto: un conjunto finito de identificadores ("u1", "a1", ...).
+// Conjunto: un conjunto finito de identificadores ("u1", "l1", ...).
 // El std::vector solo GUARDA los elementos. Todas las operaciones
 // (∈, ∪, ∩, −, ⊆, disjuntos) están escritas a mano, como pide el enunciado.
-// Responsable: Miguel (base).
 #pragma once
 
 #include <string>
@@ -57,6 +48,6 @@ public:
     // Devuelve los elementos (solo lectura), para recorrerlos con un for.
     const std::vector<std::string>& getElementos() const;
 
-    // Notación por extensión, por ejemplo "{u1, u2}".
+    // Notación por extensión, por ejemplo "{u1, u2}". El vacío se escribe ∅.
     std::string aTexto() const;
 };

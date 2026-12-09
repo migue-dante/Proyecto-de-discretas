@@ -1,5 +1,136 @@
 % Sección: Relaciones y funciones
-\section{Relaciones y funciones}\label{sec:relaciones-funciones}
+% Responsable: Integrante 2 (criterio 3, 0.5 puntos)
+\section{Relaciones y funciones}
+\label{sec:relaciones-funciones}
 
-% TODO(Integrante 2 (criterio 3)): escribir esta sección. Usar la notación de main.tex (\U, \Lo, \anf, ...).
-\textit{Pendiente.}
+En esta sección se formalizan los vínculos entre las entidades del sistema mediante
+relaciones binarias y funciones, siguiendo la notación establecida en las secciones~\ref{sec:conjuntos}
+y~\ref{sec:propiedades}.
+
+\subsection{Relaciones binarias del sistema}
+\label{sec:relaciones-binarias}
+
+El modelo define dos relaciones principales a partir de las entidades básicas:
+
+\begin{enumerate}
+  \item \textbf{Relación de publicación} ($\Publica \subseteq \U \times \Lo$): vincula a cada
+  usuario con los alojamientos que ha publicado en la plataforma. Se define por comprensión como
+  \[
+    \Publica = \{ (u, l) \in \U \times \Lo \mid \anf(l) = u \}.
+  \]
+  Su dominio es el conjunto de anfitriones $\operatorname{Dom}(\Publica) = \A = \{u_1, u_3, u_5\}$ y su
+  rango es el total de alojamientos publicados $\operatorname{Ran}(\Publica) = \Lo = \{l_1, l_2, l_3, l_4, l_5\}$.
+  Con los datos de la sección~\ref{sec:ejemplo}, la relación por extensión es:
+  \[
+    \Publica = \{ (u_1, l_1),\, (u_1, l_2),\, (u_3, l_3),\, (u_5, l_4),\, (u_5, l_5) \}.
+  \]
+
+  \item \textbf{Relación de hospedaje} ($\SeHospedoCon \subseteq \U \times \U$): es una relación
+  homogénea sobre $\U$ que vincula a cada huésped con el anfitrión del alojamiento que reservó.
+  Se define por comprensión sobre el conjunto de todas las reservas registradas $\R$ (sin excluir
+  reservas pendientes ni canceladas, pues representan intentos registrados en el historial del sistema):
+  \[
+    \SeHospedoCon = \{ (\hue(r), \ane(r)) \mid r \in \R \}.
+  \]
+  Con las siete reservas de la sección~\ref{sec:ejemplo} ($r_1$ a $r_7$, incluyendo $r_3$ con
+  estado $\text{cancelada}$), los pares ordenados obtenidos por extensión son:
+  \[
+    \SeHospedoCon = \{ (u_2, u_1),\, (u_4, u_3),\, (u_6, u_5),\, (u_7, u_1),\, (u_8, u_5),\, (u_9, u_1),\, (u_3, u_5) \}.
+  \]
+\end{enumerate}
+
+\subsection{Propiedades de las relaciones}
+\label{sec:propiedades-relaciones}
+
+Las propiedades clásicas (reflexividad, simetría, antisimetría y transitividad) solo aplican a
+relaciones homogéneas definidas sobre un mismo conjunto ($R \subseteq X \times X$). Por tanto:
+
+\begin{itemize}
+  \item \textbf{Análisis sobre $\Publica$:} Dado que $\Publica \subseteq \U \times \Lo$ y los conjuntos
+  son disjuntos ($\U \cap \Lo = \varnothing$, sección~\ref{sec:propiedades}), $\Publica$ es una
+  relación heterogénea. En consecuencia, no tiene sentido evaluar reflexividad, simetría,
+  antisimetría ni transitividad sobre ella (por ejemplo, $(u_1, l_1) \in \Publica$, pero $(l_1, u_1)$
+  ni siquiera pertenece al producto cartesiano $\U \times \Lo$).
+
+  \item \textbf{Análisis sobre $\SeHospedoCon \subseteq \U \times \U$:} Al ser una relación homogénea
+  sobre $\U$, se evalúa cada propiedad formalmente:
+  \begin{enumerate}
+    \item \textbf{Reflexividad} ($\forall u \in \U : (u, u) \in \SeHospedoCon$): \textbf{No se cumple}.
+    De hecho, la relación es estrictamente \emph{irreflexiva} ($\forall u \in \U : (u, u) \notin \SeHospedoCon$),
+    tal como se demuestra en la consecuencia C1 (sección~\ref{sec:consecuencias}) a partir de la regla
+    de integridad R3 ($\hue(r) \neq \ane(r)$). En el ejemplo, ningún par tiene componentes iguales; por
+    ejemplo, $(u_1, u_1) \notin \SeHospedoCon$.
+
+    \item \textbf{Simetría} ($\forall u, v \in \U : (u, v) \in \SeHospedoCon \rightarrow (v, u) \in \SeHospedoCon$):
+    \textbf{No se cumple}. Que un usuario $u$ reserve con un anfitrión $v$ no obliga a que $v$ reserve con $u$.
+    En el ejemplo, $(u_2, u_1) \in \SeHospedoCon$, pero $(u_1, u_2) \notin \SeHospedoCon$ (de hecho, $u_2 \notin \A$).
+
+    \item \textbf{Antisimetría} ($\forall u, v \in \U : ((u, v) \in \SeHospedoCon \wedge (v, u) \in \SeHospedoCon) \rightarrow u = v$):
+    \textbf{Se cumple en el ejemplo, pero no es invariante del modelo}. En los datos de la sección~\ref{sec:ejemplo}
+    no existe ningún par $(u, v)$ cuyo inverso $(v, u)$ también pertenezca a $\SeHospedoCon$, por lo que
+    el antecedente de la implicación es siempre falso y la propiedad resulta verdadera por vacuidad.
+    Sin embargo, el modelo no la impone como regla: si $u_5$ reservara el alojamiento $l_3$ de $u_3$,
+    se tendrían $(u_3, u_5) \in \SeHospedoCon$ y $(u_5, u_3) \in \SeHospedoCon$ con $u_3 \neq u_5$,
+    rompiendo la antisimetría sin violar ninguna regla de integridad.
+
+    \item \textbf{Transitividad} ($\forall u, v, w \in \U : ((u, v) \in \SeHospedoCon \wedge (v, w) \in \SeHospedoCon) \rightarrow (u, w) \in \SeHospedoCon$):
+    \textbf{No se cumple}. En el ejemplo tenemos $(u_4, u_3) \in \SeHospedoCon$ (reserva $r_2$) y
+    $(u_3, u_5) \in \SeHospedoCon$ (reserva $r_7$), pero $(u_4, u_5) \notin \SeHospedoCon$, ya que $u_4$
+    nunca ha reservado un alojamiento de $u_5$.
+  \end{enumerate}
+\end{itemize}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Relación & Reflexiva & Simétrica & Antisimétrica & Transitiva \\
+\midrule
+$\Publica \subseteq \U \times \Lo$ & No aplica & No aplica & No aplica & No aplica \\
+$\SeHospedoCon \subseteq \U \times \U$ & No (irreflexiva) & No & Sí (en el ejemplo) & No \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Funciones del modelo y análisis de $\Publica$}
+\label{sec:funciones-modelo}
+
+Para que una relación $f \subseteq X \times Y$ sea una \emph{función} ($f : X \to Y$), debe cumplir dos
+condiciones: (i) \textbf{existencia} (todo elemento de $X$ tiene al menos una imagen en $Y$) y
+(ii) \textbf{unicidad} (ningún elemento de $X$ tiene más de una imagen en $Y$).
+
+\paragraph{¿Por qué $\Publica$ no es una función de $\U$ en $\Lo$?}
+La relación $\Publica \subseteq \U \times \Lo$ falla en ambas condiciones de definición de función:
+\begin{enumerate}
+  \item \textbf{Falla la existencia (no es total sobre $\U$):} Los usuarios que actúan únicamente como
+  huéspedes o que están inactivos no publican alojamientos. En el ejemplo, $u_2 \in \U$ no tiene
+  ningún par $(u_2, l) \in \Publica$ (porque $\U \setminus \A = \{u_2, u_4, u_6, u_7, u_8, u_9\} \neq \varnothing$).
+  \item \textbf{Falla la unicidad (multivaluada):} Un mismo anfitrión puede publicar múltiples alojamientos
+  (propiedad P5, sección~\ref{sec:logica}). En el ejemplo, $(u_1, l_1) \in \Publica$ y $(u_1, l_2) \in \Publica$
+  con $l_1 \neq l_2$ (y análogamente $u_5$ con $l_4$ y $l_5$).
+\end{enumerate}
+
+En cambio, su relación inversa $\Publica^{-1} = \{(l, u) \in \Lo \times \U \mid \anf(l) = u\}$ \textbf{sí es
+una función total}, denotada precisamente como $\anf : \Lo \to \U$, porque todo alojamiento tiene
+asignado un único anfitrión registrado (R1).
+
+\paragraph{Resumen de funciones totales del sistema.}
+Todas las asignaciones estructurales de los alojamientos y reservas se modelan mediante funciones totales:
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Función & Dominio y codominio & Significado \\
+\midrule
+$\anf$ & $\Lo \to \U$ & Anfitrión propietario del alojamiento (sobreyectiva sobre $\A$) \\
+$\cat$ & $\Lo \to \C$ & Categoría única asignada al alojamiento (R2) \\
+$\pre$ & $\Lo \to \mathbb{N}^{+}$ & Precio por noche en pesos colombianos \\
+$\des$ & $\Lo \to \Tx$ & Descripción textual del alojamiento \\
+$\hue$ & $\R \to \U$ & Huésped que realiza la reserva (sobreyectiva sobre $\Hu$) \\
+$\alo$ & $\R \to \Lo$ & Alojamiento objeto de la reserva \\
+$\ane$ & $\R \to \U$ & Anfitrión de la reserva, definido por composición $\ane = \anf \circ \alo$ (R5) \\
+$\fec$ & $\R \to \F$ & Fecha de la reserva en formato \texttt{AAAA-MM-DD} \\
+$\est$ & $\R \to \E$ & Estado de la reserva ($\text{pendiente}$, $\text{completada}$, $\text{cancelada}$) \\
+\bottomrule
+\end{tabular}
+\end{center}

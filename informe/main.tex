@@ -1,14 +1,5 @@
-% Integrante1: PrimerNombre SegundoApellido – código1
-% Integrante2: PrimerNombre SegundoApellido – código2
-% Integrante3: PrimerNombre SegundoApellido – código3
-% Integrante4: PrimerNombre SegundoApellido – código4
-% Docente: Luis Germán Toro Pareja
-% Número de grupo: 52
-% Proyecto Final
-%
-% Archivo principal del informe. Cada sección vive en secciones/ y la escribe
-% su responsable. El armado final del PDF es del integrante 4.
-% Compilar: pdflatex main.tex (dos veces, para el índice).
+% Archivo principal del informe. Cada sección vive en secciones/.
+% Compilar: pdflatex main.tex (dos veces, para el índice y las referencias).
 \documentclass[letterpaper,11pt]{article}
 
 \usepackage[utf8]{inputenc}
@@ -49,7 +40,8 @@
 
 \title{Modelamiento del sistema de publicación y reserva de alojamientos de Airbnb\\
 \large Proyecto Final · Matemáticas Discretas I · Grupo 52}
-\author{Integrante 1 \and Integrante 2 \and Integrante 3 \and Integrante 4\\
+% TODO(Miguel): primer nombre, segundo apellido y código de los tres integrantes.
+\author{Integrante 1 \and Integrante 2 \and Integrante 3\\
 Docente: Luis Germán Toro Pareja}
 \date{Diciembre de 2026}
 
@@ -58,13 +50,13 @@ Docente: Luis Germán Toro Pareja}
 \tableofcontents
 
 \input{secciones/00_introduccion}
-\input{secciones/01_conjuntos}       % Miguel   · criterio 1 (0.5)
-\input{secciones/02_propiedades}     % Miguel   · criterio 2 (0.5)
-\input{secciones/03_relaciones}      % Int. 2   · criterio 3 (0.5)
-\input{secciones/04_logica}          % Int. 3   · criterio 4 (0.7)
-\input{secciones/05_integridad}      % Int. 3   · criterio 5 (0.7)
-\input{secciones/06_ejemplo}         % Int. 4   · criterio 6 (0.6)
-\input{secciones/07_simulacion}      % Todos    · criterio 8 (1.0, el programa)
-\input{secciones/08_conclusiones}    % Int. 2   · conclusiones (criterio 7)
+\input{secciones/01_conjuntos}       % criterio 1 (0.5)
+\input{secciones/02_propiedades}     % criterio 2 (0.5)
+\input{secciones/03_relaciones}      % criterio 3 (0.5)
+\input{secciones/04_logica}          % criterio 4 (0.7)
+\input{secciones/05_integridad}      % criterio 5 (0.7)
+\input{secciones/06_ejemplo}         % criterio 6 (0.6)
+\input{secciones/07_simulacion}      % criterio 8 (1.0, el programa)
+\input{secciones/08_conclusiones}    % conclusiones (criterio 7)
 
 \end{document}

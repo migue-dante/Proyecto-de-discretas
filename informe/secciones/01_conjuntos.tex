@@ -1,0 +1,102 @@
+% Sección: Conjuntos del sistema
+\section{Conjuntos del sistema}\label{sec:conjuntos}
+
+El sistema se describe con conjuntos finitos. Cada entidad del enunciado
+(usuarios, anfitriones, alojamientos, categorías y reservas) es un conjunto, y cada
+registro concreto de la plataforma es un elemento de ese conjunto. Todos los
+elementos se nombran por un identificador único con un prefijo que indica a qué
+conjunto pertenecen: $u$ para usuarios, $l$ para alojamientos, $c$ para categorías y
+$r$ para reservas.
+
+\subsection{Conjuntos básicos}
+
+\paragraph{Usuarios.} $\U$ es el conjunto de personas registradas en la plataforma:
+\[
+  \U = \{u_1, u_2, \dots, u_n\}.
+\]
+Cada usuario $u \in \U$ tiene un identificador único, un nombre, un correo electrónico
+y una ubicación geográfica. Un usuario puede actuar como huésped, como anfitrión o
+como ambos.
+
+\paragraph{Alojamientos.} $\Lo$ es el conjunto de alojamientos publicados:
+\[
+  \Lo = \{l_1, l_2, \dots, l_m\}.
+\]
+Cada alojamiento $l \in \Lo$ tiene asignados exactamente un anfitrión, una categoría,
+un precio por noche y una descripción. Estos datos se modelan como funciones en la
+sección~\ref{sec:relaciones-funciones}: $\anf(l)$, $\cat(l)$, $\pre(l)$ y $\des(l)$.
+
+\paragraph{Categorías.} $\C$ es el conjunto de categorías con que se clasifican los
+alojamientos, por ejemplo
+\[
+  \C = \{c_1, c_2, c_3, c_4, c_5\}, \quad
+  c_1 = \text{Apartamento},\; c_2 = \text{Casa},\; c_3 = \text{Cabaña},\;
+  c_4 = \text{Habitación},\; c_5 = \text{Finca}.
+\]
+
+\paragraph{Reservas.} $\R$ es el conjunto de reservas registradas:
+\[
+  \R = \{r_1, r_2, \dots, r_k\}.
+\]
+Una reserva vincula a un huésped, un alojamiento y el anfitrión de ese alojamiento, y
+queda registrada con una fecha y un estado. Por eso cada reserva se puede ver como una
+tupla del producto cartesiano
+\[
+  r \;\longmapsto\; (\hue(r),\, \alo(r),\, \ane(r),\, \fec(r),\, \est(r))
+  \in \U \times \Lo \times \U \times \F \times \E .
+\]
+
+\paragraph{Conjuntos auxiliares.} Para describir los atributos se usan además:
+\begin{itemize}
+  \item $\E = \{\text{pendiente}, \text{completada}, \text{cancelada}\}$, los estados
+        posibles de una reserva. Es un conjunto definido por extensión y $|\E| = 3$.
+  \item $\F$, el conjunto de fechas, escritas en formato AAAA-MM-DD.
+  \item $\Tx$, el conjunto de textos (cadenas de caracteres), donde toman valor el
+        nombre, el correo, la ubicación y la descripción.
+  \item $\mathbb{N}^{+} = \{1, 2, 3, \dots\}$, donde toma valor el precio por noche en
+        pesos colombianos.
+\end{itemize}
+
+\subsection{Conjuntos definidos por comprensión}
+
+Los anfitriones y los huéspedes no se guardan aparte: se obtienen de los demás
+conjuntos. Son subconjuntos de $\U$ definidos por comprensión.
+
+\paragraph{Anfitriones.} Un anfitrión es un usuario que tiene al menos un alojamiento
+publicado:
+\[
+  \A = \{\, u \in \U \mid \exists l \in \Lo : \anf(l) = u \,\}.
+\]
+
+\paragraph{Huéspedes.} Un huésped es un usuario que ha hecho al menos una reserva:
+\[
+  \Hu = \{\, u \in \U \mid \exists r \in \R : \hue(r) = u \,\}.
+\]
+
+Definirlos así evita información repetida: si un usuario publica su primer
+alojamiento pasa a pertenecer a $\A$ sin que haya que registrarlo dos veces. En la
+simulación ocurre lo mismo: los métodos \texttt{anfitriones()} y \texttt{huespedes()}
+de la clase \texttt{Plataforma} calculan estos conjuntos a partir de los datos.
+
+\subsection{Resumen}
+
+\begin{center}
+\begin{tabular}{@{}lllp{6.2cm}@{}}
+\toprule
+Conjunto & Símbolo & Elemento & Descripción del elemento \\
+\midrule
+Usuarios     & $\U$  & $u_i$ & Persona registrada: id, nombre, correo, ubicación \\
+Anfitriones  & $\A$  & $u_i$ & Usuario con al menos un alojamiento publicado \\
+Huéspedes    & $\Hu$ & $u_i$ & Usuario con al menos una reserva \\
+Alojamientos & $\Lo$ & $l_j$ & Anfitrión, categoría, precio y descripción \\
+Categorías   & $\C$  & $c_k$ & Nombre de la categoría \\
+Reservas     & $\R$  & $r_t$ & Huésped, alojamiento, anfitrión, fecha y estado \\
+Estados      & $\E$  & ---   & pendiente, completada, cancelada \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+En el código, cada conjunto básico corresponde a una clase (\texttt{Usuario},
+\texttt{Alojamiento}, \texttt{Categoria}, \texttt{Reserva}) y a un vector de
+\texttt{Plataforma} que guarda sus elementos; $\E$ corresponde a
+\texttt{enum class EstadoReserva}.

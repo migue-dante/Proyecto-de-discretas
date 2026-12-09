@@ -1,0 +1,189 @@
+% Sección: Ejemplo del modelo con datos
+\section{Ejemplo del modelo con datos}
+\label{sec:ejemplo}
+
+Este ejemplo es el mismo que carga el programa (\texttt{DatosEjemplo::cargar}), de modo
+que cada tabla del informe se puede comparar con la salida de la simulación. Cumple los
+mínimos del enunciado: al menos 6 huéspedes (hay 7), 3 anfitriones (hay 3) y 4 alojamientos
+(hay 5).
+
+\subsection{Los conjuntos}
+\label{sec:ejemplo-conjuntos}
+
+\paragraph{Usuarios $\U$} ($|\U| = 9$).
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Id & Nombre & Ubicación & Rol \\
+\midrule
+$u_1$ & Mariana Ospina Cardona & Tuluá & anfitriona \\
+$u_2$ & Santiago Quintero Rivas & Cali & huésped \\
+$u_3$ & Valentina Mejía Ortiz & Buga & anfitriona y huésped \\
+$u_4$ & Andrés Felipe Cuéllar Parra & Palmira & huésped \\
+$u_5$ & Camilo Restrepo Lozano & Cartago & anfitrión \\
+$u_6$ & Laura Gómez Arango & Tuluá & huésped \\
+$u_7$ & Julián Herrera Muñoz & Sevilla & huésped \\
+$u_8$ & Daniela Rojas Vélez & Roldanillo & huésped \\
+$u_9$ & Sebastián Torres Mora & Zarzal & huésped \\
+\bottomrule
+\end{tabular}
+\end{center}
+(El correo de cada usuario aparece en el programa; aquí no se necesita.)
+
+\paragraph{Categorías $\C$} ($|\C| = 5$):
+$c_1 = \text{Apartamento}$, $c_2 = \text{Casa}$, $c_3 = \text{Cabaña}$,
+$c_4 = \text{Habitación}$, $c_5 = \text{Finca}$.
+
+\paragraph{Alojamientos $\Lo$} ($|\Lo| = 5$). Precio por noche en pesos colombianos.
+\begin{center}
+\small
+\begin{tabular}{@{}lllrp{6cm}@{}}
+\toprule
+$l$ & $\anf(l)$ & $\cat(l)$ & $\pre(l)$ & $\des(l)$ \\
+\midrule
+$l_1$ & $u_1$ & $c_1$ & 180\,000 & Apartamento de dos habitaciones cerca al centro \\
+$l_2$ & $u_1$ & $c_3$ & 260\,000 & Cabaña con vista a la montaña y zona de asados \\
+$l_3$ & $u_3$ & $c_1$ & 150\,000 & Apartamento amoblado con wifi y parqueadero \\
+$l_4$ & $u_5$ & $c_5$ & 450\,000 & Finca con piscina para grupos de hasta 12 personas \\
+$l_5$ & $u_5$ & $c_4$ &  70\,000 & Habitación privada cerca a la universidad \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Reservas $\R$} ($|\R| = 7$). Cada reserva es la tupla
+$(\hue(r), \alo(r), \ane(r), \fec(r), \est(r))$.
+\begin{center}
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+$r$ & $\hue(r)$ & $\alo(r)$ & $\ane(r)$ & $\fec(r)$ & $\est(r)$ \\
+\midrule
+$r_1$ & $u_2$ & $l_1$ & $u_1$ & 2026-12-14 & completada \\
+$r_2$ & $u_4$ & $l_3$ & $u_3$ & 2026-12-20 & pendiente \\
+$r_3$ & $u_6$ & $l_4$ & $u_5$ & 2026-12-24 & cancelada \\
+$r_4$ & $u_7$ & $l_2$ & $u_1$ & 2026-12-27 & pendiente \\
+$r_5$ & $u_8$ & $l_5$ & $u_5$ & 2027-01-05 & pendiente \\
+$r_6$ & $u_9$ & $l_1$ & $u_1$ & 2027-01-10 & pendiente \\
+$r_7$ & $u_3$ & $l_4$ & $u_5$ & 2027-01-15 & pendiente \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Conjuntos calculados y cardinalidades}
+\label{sec:ejemplo-calculados}
+
+Se calculan a partir de las tablas anteriores:
+\begin{align*}
+  \A  &= \{u_1, u_3, u_5\}, \\
+  \Hu &= \{u_2, u_3, u_4, u_6, u_7, u_8, u_9\}, \\
+  \A \cap \Hu &= \{u_3\}, \\
+  \A \cup \Hu &= \{u_1, \dots, u_9\} = \U .
+\end{align*}
+Las cardinalidades cumplen lo visto en la sección~\ref{sec:propiedades}:
+$|\A \cup \Hu| = |\A| + |\Hu| - |\A \cap \Hu| = 3 + 7 - 1 = 9 = |\U|$, además de
+$|\A| = 3 \le |\Lo| = 5$ y $|\Hu| = 7 \le |\R| = 7$. La partición de $\Lo$ por categoría
+es
+\[
+  \Lo_{c_1} = \{l_1, l_3\},\;
+  \Lo_{c_2} = \varnothing,\;
+  \Lo_{c_3} = \{l_2\},\;
+  \Lo_{c_4} = \{l_5\},\;
+  \Lo_{c_5} = \{l_4\},
+\]
+con $2 + 0 + 1 + 1 + 1 = 5 = |\Lo|$. La categoría $c_2$ (Casa) existe pero no tiene
+alojamientos; por eso se descartó al formar la partición (sección~\ref{sec:propiedades}).
+
+La relación $\Publica$ es $\{(u_1, l_1), (u_1, l_2), (u_3, l_3), (u_5, l_4), (u_5, l_5)\}$
+y la relación $\SeHospedoCon$ es
+\[
+  \SeHospedoCon = \{(u_2, u_1), (u_3, u_5), (u_4, u_3), (u_6, u_5), (u_7, u_1),
+                    (u_8, u_5), (u_9, u_1)\},
+\]
+con $|\SeHospedoCon| = 7$. Ningún par tiene la forma $(u, u)$: es irreflexiva (C1).
+
+\subsection{Las propiedades en el ejemplo}
+\label{sec:ejemplo-propiedades}
+
+Las propiedades de la sección~\ref{sec:logica} se comprueban sobre los datos:
+\begin{itemize}
+  \item \textbf{P5}: $\anf(l_1) = \anf(l_2) = u_1$ con $l_1 \neq l_2$, así que $\anf$ no es
+        inyectiva. Lo mismo pasa con $u_5$ ($l_4$ y $l_5$).
+  \item \textbf{P6}: $u_3 \in \A \cap \Hu$: publica $l_3$ y reserva $l_4$ (reserva $r_7$).
+  \item \textbf{P7}: hay tres anfitriones distintos, así que ningún usuario cumple
+        $\forall l : \anf(l) = u$.
+  \item \textbf{C2}: $\ane(r) \in \{u_1, u_3, u_5\} = \A$ para las siete reservas.
+\end{itemize}
+
+\subsection{Las reglas en el ejemplo}
+\label{sec:ejemplo-reglas}
+
+El estado inicial cumple las seis reglas de la sección~\ref{sec:integridad}:
+\begin{center}
+\small
+\begin{tabular}{@{}lp{9cm}@{}}
+\toprule
+Regla & Comprobación sobre los datos \\
+\midrule
+R1 & $\anf$ toma los valores $u_1, u_1, u_3, u_5, u_5$, todos en $\U$. \\
+R2 & $\cat$ toma los valores $c_1, c_3, c_1, c_5, c_4$, todos en $\C$. \\
+R3 & En ninguna reserva coinciden $\hue(r)$ y $\ane(r)$: los pares son
+     $(u_2,u_1), (u_4,u_3), (u_6,u_5), (u_7,u_1), (u_8,u_5), (u_9,u_1), (u_3,u_5)$. \\
+R4 & Las ternas $(\anf, \pre, \des)$ de los cinco alojamientos son distintas. \\
+R5 & En las siete reservas, $\ane(r) = \anf(\alo(r))$; por ejemplo $\anf(\alo(r_2)) =
+     \anf(l_3) = u_3 = \ane(r_2)$. \\
+R6 & Los dos alojamientos con más de una reserva son $l_1$ ($r_1$ el 2026-12-14 y $r_6$ el
+     2027-01-10) y $l_4$ ($r_3$ el 2026-12-24 y $r_7$ el 2027-01-15): en cada uno las
+     fechas son distintas. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Conflictos evitados}
+\label{sec:ejemplo-conflictos}
+
+Con la opción 8 del menú (\texttt{DatosEjemplo::probarConflictos}), el programa intenta
+siete operaciones que el modelo prohíbe. Todas son rechazadas y los datos quedan como
+estaban: en los casos 1 a 5 se aplica el cambio, se comprueban las reglas y se deshace; en
+los casos 6 y 7 la operación se rechaza antes de aplicarse, porque falla una condición de
+entrada. Para cada una se da el \emph{contraejemplo}, es decir, el elemento que hace falsa
+la fórmula.
+
+\begin{center}
+\small
+\begin{tabular}{@{}cp{4.3cm}lp{4.6cm}@{}}
+\toprule
+\# & Intento & Regla & Contraejemplo \\
+\midrule
+1 & $u_1$ intenta reservar $l_2$, su propia cabaña ($r_{90}$) & R3 &
+    $\hue(r_{90}) = u_1 = \ane(r_{90})$ \\
+2 & $u_1$ publica otra vez $l_1$ con igual precio y descripción ($l_{90}$) & R4 &
+    $\anf(l_1) = \anf(l_{90}) = u_1$, $\pre = 180\,000$ y $\des$ iguales, con
+    $l_1 \neq l_{90}$ \\
+3 & $u_{90}$, que no está registrado, publica una casa ($l_{91}$) & R1 &
+    $\anf(l_{91}) = u_{90} \notin \U$ \\
+4 & $u_2$ publica en la categoría $c_9$ ($l_{92}$) & R2 &
+    $\cat(l_{92}) = c_9 \notin \C$ \\
+5 & $u_8$ reserva $l_3$ el 2026-12-20 ($r_{91}$), día que ya tiene $r_2$ & R6 &
+    $\alo(r_2) = \alo(r_{91}) = l_3$, misma fecha, ninguna cancelada, $r_2 \neq r_{91}$ \\
+6 & $u_{91}$, que no está registrado, reserva $l_3$ ($r_{92}$) & $\hue : \R \to \U$ &
+    $\hue(r_{92}) = u_{91} \notin \U$ \\
+7 & Pasar $r_1$, ya completada, a cancelada & cambio de estado &
+    $\est(r_1) = \text{completada} \neq \text{pendiente}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Observaciones:
+\begin{itemize}
+  \item Los casos 1 a 5 son violaciones de R3, R4, R1, R2 y R6. En cada uno solo falla
+        una regla; el resto se sigue cumpliendo.
+  \item Los casos 6 y 7 no violan R1 a R6, sino las condiciones de entrada de la
+        sección~\ref{sec:otras-condiciones}: el primero, el tipo de la función $\hue$; el
+        segundo, la regla de cambio de estado.
+  \item R5 no aparece en la tabla porque ninguna operación del programa puede violarla:
+        $\ane(r)$ nunca se recibe, se calcula como $\anf(\alo(r))$.
+  \item Los identificadores de la serie 90 ($r_{90}$, $l_{90}$, $u_{90}$, \dots) se
+        reservan para estos intentos, para que no choquen con lo que se cree a mano en el
+        menú. Como todos se rechazan, ninguno llega a ser elemento de $\U$, $\Lo$ o $\R$.
+\end{itemize}

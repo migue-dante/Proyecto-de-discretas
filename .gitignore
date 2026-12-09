@@ -16,3 +16,8 @@ Thumbs.db
 !.vscode/launch.json
 !.vscode/c_cpp_properties.json
 prueba_base
+*.aux
+*.log
+*.toc
+*.out
+informe/*.pdf

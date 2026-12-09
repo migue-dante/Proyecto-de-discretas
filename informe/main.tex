@@ -1,0 +1,62 @@
+% Archivo principal del informe. Cada sección vive en secciones/.
+% Compilar: pdflatex main.tex (dos veces, para el índice y las referencias).
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+
+% ----- Notación común (glosario). Usar SIEMPRE estos comandos. -----
+\newcommand{\U}{\mathcal{U}}   % usuarios
+\newcommand{\A}{\mathcal{A}}   % anfitriones
+\newcommand{\Hu}{\mathcal{H}}  % huéspedes
+\newcommand{\Lo}{\mathcal{L}}  % alojamientos
+\newcommand{\C}{\mathcal{C}}   % categorías
+\newcommand{\R}{\mathcal{R}}   % reservas
+\newcommand{\E}{\mathcal{E}}   % estados
+\newcommand{\F}{\mathcal{F}}   % fechas
+\newcommand{\Tx}{\mathcal{T}}  % textos (cadenas)
+\newcommand{\anf}{\operatorname{anf}}
+\newcommand{\cat}{\operatorname{cat}}
+\newcommand{\pre}{\operatorname{pre}}
+\newcommand{\des}{\operatorname{des}}
+\newcommand{\hue}{\operatorname{hue}}
+\newcommand{\alo}{\operatorname{alo}}
+\newcommand{\ane}{\operatorname{ane}}
+\newcommand{\fec}{\operatorname{fec}}
+\newcommand{\est}{\operatorname{est}}
+\newcommand{\id}{\operatorname{id}}
+% Predicados y relaciones del modelo (secciones 3 a 6).
+\newcommand{\Publica}{\operatorname{Publica}}
+\newcommand{\SeHospedoCon}{\text{SeHospedóCon}}
+% Convención: \to para el tipo de una función (anf : L \to U) y
+% \rightarrow para la implicación lógica (p \rightarrow q).
+% Cuantificadores: \forall x \in X : P(x)  y  \exists x \in X : P(x).
+
+\title{Modelamiento del sistema de publicación y reserva de alojamientos de Airbnb\\
+\large Proyecto Final · Matemáticas Discretas I · Grupo 52}
+% TODO(Miguel): primer nombre, segundo apellido y código de los tres integrantes.
+\author{Integrante 1 \and Integrante 2 \and Integrante 3\\
+Docente: Luis Germán Toro Pareja}
+\date{Diciembre de 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\input{secciones/00_introduccion}
+\input{secciones/01_conjuntos}       % criterio 1 (0.5)
+\input{secciones/02_propiedades}     % criterio 2 (0.5)
+\input{secciones/03_relaciones}      % criterio 3 (0.5)
+\input{secciones/04_logica}          % criterio 4 (0.7)
+\input{secciones/05_integridad}      % criterio 5 (0.7)
+\input{secciones/06_ejemplo}         % criterio 6 (0.6)
+\input{secciones/07_simulacion}      % criterio 8 (1.0, el programa)
+\input{secciones/08_conclusiones}    % conclusiones (criterio 7)
+
+\end{document}

@@ -1,6 +1,7 @@
-// prueba_base: pruebas de Conjunto, Relacion, Funcion, reglas R1–R6, validaciones
-// de entrada y escenario.
-// Compilar desde la raíz del repo:
+// prueba_base: nuestras pruebas automáticas. Revisan Conjunto, Relacion,
+// Funcion, las reglas R1 a R6, las validaciones de entrada y el ejemplo.
+// Las hicimos para comprobar de una vez que todo sigue bien después de cada cambio.
+// Se compila desde la carpeta del proyecto:
 //   g++ -std=c++17 -Wall -Wextra -Isrc pruebas/prueba_base.cpp src/*/*.cpp -o prueba_base
 #include <iostream>
 #include <string>
@@ -10,13 +11,13 @@
 
 static int fallos = 0;
 
-// Imprime OK o FALLA según la condición. Recibe: nombre de la prueba y condición.
+// Imprime OK o FALLA según la condición, con el nombre de la prueba al lado.
 static void revisar(const std::string& nombre, bool condicion) {
     std::cout << (condicion ? "  OK    " : "  FALLA ") << nombre << "\n";
     if (!condicion) fallos++;
 }
 
-// Ejecuta todas las pruebas. Devuelve: 0 si todas pasan, 1 si alguna falla.
+// Corre todas las pruebas. Devuelve 0 si todas pasan y 1 si alguna falla.
 int main() {
     Conjunto A, B;
     A.agregar("u1"); A.agregar("u2"); A.agregar("u2"); // el repetido no entra

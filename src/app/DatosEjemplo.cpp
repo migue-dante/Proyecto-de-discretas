@@ -1,11 +1,12 @@
-// DatosEjemplo.cpp: el escenario del informe. Cumple los mínimos del enunciado
-// (6 huéspedes, 3 anfitriones, 4 alojamientos) y deja ejemplos de conflictos.
+// DatosEjemplo.cpp: el ejemplo que usamos en el informe. Lo armamos para pasar
+// los mínimos del enunciado (6 huéspedes, 3 anfitriones, 4 alojamientos) y
+// para tener conflictos que mostrar. Los nombres y ciudades son inventados.
 #include "app/DatosEjemplo.h"
 
-// Carga el escenario válido. Todas estas operaciones deben ser aceptadas.
-// Recibe: la plataforma.
+// Carga el ejemplo usando las mismas operaciones del menú, así que estos datos
+// también pasan por las reglas. Todas deberían ser aceptadas.
 void DatosEjemplo::cargar(Plataforma& p) {
-    // U: usuarios (u1, u3 y u5 serán anfitriones).
+    // U: usuarios. u1, u3 y u5 van a ser los anfitriones.
     p.registrarUsuario("u1", "Mariana Ospina Cardona", "mariana.ospina@ejemplo.com", "Tuluá");
     p.registrarUsuario("u2", "Santiago Quintero Rivas", "santiago.quintero@ejemplo.com", "Cali");
     p.registrarUsuario("u3", "Valentina Mejía Ortiz", "valentina.mejia@ejemplo.com", "Buga");
@@ -23,14 +24,14 @@ void DatosEjemplo::cargar(Plataforma& p) {
     p.crearCategoria("c4", "Habitación");
     p.crearCategoria("c5", "Finca");
 
-    // L: alojamientos (anfitrión, categoría, precio por noche en COP, descripción).
+    // L: alojamientos (anfitrión, categoría, precio por noche en pesos, descripción).
     p.publicarAlojamiento("l1", "u1", "c1", 180000, "Apartamento de dos habitaciones cerca al centro");
     p.publicarAlojamiento("l2", "u1", "c3", 260000, "Cabaña con vista a la montaña y zona de asados");
     p.publicarAlojamiento("l3", "u3", "c1", 150000, "Apartamento amoblado con wifi y parqueadero");
     p.publicarAlojamiento("l4", "u5", "c5", 450000, "Finca con piscina para grupos de hasta 12 personas");
     p.publicarAlojamiento("l5", "u5", "c4", 70000, "Habitación privada cerca a la universidad");
 
-    // R: reservas aceptadas (u3 es anfitriona y también huésped: A ∩ H ≠ ∅).
+    // R: reservas. Pusimos a u3 a reservar para que sea anfitriona y huésped a la vez.
     p.reservar("r1", "u2", "l1", "2026-12-14");
     p.reservar("r2", "u4", "l3", "2026-12-20");
     p.reservar("r3", "u6", "l4", "2026-12-24");
@@ -39,16 +40,15 @@ void DatosEjemplo::cargar(Plataforma& p) {
     p.reservar("r6", "u9", "l1", "2027-01-10");
     p.reservar("r7", "u3", "l4", "2027-01-15");
 
-    // E: estados distintos de pendiente.
+    // Cambiamos dos estados para que en el ejemplo aparezcan los tres.
     p.cambiarEstado("r1", EstadoReserva::COMPLETADA);
     p.cambiarEstado("r3", EstadoReserva::CANCELADA);
 }
 
-// Intenta operaciones prohibidas; cada una debe ser rechazada y la plataforma
-// queda igual que antes. Usa ids de la serie 90 (r90, l90, u90...), que el menú
-// no sugiere, para que lo que se cree a mano en la demo no choque con estos
-// intentos. Recibe: la plataforma ya cargada.
-// Devuelve: lista de (qué se intentó, resultado).
+// Intenta siete operaciones prohibidas; todas tienen que ser rechazadas y la
+// plataforma queda igual que antes. Usamos ids de la serie 90 (r90, l90, u90...)
+// para que no choquen con lo que creemos a mano en la demostración.
+// Devuelve la lista de pares (qué se intentó, qué respondió el sistema).
 std::vector<std::pair<std::string, Resultado>> DatosEjemplo::probarConflictos(Plataforma& p) {
     std::vector<std::pair<std::string, Resultado>> lista;
     lista.push_back(std::make_pair(

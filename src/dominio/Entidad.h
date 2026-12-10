@@ -1,5 +1,6 @@
-// Entidad: clase base de todo lo que tiene identificador en el sistema
-// (usuarios, categorías, alojamientos y reservas).
+// Entidad: la clase base de todo lo que tiene id en el sistema (usuarios,
+// categorías, alojamientos y reservas). La hicimos para no repetir el id y su
+// getter en las cuatro clases.
 #pragma once
 
 #include <string>
@@ -9,10 +10,10 @@ protected:
     std::string id;   // identificador único: "u1", "c1", "l1", "r1"...
 
 public:
-    // Crea la entidad con su identificador.
-    // Recibe: id. Devuelve: nada (constructor).
+    // Guarda el identificador. Es explicit para que un string suelto no se
+    // convierta en Entidad sin querer.
     explicit Entidad(const std::string& id);
 
-    // Devuelve el identificador de la entidad.
+    // Devuelve el identificador.
     const std::string& getId() const;
 };

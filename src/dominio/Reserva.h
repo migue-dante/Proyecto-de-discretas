@@ -1,5 +1,6 @@
-// Reserva: elemento del conjunto R.
-// Es la tupla (hue(r), alo(r), ane(r), fec(r), est(r)) ∈ U × L × U × F × E.
+// Reserva: cada objeto es un elemento del conjunto R.
+// La pensamos como la tupla (hue(r), alo(r), ane(r), fec(r), est(r)), que es
+// un elemento de U × L × U × F × E.
 #pragma once
 
 #include <string>
@@ -15,8 +16,8 @@ private:
     EstadoReserva estado;
 
 public:
-    // Crea una reserva en estado pendiente. Recibe: id, huésped, alojamiento,
-    // anfitrión del alojamiento y fecha.
+    // Crea la reserva con su id, el huésped, el alojamiento, el anfitrión de
+    // ese alojamiento y la fecha. Siempre arranca pendiente.
     Reserva(const std::string& id, const std::string& idHuesped,
             const std::string& idAlojamiento, const std::string& idAnfitrion,
             const std::string& fecha);
@@ -27,6 +28,7 @@ public:
     const std::string& getFecha() const;         // fec(r)
     EstadoReserva getEstado() const;             // est(r)
 
-    // Cambia el estado de la reserva. Recibe: el nuevo estado.
+    // Cambia el estado. Las reglas de cuándo se puede cambiar están en
+    // Plataforma::cambiarEstado, no aquí.
     void setEstado(EstadoReserva nuevo);
 };

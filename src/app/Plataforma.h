@@ -1,11 +1,12 @@
-// Plataforma: el "universo" del modelo. Guarda los conjuntos U, C, L y R,
-// ofrece las operaciones (registrar, publicar, reservar...) y verifica que
-// después de cada cambio se cumplan las reglas R1–R6 (invariantes).
+// Plataforma: es donde vive todo el modelo. Guarda los conjuntos U, C, L y R,
+// tiene las operaciones (registrar, publicar, reservar, cambiar estado) y,
+// después de cada cambio, revisa que se sigan cumpliendo las reglas R1 a R6.
 //
-// La implementación está repartida en varios .cpp, uno por tema:
+// Como la clase salía muy larga, partimos su implementación en cuatro .cpp,
+// uno por tema:
 //   PlataformaBase.cpp        búsquedas, getters y los conjuntos U, C, L, R
 //   PlataformaOperaciones.cpp registrar, crear, publicar, reservar, cambiarEstado
-//   PlataformaReglas.cpp      reglas R1–R6
+//   PlataformaReglas.cpp      las reglas R1 a R6
 //   PlataformaVistas.cpp      A, H y las funciones y relaciones del modelo
 #pragma once
 
@@ -23,6 +24,12 @@
 
 class Plataforma {
 private:
+    // Cada conjunto básico lo guardamos en un std::vector de objetos. El vector
+    // solo es el lugar donde quedan guardados (el profe nos dejó usarlo para
+    // eso). Que no haya ids repetidos no lo hace el vector: lo revisamos
+    // nosotros antes de cada push_back, en PlataformaOperaciones.cpp.
+    // Usamos vector y no arreglos fijos porque no sabemos cuántos elementos va
+    // a crear el usuario desde el menú.
     std::vector<Usuario> usuarios;          // U
     std::vector<Categoria> categorias;      // C
     std::vector<Alojamiento> alojamientos;  // L
@@ -30,31 +37,32 @@ private:
 
 public:
     // ---------- Operaciones (PlataformaOperaciones.cpp) ----------
-    // Patrón de todas: aplicar el cambio, verificarReglas() y, si alguna regla
-    // falla, deshacer (pop_back) y devolver el error con el contraejemplo.
+    // Todas las que agregan algo siguen el mismo esquema que elegimos:
+    // aplicamos el cambio, llamamos a verificarReglas() y, si alguna regla
+    // falla, lo deshacemos con pop_back y devolvemos el error con el contraejemplo.
 
-    // Agrega un usuario a U. Recibe: id, nombre, correo, ubicación.
+    // Agrega un usuario a U. Recibe id, nombre, correo y ubicación.
     Resultado registrarUsuario(const std::string& id, const std::string& nombre,
                                const std::string& correo, const std::string& ubicacion);
 
-    // Agrega una categoría a C. Recibe: id y nombre.
+    // Agrega una categoría a C. Recibe id y nombre.
     Resultado crearCategoria(const std::string& id, const std::string& nombre);
 
-    // Agrega un alojamiento a L. Recibe: id, anfitrión, categoría, precio, descripción.
+    // Agrega un alojamiento a L. Recibe id, anfitrión, categoría, precio y descripción.
     Resultado publicarAlojamiento(const std::string& id, const std::string& idAnfitrion,
                                   const std::string& idCategoria, int precio,
                                   const std::string& descripcion);
 
-    // Agrega una reserva a R (el anfitrión se toma del alojamiento).
-    // Recibe: id, huésped, alojamiento y fecha "AAAA-MM-DD".
+    // Agrega una reserva a R. El anfitrión no se pide: lo sacamos del alojamiento.
+    // Recibe id, huésped, alojamiento y fecha "AAAA-MM-DD".
     Resultado reservar(const std::string& id, const std::string& idHuesped,
                        const std::string& idAlojamiento, const std::string& fecha);
 
-    // Cambia est(r). Recibe: id de la reserva y el nuevo estado.
+    // Cambia el estado de una reserva. Recibe el id de la reserva y el nuevo estado.
     Resultado cambiarEstado(const std::string& idReserva, EstadoReserva nuevo);
 
-    // ---------- Reglas R1–R6 (PlataformaReglas.cpp) ----------
-    // Cada una devuelve ok o error con el contraejemplo que la viola.
+    // ---------- Reglas R1 a R6 (PlataformaReglas.cpp) ----------
+    // Cada una devuelve ok, o un error que dice qué elemento rompe la regla.
 
     Resultado verificarAnfitrionRegistrado() const; // R1: ∀l ∈ L: anf(l) ∈ U
     Resultado verificarCategoriaUnica() const;      // R2: ∀l ∈ L: cat(l) ∈ C
@@ -63,7 +71,8 @@ public:
     Resultado verificarCoherenciaReserva() const;   // R5: ∀r ∈ R: ane(r) = anf(alo(r))
     Resultado verificarSinDobleReserva() const;     // R6: un alojamiento, una reserva activa por día
 
-    // Conjunción R1 ∧ R2 ∧ R3 ∧ R4 ∧ R5 ∧ R6. Devuelve: el primer error, u ok.
+    // Revisa las seis reglas juntas (R1 ∧ R2 ∧ ... ∧ R6). Devuelve el primer
+    // error que encuentre, u ok si se cumplen todas.
     Resultado verificarReglas() const;
 
     // ---------- Búsquedas y acceso (PlataformaBase.cpp) ----------
@@ -73,14 +82,14 @@ public:
     bool existeAlojamiento(const std::string& id) const; // ¿id ∈ L?
     bool existeReserva(const std::string& id) const;     // ¿id ∈ R?
 
-    // Buscan por id. Devuelven: puntero al elemento, o nullptr si no existe.
-    // (El puntero es solo para leer en el momento; no se guarda.)
+    // Buscan por id y devuelven un puntero al elemento, o nullptr si no existe.
+    // El puntero lo usamos solo para leer en ese momento; nunca lo guardamos.
     const Usuario* buscarUsuario(const std::string& id) const;
     const Categoria* buscarCategoria(const std::string& id) const;
     const Alojamiento* buscarAlojamiento(const std::string& id) const;
     const Reserva* buscarReserva(const std::string& id) const;
 
-    // Listas completas (solo lectura), para el menú y los reportes.
+    // Las listas completas, solo para leer, para que el menú las pueda mostrar.
     const std::vector<Usuario>& getUsuarios() const;
     const std::vector<Categoria>& getCategorias() const;
     const std::vector<Alojamiento>& getAlojamientos() const;

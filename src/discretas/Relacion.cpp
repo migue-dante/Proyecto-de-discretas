@@ -1,7 +1,8 @@
-// Implementación de Relacion.
+// Implementación de Relacion. Cada propiedad la escribimos como la vimos en
+// clase: un "para todo" es un for que se detiene en el primer contraejemplo.
 #include "discretas/Relacion.h"
 
-// ¿(a, b) ∈ R? Recibe: a y b. Devuelve: true si el par está.
+// Recorremos los pares buscando uno igual a (a, b). Devuelve true si lo encuentra.
 bool Relacion::contiene(const std::string& a, const std::string& b) const {
     for (const auto& p : pares) {
         if (p.first == a && p.second == b) return true;
@@ -9,40 +10,39 @@ bool Relacion::contiene(const std::string& a, const std::string& b) const {
     return false;
 }
 
-// Agrega (a, b) si no estaba. Recibe: a y b. Devuelve: true si lo agregó.
+// Primero miramos si el par ya estaba para no repetirlo, igual que en Conjunto.
+// Devuelve true si lo agregó.
 bool Relacion::agregar(const std::string& a, const std::string& b) {
     if (contiene(a, b)) return false;
     pares.push_back(std::make_pair(a, b));
     return true;
 }
 
-// |R|. Devuelve: el número de pares.
+// El número de pares es el tamaño del vector, porque no dejamos repetidos.
 int Relacion::cardinalidad() const { return static_cast<int>(pares.size()); }
 
-// Devuelve: los pares (solo lectura).
+// Devuelve los pares sin dejar modificarlos.
 const std::vector<std::pair<std::string, std::string>>& Relacion::getPares() const {
     return pares;
 }
 
-// Dominio: {a | ∃b (a, b) ∈ R}. Recorre los pares y guarda cada primera
-// componente (Conjunto::agregar evita repetidos). Devuelve: el conjunto.
+// Dominio: vamos guardando la primera componente de cada par en un Conjunto.
+// Si un elemento sale en varios pares, el Conjunto lo guarda una sola vez.
 Conjunto Relacion::dominio() const {
     Conjunto d;
     for (const auto& p : pares) d.agregar(p.first);
     return d;
 }
 
-// Imagen: {b | ∃a (a, b) ∈ R}. Igual que dominio con la segunda componente.
-// Devuelve: el conjunto.
+// Imagen: lo mismo que el dominio, pero con la segunda componente.
 Conjunto Relacion::imagen() const {
     Conjunto im;
     for (const auto& p : pares) im.agregar(p.second);
     return im;
 }
 
-// ¿Es función? ∀a ∀b ∀c ((a,b) ∈ R ∧ (a,c) ∈ R → b = c).
-// Busca un contraejemplo: dos pares con igual a y distinta imagen.
-// Devuelve: true si no hay contraejemplo.
+// Para que sea función, un mismo a no puede tener dos imágenes. Comparamos
+// todos los pares entre sí: si dos tienen el mismo a y distinto b, no es función.
 bool Relacion::esFuncion() const {
     for (const auto& p : pares) {
         for (const auto& q : pares) {
@@ -52,8 +52,8 @@ bool Relacion::esFuncion() const {
     return true;
 }
 
-// Reflexiva sobre S: ∀x ∈ S (x, x) ∈ R. Recibe: S.
-// Devuelve: false en el primer x de S sin su par (x, x).
+// Reflexiva sobre S: para cada x de S buscamos el par (x, x). Si falta uno,
+// devolvemos false.
 bool Relacion::esReflexiva(const Conjunto& S) const {
     for (const std::string& x : S.getElementos()) {
         if (!contiene(x, x)) return false;
@@ -61,7 +61,7 @@ bool Relacion::esReflexiva(const Conjunto& S) const {
     return true;
 }
 
-// Irreflexiva: ∀x (x, x) ∉ R. Devuelve: false si algún par es (x, x).
+// Irreflexiva: si encontramos un par con las dos componentes iguales, no lo es.
 bool Relacion::esIrreflexiva() const {
     for (const auto& p : pares) {
         if (p.first == p.second) return false;
@@ -69,8 +69,8 @@ bool Relacion::esIrreflexiva() const {
     return true;
 }
 
-// Simétrica: ∀a ∀b ((a,b) ∈ R → (b,a) ∈ R).
-// Devuelve: false si algún par no tiene su inverso.
+// Simétrica: para cada (a, b) buscamos su inverso (b, a). Si alguno no lo
+// tiene, devolvemos false.
 bool Relacion::esSimetrica() const {
     for (const auto& p : pares) {
         if (!contiene(p.second, p.first)) return false;
@@ -78,8 +78,8 @@ bool Relacion::esSimetrica() const {
     return true;
 }
 
-// Antisimétrica: ∀a ∀b ((a,b) ∈ R ∧ (b,a) ∈ R → a = b).
-// Devuelve: false si existen (a,b) y (b,a) con a ≠ b.
+// Antisimétrica: falla si hay un par (a, b) con a distinto de b cuyo inverso
+// (b, a) también está.
 bool Relacion::esAntisimetrica() const {
     for (const auto& p : pares) {
         if (p.first != p.second && contiene(p.second, p.first)) return false;
@@ -87,9 +87,8 @@ bool Relacion::esAntisimetrica() const {
     return true;
 }
 
-// Transitiva: ∀a ∀b ∀c ((a,b) ∈ R ∧ (b,c) ∈ R → (a,c) ∈ R).
-// Para cada par (a,b) y cada (b,c) que lo continúa, exige (a,c).
-// Devuelve: false con el primer contraejemplo.
+// Transitiva: para cada (a, b) miramos los pares que empiezan en b, o sea los
+// (b, c), y exigimos que esté (a, c). El primero que falte es el contraejemplo.
 bool Relacion::esTransitiva() const {
     for (const auto& p : pares) {
         for (const auto& q : pares) {
@@ -99,8 +98,7 @@ bool Relacion::esTransitiva() const {
     return true;
 }
 
-// Notación por extensión. Devuelve: texto como "{(u1, l1), (u2, l3)}", o "∅"
-// si no tiene pares.
+// Arma el texto "{(a, b), (c, d), ...}". Si no hay pares escribimos "∅".
 std::string Relacion::aTexto() const {
     if (pares.empty()) return "∅";
     std::string s = "{";
@@ -111,8 +109,8 @@ std::string Relacion::aTexto() const {
     return s + "}";
 }
 
-// Producto cartesiano A × B = {(a, b) | a ∈ A ∧ b ∈ B}.
-// Recibe: A y B. Devuelve: la relación con todos los pares.
+// Producto cartesiano: con dos for anidados juntamos cada elemento de A con
+// cada elemento de B. Devuelve la relación con todos esos pares.
 Relacion Relacion::productoCartesiano(const Conjunto& A, const Conjunto& B) {
     Relacion r;
     for (const std::string& a : A.getElementos()) {

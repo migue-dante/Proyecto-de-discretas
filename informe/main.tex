@@ -10,6 +10,17 @@
 \usepackage{booktabs}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{hyperref}
+\hypersetup{hidelinks}
+
+% Símbolos que aparecen en la salida del programa (sección 7).
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2205}{\ensuremath{\varnothing}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
 
 % ----- Notación común (glosario). Usar SIEMPRE estos comandos. -----
 \newcommand{\U}{\mathcal{U}}   % usuarios
@@ -42,16 +53,14 @@
 
 \title{Modelamiento del sistema de publicación y reserva de alojamientos de Airbnb\\
 \large Proyecto Final · Matemáticas Discretas I · Grupo 52}
-% TODO(Miguel): primer nombre, segundo apellido y código de los tres integrantes.
-\author{Integrante 1 \and Integrante 2 \and Integrante 3\\
+\author{Miguel Ángel Marín Romero (202477008)\\
+Kevin Smith Bermeo Rico (202477363)\\
+Juan Pablo Pillimue Hurtado (202477332)\\[1.5ex]
 Docente: Luis Germán Toro Pareja}
 \date{Diciembre de 2026}
 
 \begin{document}
 \maketitle
-\tableofcontents
-
-\input{secciones/00_introduccion}
 \input{secciones/01_conjuntos}       % criterio 1 (0.5)
 \input{secciones/02_propiedades}     % criterio 2 (0.5)
 \input{secciones/03_relaciones}      % criterio 3 (0.5)

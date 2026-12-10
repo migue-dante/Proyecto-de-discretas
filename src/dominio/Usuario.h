@@ -1,6 +1,6 @@
-// Usuario: elemento del conjunto U.
-// Un usuario puede ser anfitrión y huésped a la vez, por eso NO hay clases
-// Anfitrion ni Huesped: los conjuntos A y H se calculan en Plataforma.
+// Usuario: cada objeto es un elemento del conjunto U.
+// No hicimos clases Anfitrion ni Huesped porque un mismo usuario puede ser las
+// dos cosas. Los conjuntos A y H los calcula Plataforma a partir de los datos.
 #pragma once
 
 #include <string>
@@ -13,11 +13,11 @@ private:
     std::string ubicacion;
 
 public:
-    // Crea un usuario. Recibe: id, nombre, correo y ubicación (ciudad).
+    // Crea el usuario con su id, nombre, correo y ubicación (la ciudad).
     Usuario(const std::string& id, const std::string& nombre,
             const std::string& correo, const std::string& ubicacion);
 
-    const std::string& getNombre() const;     // Devuelve el nombre.
-    const std::string& getCorreo() const;     // Devuelve el correo.
-    const std::string& getUbicacion() const;  // Devuelve la ubicación.
+    const std::string& getNombre() const;     // el nombre completo
+    const std::string& getCorreo() const;     // el correo
+    const std::string& getUbicacion() const;  // la ciudad
 };

@@ -1,10 +1,12 @@
-// Implementación de Conjunto.
+// Implementación de Conjunto. Todas las operaciones las hicimos a mano
+// recorriendo el vector; el vector solo guarda los elementos.
 #include "discretas/Conjunto.h"
 
-// Crea el conjunto vacío ∅.
+// Arranca vacío: el vector empieza sin elementos.
 Conjunto::Conjunto() {}
 
-// ∈ : recorre los elementos hasta encontrar x (un ∃ en código).
+// Recorremos los elementos hasta encontrar x. Es un "existe": apenas lo
+// encontramos devolvemos true; si se acaba el for, no estaba.
 bool Conjunto::contiene(const std::string& x) const {
     for (const std::string& e : elementos) {
         if (e == x) return true;
@@ -12,32 +14,34 @@ bool Conjunto::contiene(const std::string& x) const {
     return false;
 }
 
-// Agrega x solo si x ∉ A (un conjunto no tiene repetidos).
-// Recibe: x. Devuelve: true si lo agregó, false si ya estaba.
+// Antes de meter x preguntamos si ya está. Así el vector nunca guarda
+// repetidos y se comporta como un conjunto.
+// Devuelve true si lo agregó y false si ya estaba.
 bool Conjunto::agregar(const std::string& x) {
     if (contiene(x)) return false;
     elementos.push_back(x);
     return true;
 }
 
-// |A|: cuántos elementos tiene. Devuelve: el número.
+// Como no hay repetidos, el tamaño del vector es la cardinalidad.
 int Conjunto::cardinalidad() const {
     return static_cast<int>(elementos.size());
 }
 
-// ¿A = ∅? Devuelve: true si no tiene elementos.
+// Devuelve true si no hay ningún elemento.
 bool Conjunto::estaVacio() const {
     return elementos.empty();
 }
 
-// ∪ : copia this y le agrega lo de otro (agregar ya evita repetidos).
+// Unión: copiamos este conjunto y le vamos agregando lo del otro.
+// No hay que preocuparse por repetidos porque agregar() ya los descarta.
 Conjunto Conjunto::unir(const Conjunto& otro) const {
     Conjunto r = *this;
     for (const std::string& e : otro.elementos) r.agregar(e);
     return r;
 }
 
-// ∩ : se queda con lo de this que también está en otro.
+// Intersección: nos quedamos con lo de este conjunto que también está en el otro.
 Conjunto Conjunto::interseccion(const Conjunto& otro) const {
     Conjunto r;
     for (const std::string& e : elementos) {
@@ -46,7 +50,7 @@ Conjunto Conjunto::interseccion(const Conjunto& otro) const {
     return r;
 }
 
-// − : se queda con lo de this que NO está en otro.
+// Diferencia: nos quedamos con lo de este conjunto que NO está en el otro.
 Conjunto Conjunto::diferencia(const Conjunto& otro) const {
     Conjunto r;
     for (const std::string& e : elementos) {
@@ -55,7 +59,8 @@ Conjunto Conjunto::diferencia(const Conjunto& otro) const {
     return r;
 }
 
-// ⊆ : un ∀ en código. Devuelve false con el primer contraejemplo.
+// Contenencia: es un "para todo". Revisamos cada elemento y, si uno no está
+// en el otro conjunto, ese es el contraejemplo y devolvemos false de una vez.
 bool Conjunto::esSubconjuntoDe(const Conjunto& otro) const {
     for (const std::string& e : elementos) {
         if (!otro.contiene(e)) return false;
@@ -63,24 +68,24 @@ bool Conjunto::esSubconjuntoDe(const Conjunto& otro) const {
     return true;
 }
 
-// A = B por doble contención: A ⊆ B ∧ B ⊆ A (el orden no importa).
-// Recibe: B. Devuelve: true si son iguales.
+// Igualdad por doble contenencia, como en clase: A ⊆ B y B ⊆ A.
+// Lo hicimos así para que el orden en que se guardaron no importe.
 bool Conjunto::esIgualA(const Conjunto& otro) const {
     return esSubconjuntoDe(otro) && otro.esSubconjuntoDe(*this);
 }
 
-// ¿A ∩ B = ∅? Recibe: B. Devuelve: true si no comparten elementos.
+// Son disjuntos si la intersección queda vacía.
 bool Conjunto::sonDisjuntos(const Conjunto& otro) const {
     return interseccion(otro).estaVacio();
 }
 
-// Devuelve: los elementos (solo lectura), para recorrerlos.
+// Devuelve el vector sin dejar modificarlo, para poder recorrerlo afuera.
 const std::vector<std::string>& Conjunto::getElementos() const {
     return elementos;
 }
 
-// Notación por extensión. Devuelve: texto como "{u1, u2}", o "∅" si no
-// tiene elementos (igual que en el informe).
+// Arma el texto "{u1, u2, ...}" separando con comas. Si está vacío escribimos
+// "∅", igual que en el informe.
 std::string Conjunto::aTexto() const {
     if (estaVacio()) return "∅";
     std::string s = "{";

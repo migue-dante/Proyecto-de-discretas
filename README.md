@@ -1,85 +1,80 @@
-# Proyecto final de Matemáticas Discretas I: modelo de Airbnb
+# Proyecto final de Matemáticas Discretas I: modelo de Airbnb (Grupo 52)
 
-Modelamos formalmente un sistema de publicación y reserva de alojamientos
-inspirado en Airbnb usando **conjuntos, relaciones, funciones y lógica de
-primer orden**, y lo acompañamos con una **simulación en C++** para
-interactuar con el sistema.
+Simulación en C++ de un sistema de publicación y reserva de alojamientos
+inspirado en Airbnb. El modelo matemático (conjuntos, relaciones, funciones y
+lógica de primer orden) está en el informe
+`Informe_ProyectoFinal_Grupo52.pdf`, que va en el mismo .zip; este programa lo
+implementa y permite interactuar con él.
 
-La entrega tiene dos partes:
-
-1. **Informe en PDF** con el modelo matemático, el ejemplo con datos y las conclusiones (carpeta [`informe/`](informe/)).
-2. **Programa** que simula el sistema (carpeta [`src/`](src/)), con los datos de ejemplo en [`datos/`](datos/).
-
-## Estructura
+## Contenido
 
 ```
 .
-├── informe/          # Informe (LaTeX o el archivo que exporten a PDF)
-├── datos/            # Datos del ejemplo del modelo
+├── Informe_ProyectoFinal_Grupo52.pdf   # El informe
 ├── src/
-│   ├── dominio/      # Entidad, Usuario, Categoria, Alojamiento, Reserva
-│   ├── app/          # Resultado, Plataforma (operaciones y reglas), DatosEjemplo, Menu
-│   ├── discretas/    # Conjunto, Relacion, Funcion (nivel b)
-│   └── main.cpp      # Crea el menú y lo ejecuta
-├── docs/plan.md      # Plan, reparto y cronograma
-└── .vscode/          # Tarea de compilación (Ctrl+Shift+B)
+│   ├── dominio/      # Usuario, Categoria, Alojamiento, Reserva, EstadoReserva (elementos de U, C, L, R y E)
+│   ├── app/          # Plataforma (operaciones, reglas R1–R6, vistas), DatosEjemplo, Menu, Resultado
+│   ├── discretas/    # Conjunto, Relacion, Funcion, escritas a mano
+│   └── main.cpp      # Carga los datos de ejemplo y abre el menú
+├── pruebas/
+│   └── prueba_base.cpp   # 53 comprobaciones automáticas
+└── README.md
 ```
 
-## Normas del enunciado que afectan el código
-
-- Cada función con sus comentarios.
-- Sin `new` ni `delete`.
-- Se puede usar IA como apoyo (el profesor lo permite), pero **cada integrante debe poder sustentar y explicar** todo el código que entregue. No se permite copiar código de compañeros ni de otros grupos.
-- No se permiten librerías que resuelvan el ejercicio completo.
+En el repositorio de GitHub está además la fuente LaTeX del informe (`informe/`).
 
 ## Cómo compilar y ejecutar
 
-Se necesita `g++` con C++17 (MinGW en Windows, o `g++` en Linux/Mac).
+Se necesita `g++` con C++17 (MinGW en Windows, o `g++` en Linux/Mac). No hay
+dependencias externas.
 
-- **VS Code:** abre la carpeta del repo y presiona **Ctrl+Shift+B**.
-- **PowerShell (Windows)**, desde la raíz del repo:
+- **VS Code:** en el repositorio, que trae la configuración en `.vscode/`, presiona **F5**.
+- **PowerShell (Windows)**, desde esta carpeta:
 
   ```powershell
   g++ -std=c++17 -Wall -Wextra -Isrc (Get-ChildItem src -Recurse -Filter *.cpp).FullName -o airbnb
   .\airbnb.exe
   ```
 
-- **Linux/Mac o Git Bash:**
+- **Linux, Mac o Git Bash:**
 
   ```bash
   g++ -std=c++17 -Wall -Wextra -Isrc src/*.cpp src/*/*.cpp -o airbnb && ./airbnb
   ```
 
-**Pruebas** (`pruebas/prueba_base.cpp`, todos los `.cpp` menos `main.cpp`):
+## Pruebas
+
+Se compilan con todos los `.cpp` menos `main.cpp`:
 
 ```powershell
 g++ -std=c++17 -Wall -Wextra -Isrc pruebas\prueba_base.cpp (Get-ChildItem src -Recurse -Filter *.cpp | Where-Object Name -ne 'main.cpp').FullName -o prueba_base
 .\prueba_base.exe
 ```
 
-## Cómo trabajamos con Git
-
-- `main` siempre compila. **Nadie sube directo a `main`.**
-- Una rama por tarea, en minúsculas y con guiones:
-
-| Tipo | Formato | Ejemplo |
-|---|---|---|
-| Código | `feature/<parte>-<descripcion>` | `feature/reglas-no-auto-reserva` |
-| Corrección | `fix/<parte>-<descripcion>` | `fix/dominio-precio` |
-| Informe | `informe/<seccion>` | `informe/formulas-logicas` |
-
 ```bash
-git checkout main
-git pull
-git checkout -b feature/dominio-usuarios
-# ... trabajas, compilas, pruebas ...
-git add .
-git commit -m "dominio: agrega registro de usuarios"
-git push -u origin feature/dominio-usuarios
+g++ -std=c++17 -Wall -Wextra -Isrc pruebas/prueba_base.cpp src/app/*.cpp src/discretas/*.cpp src/dominio/*.cpp -o prueba_base && ./prueba_base
 ```
 
-Luego abre un **Pull Request** hacia `main` y pide que otro integrante lo revise antes de unirlo.
+Las 53 comprobaciones deben dar `OK` y el programa termina con `Todo bien.`
 
-## Reparto
+## Menú
 
-Ver [`docs/plan.md`](docs/plan.md).
+| Opción | Qué hace |
+|---|---|
+| 1, 2, 3 | Ver usuarios, alojamientos y reservas |
+| 4 | Ver los conjuntos U, A, H, C, L, R y sus propiedades |
+| 5 | Ver las funciones anf, cat, hue, alo, ane y comprobar ane = anf ∘ alo |
+| 6 | Ver las relaciones Publica y SeHospedóCon con sus propiedades |
+| 7 | Verificar las reglas de integridad R1 a R6 |
+| 8 | Probar los siete conflictos que el sistema evita |
+| 9–12 | Registrar usuario, publicar alojamiento, reservar, cambiar estado |
+| 0 | Salir |
+
+## Cómo lo hicimos
+
+- Comentamos cada función: qué hace, qué recibe y qué devuelve.
+- No usamos `using namespace std`, ni `new` ni `delete`.
+- Las operaciones de conjuntos las programamos a mano. `std::vector` lo usamos
+  solo para guardar los elementos (el profesor lo permitió); que no haya
+  repetidos y que el orden no importe lo controlamos nosotros en `Conjunto`.
+- Cada operación aplica el cambio, verifica R1 ∧ … ∧ R6 y, si alguna falla, lo deshace.

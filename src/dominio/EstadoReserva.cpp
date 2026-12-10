@@ -1,7 +1,8 @@
 // Implementación de estadoATexto.
 #include "dominio/EstadoReserva.h"
 
-// Función E → textos. Recibe: un estado. Devuelve: su nombre legible.
+// Con un switch le damos a cada estado su nombre para mostrarlo.
+// El return del final solo está para que el compilador no se queje.
 std::string estadoATexto(EstadoReserva estado) {
     switch (estado) {
         case EstadoReserva::PENDIENTE:  return "pendiente";

@@ -1,5 +1,7 @@
-// Relacion: relación binaria R ⊆ A × B, guardada como lista de pares (a, b).
-// Ejemplos del modelo: Publica ⊆ U × L, SeHospedóCon ⊆ U × U.
+// Relacion: una relación binaria R ⊆ A × B, o sea un conjunto de pares (a, b).
+// En el modelo la usamos para Publica ⊆ U × L y para SeHospedóCon ⊆ U × U.
+// Igual que en Conjunto, el vector de pares solo sirve para guardarlos; que no
+// haya pares repetidos lo controlamos nosotros en agregar().
 #pragma once
 
 #include <string>
@@ -12,45 +14,45 @@ protected:
     std::vector<std::pair<std::string, std::string>> pares;
 
 public:
-    // ¿(a, b) ∈ R?
+    // Devuelve true si el par (a, b) está en la relación.
     bool contiene(const std::string& a, const std::string& b) const;
 
-    // Agrega (a, b) si no está. Devuelve: true si lo agregó.
+    // Agrega (a, b) si todavía no está. Devuelve true si lo agregó.
     bool agregar(const std::string& a, const std::string& b);
 
-    // |R|: número de pares.
+    // Cuántos pares tiene la relación.
     int cardinalidad() const;
 
-    // Dominio: {a | ∃b (a, b) ∈ R}.
+    // Dominio: las primeras componentes de los pares.
     Conjunto dominio() const;
 
-    // Imagen (rango): {b | ∃a (a, b) ∈ R}.
+    // Imagen o rango: las segundas componentes de los pares.
     Conjunto imagen() const;
 
-    // ¿Es función? ∀a ∀b ∀c ((a,b) ∈ R ∧ (a,c) ∈ R → b = c).
+    // ¿Es función? Sí, si ningún a aparece con dos imágenes distintas.
     bool esFuncion() const;
 
-    // Reflexiva sobre S: ∀x ∈ S (x, x) ∈ R.
+    // Reflexiva sobre S: para todo x de S está el par (x, x).
     bool esReflexiva(const Conjunto& S) const;
 
-    // Irreflexiva: ∀x (x, x) ∉ R.
+    // Irreflexiva: ningún par es de la forma (x, x).
     bool esIrreflexiva() const;
 
-    // Simétrica: ∀a ∀b ((a,b) ∈ R → (b,a) ∈ R).
+    // Simétrica: si está (a, b), también está (b, a).
     bool esSimetrica() const;
 
-    // Antisimétrica: ∀a ∀b ((a,b) ∈ R ∧ (b,a) ∈ R → a = b).
+    // Antisimétrica: si están (a, b) y (b, a), entonces a = b.
     bool esAntisimetrica() const;
 
-    // Transitiva: ∀a ∀b ∀c ((a,b) ∈ R ∧ (b,c) ∈ R → (a,c) ∈ R).
+    // Transitiva: si están (a, b) y (b, c), también está (a, c).
     bool esTransitiva() const;
 
-    // Devuelve los pares (solo lectura).
+    // Deja ver los pares sin poder cambiarlos.
     const std::vector<std::pair<std::string, std::string>>& getPares() const;
 
-    // Notación por extensión: "{(u1, l1), (u1, l2)}". La vacía se escribe ∅.
+    // Escribe la relación por extensión, por ejemplo "{(u1, l1), (u1, l2)}", o "∅".
     std::string aTexto() const;
 
-    // Producto cartesiano A × B = {(a, b) | a ∈ A ∧ b ∈ B}.
+    // Producto cartesiano A × B: todos los pares (a, b) con a en A y b en B.
     static Relacion productoCartesiano(const Conjunto& A, const Conjunto& B);
 };

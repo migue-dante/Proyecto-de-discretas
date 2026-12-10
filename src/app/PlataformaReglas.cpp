@@ -1,10 +1,12 @@
-// PlataformaReglas.cpp: las reglas R1–R6 escritas como cuantificadores.
-// Cada ∀ es un bucle que se detiene en el primer contraejemplo: así se ve que
-// ¬∀x P(x) ≡ ∃x ¬P(x), y el mensaje de error ES ese x.
+// PlataformaReglas.cpp: las reglas R1 a R6 del informe.
+// Cada regla es un "para todo", así que la escribimos como un for que recorre
+// el conjunto. Si un elemento no cumple, paramos ahí y lo devolvemos en el
+// mensaje de error: ese elemento es el contraejemplo (la negación de un
+// "para todo" es un "existe uno que no cumple").
 #include "app/Plataforma.h"
 
-// R1: ∀l ∈ L: anf(l) ∈ U. Todo alojamiento tiene un anfitrión registrado.
-// Devuelve: ok, o error con el alojamiento cuyo anfitrión no está en U.
+// R1: ∀l ∈ L: anf(l) ∈ U. El anfitrión de todo alojamiento es un usuario
+// registrado. Devuelve ok, o el error con el alojamiento cuyo anfitrión no está en U.
 Resultado Plataforma::verificarAnfitrionRegistrado() const {
     for (const Alojamiento& l : alojamientos) {
         if (!existeUsuario(l.getIdAnfitrion())) {
@@ -15,8 +17,9 @@ Resultado Plataforma::verificarAnfitrionRegistrado() const {
     return Resultado::ok("R1 se cumple.");
 }
 
-// R2: ∀l ∈ L: cat(l) ∈ C. Todo alojamiento pertenece a una categoría existente.
-// Devuelve: ok, o error con el alojamiento cuya categoría no está en C.
+// R2: ∀l ∈ L: cat(l) ∈ C. Todo alojamiento está en una categoría que existe.
+// Que sea una sola ya lo garantiza que cada alojamiento guarda un solo id de
+// categoría. Devuelve ok, o el error con el alojamiento cuya categoría no está en C.
 Resultado Plataforma::verificarCategoriaUnica() const {
     for (const Alojamiento& l : alojamientos) {
         if (!existeCategoria(l.getIdCategoria())) {
@@ -28,7 +31,7 @@ Resultado Plataforma::verificarCategoriaUnica() const {
 }
 
 // R3: ∀r ∈ R: hue(r) ≠ ane(r). Nadie reserva su propio alojamiento.
-// Devuelve: ok, o error con la reserva donde huésped y anfitrión coinciden.
+// Devuelve ok, o el error con la reserva en la que huésped y anfitrión son el mismo.
 Resultado Plataforma::verificarNoAutoReserva() const {
     for (const Reserva& r : reservas) {
         if (r.getIdHuesped() == r.getIdAnfitrion()) {
@@ -39,9 +42,12 @@ Resultado Plataforma::verificarNoAutoReserva() const {
     return Resultado::ok("R3 se cumple.");
 }
 
-// R4: ∀l1, l2 ∈ L: (anf(l1) = anf(l2) ∧ pre(l1) = pre(l2) ∧ des(l1) = des(l2)) → l1 = l2.
-// Es decir, l ↦ (anf(l), pre(l), des(l)) es inyectiva. Se recorren los pares
-// i < j (cada pareja una sola vez). Devuelve: ok, o error con los dos repetidos.
+// R4: un anfitrión no puede publicar dos veces el mismo alojamiento con igual
+// precio y descripción. Si dos alojamientos coinciden en anfitrión, precio y
+// descripción, tienen que ser el mismo.
+// Comparamos cada pareja con dos for. El segundo empieza en i + 1 para no
+// comparar un alojamiento consigo mismo y no revisar dos veces la misma pareja.
+// Devuelve ok, o el error con los dos alojamientos repetidos.
 Resultado Plataforma::verificarSinDuplicados() const {
     int n = static_cast<int>(alojamientos.size());
     for (int i = 0; i < n; i++) {
@@ -58,8 +64,10 @@ Resultado Plataforma::verificarSinDuplicados() const {
     return Resultado::ok("R4 se cumple.");
 }
 
-// R5: ∀r ∈ R: ane(r) = anf(alo(r)). El anfitrión guardado en la reserva es el
-// dueño del alojamiento reservado. Devuelve: ok, o error con la reserva incoherente.
+// R5: ∀r ∈ R: ane(r) = anf(alo(r)). El anfitrión que quedó guardado en la
+// reserva tiene que ser el dueño del alojamiento reservado. Desde el menú no se
+// puede romper porque reservar() calcula el anfitrión, pero la dejamos por si
+// algún día los datos llegan de otro lado. Devuelve ok, o el error con la reserva.
 Resultado Plataforma::verificarCoherenciaReserva() const {
     for (const Reserva& r : reservas) {
         const Alojamiento* l = buscarAlojamiento(r.getIdAlojamiento());
@@ -71,11 +79,10 @@ Resultado Plataforma::verificarCoherenciaReserva() const {
     return Resultado::ok("R5 se cumple.");
 }
 
-// R6: ∀r1, r2 ∈ R: (alo(r1) = alo(r2) ∧ fec(r1) = fec(r2) ∧ est(r1) ≠ cancelada
-//     ∧ est(r2) ≠ cancelada) → r1 = r2.
-// Un alojamiento no puede tener dos reservas activas el mismo día. Una reserva
-// cancelada libera el día, por eso no cuenta. Igual que en R4, se recorren los
-// pares i < j. Devuelve: ok, o error con las dos reservas que chocan.
+// R6: un alojamiento no puede tener dos reservas activas el mismo día.
+// Las canceladas no cuentan, porque al cancelar el día queda libre otra vez.
+// Recorremos las parejas igual que en R4 (j empieza en i + 1).
+// Devuelve ok, o el error con las dos reservas que chocan.
 Resultado Plataforma::verificarSinDobleReserva() const {
     int n = static_cast<int>(reservas.size());
     for (int i = 0; i < n; i++) {
@@ -93,8 +100,8 @@ Resultado Plataforma::verificarSinDobleReserva() const {
     return Resultado::ok("R6 se cumple.");
 }
 
-// R1 ∧ R2 ∧ R3 ∧ R4 ∧ R5 ∧ R6. Como el && de C++, se corta en la primera falsa.
-// Devuelve: el primer error que encuentre, u ok si se cumplen las seis.
+// Las seis reglas juntas: R1 ∧ R2 ∧ R3 ∧ R4 ∧ R5 ∧ R6. Igual que el && de C++,
+// apenas una sale falsa paramos y devolvemos ese error. Si pasan las seis, ok.
 Resultado Plataforma::verificarReglas() const {
     Resultado r = verificarAnfitrionRegistrado();
     if (!r.esExito()) return r;

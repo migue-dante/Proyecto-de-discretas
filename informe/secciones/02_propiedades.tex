@@ -15,7 +15,9 @@ El mismo argumento vale para $\Hu$.
 
 Las contenencias pueden ser propias: un usuario recién registrado que no ha publicado
 ni reservado pertenece a $\U$ pero no a $\A$ ni a $\Hu$, es decir,
-$\U \setminus (\A \cup \Hu)$ puede no ser vacío.
+$\U \setminus (\A \cup \Hu)$ puede no ser vacío. En el ejemplo de la
+sección~\ref{sec:ejemplo} todos los usuarios están activos y
+$\U \setminus (\A \cup \Hu) = \varnothing$.
 
 \subsection{Anfitriones y huéspedes no son disjuntos}
 
@@ -26,7 +28,8 @@ general,
 \]
 es posible, y los usuarios en $\A \cap \Hu$ son los que publican alojamientos y además
 reservan alojamientos de otros. A su vez $\A \cup \Hu \subseteq \U$ son los usuarios
-\emph{activos}, y $\A \setminus \Hu$ son los anfitriones que nunca han reservado.
+\emph{activos}, y $\A \setminus \Hu$ son los anfitriones que nunca han reservado. En el ejemplo,
+$\A \cap \Hu = \{u_3\}$: $u_3$ publica $l_3$ y reserva $l_4$.
 
 \subsection{Conjuntos disjuntos entre sí}
 
@@ -36,7 +39,9 @@ prefijo distinto:
   \U \cap \Lo = \U \cap \C = \U \cap \R = \Lo \cap \C = \Lo \cap \R = \C \cap \R
   = \varnothing .
 \]
-Así, un mismo identificador nunca puede ser a la vez un usuario y un alojamiento.
+Así, un mismo identificador nunca puede ser a la vez un usuario y un alojamiento. La
+simulación lo exige: rechaza, por ejemplo, un usuario cuyo identificador no empiece por
+\texttt{u} (sección~\ref{sec:otras-condiciones}).
 
 \subsection{Unicidad de los elementos}
 
@@ -65,6 +70,8 @@ entre sus cardinalidades:
   \item Por el principio de inclusión y exclusión,
         $|\A \cup \Hu| = |\A| + |\Hu| - |\A \cap \Hu|$.
 \end{itemize}
+Con los datos del ejemplo, $|\U| = 9$, $|\A| = 3 \le |\Lo| = 5$, $|\Hu| = 7 \le |\R| = 7$
+y $|\A \cup \Hu| = 3 + 7 - 1 = 9$ (sección~\ref{sec:ejemplo-calculados}).
 
 \subsection{Partición de los alojamientos por categoría}
 

@@ -1,5 +1,292 @@
 % Sección: Simulación en C++
-\section{Simulación en C++}
+\section{Simulación en C++}\label{sec:simulacion}
 
-% TODO(Todos; lo une Miguel): escribir esta sección. Usar la notación de main.tex (\U, \Lo, \anf, ...).
-\textit{Pendiente.}
+El modelo se implementó como un programa de consola en C++17 que permite consultar el
+sistema y operar sobre él: registrar usuarios, publicar alojamientos, reservar y cambiar
+el estado de una reserva. El programa no usa librerías externas: los contenedores de la
+biblioteca estándar (\texttt{std::vector}, \texttt{std::string}) solo guardan datos, y las
+operaciones de conjuntos, relaciones y funciones están escritas a mano. Son unas 1\,600
+líneas en 30 archivos, más un archivo de pruebas, y cada función tiene un comentario que
+dice qué hace, qué recibe y qué devuelve.
+
+\subsection{Cómo compilar y ejecutar}
+\label{sec:compilar}
+
+Se necesita \texttt{g++} con soporte de C++17. En Visual Studio Code basta abrir la carpeta
+del proyecto y presionar F5. Desde PowerShell (Windows), en la carpeta raíz:
+\begin{footnotesize}
+\begin{verbatim}
+g++ -std=c++17 -Wall -Wextra -Isrc (Get-ChildItem src -Recurse -Filter *.cpp).FullName -o airbnb
+.\airbnb.exe
+\end{verbatim}
+\end{footnotesize}
+En Linux, macOS o Git Bash:
+\begin{footnotesize}
+\begin{verbatim}
+g++ -std=c++17 -Wall -Wextra -Isrc src/*.cpp src/*/*.cpp -o airbnb && ./airbnb
+\end{verbatim}
+\end{footnotesize}
+El programa compila sin errores ni advertencias, incluso con \texttt{-Wpedantic}. Al
+arrancar carga los datos de la sección~\ref{sec:ejemplo} y muestra el menú.
+
+\subsection{Estructura del programa}
+\label{sec:estructura}
+
+Cada parte del código corresponde a una parte del modelo:
+\begin{center}
+\small
+\begin{tabular}{@{}p{6.2cm}p{9.2cm}@{}}
+\toprule
+Carpeta o archivo & Qué es en el modelo \\
+\midrule
+\texttt{src/dominio/} (\texttt{Usuario}, \texttt{Categoria}, \texttt{Alojamiento},
+  \texttt{Reserva}, \texttt{EstadoReserva})
+  & Los elementos de $\U$, $\C$, $\Lo$ y $\R$, y el conjunto
+    $\E = \{\text{pendiente}, \text{completada}, \text{cancelada}\}$
+    (sección~\ref{sec:conjuntos}) \\
+\texttt{src/app/PlataformaBase.cpp}
+  & Guarda $\U$, $\C$, $\Lo$ y $\R$ y responde preguntas de pertenencia
+    ($x \in \U$) \\
+\texttt{src/app/PlataformaOperaciones.cpp}
+  & Registrar, publicar, reservar y cambiar el estado, con el patrón
+    \emph{aplicar, verificar y deshacer} (sección~\ref{sec:aplicar-verificar}) \\
+\texttt{src/app/PlataformaReglas.cpp}
+  & Las reglas R1 a R6 de la sección~\ref{sec:integridad}, cada una como un $\forall$ \\
+\texttt{src/app/PlataformaVistas.cpp}
+  & $\A$ y $\Hu$ por comprensión, las funciones $\anf$, $\cat$, $\hue$, $\alo$, $\ane$ y
+    las relaciones $\Publica$ y $\SeHospedoCon$ (sección~\ref{sec:relaciones-funciones}) \\
+\texttt{src/discretas/Conjunto}
+  & $\in$, $\cup$, $\cap$, $\setminus$, $\subseteq$, igualdad por doble contenencia,
+    disjuntos y cardinalidad (sección~\ref{sec:propiedades}) \\
+\texttt{src/discretas/Relacion}, \texttt{Funcion}
+  & Pares ordenados, dominio, imagen, propiedades de las relaciones, inyectividad,
+    sobreyectividad y composición \\
+\texttt{src/app/DatosEjemplo}, \texttt{Menu}, \texttt{main.cpp}
+  & El escenario de la sección~\ref{sec:ejemplo}, los conflictos de la opción 8 y el menú
+    interactivo \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Algunas decisiones de diseño siguen directamente al modelo:
+\begin{itemize}
+  \item No hay clases \texttt{Anfitrion} ni \texttt{Huesped}. Igual que en la
+        sección~\ref{sec:conjuntos}, $\A$ y $\Hu$ no se guardan: se calculan como la imagen
+        de $\anf$ y de $\hue$ cada vez que se necesitan.
+  \item Un alojamiento guarda el \emph{identificador} de su anfitrión y de su categoría,
+        no un puntero al objeto. Así $\anf(l)$ puede nombrar a alguien que no está en $\U$,
+        y las reglas R1 y R2 ($\anf(l) \in \U$, $\cat(l) \in \C$) tienen algo real que
+        comprobar.
+  \item Solo la clase \texttt{Menu} lee del teclado y escribe en pantalla. Las operaciones
+        de \texttt{Plataforma} devuelven un \texttt{Resultado}: éxito, o error con el
+        mensaje que explica qué regla falló.
+\end{itemize}
+
+\subsection{De la fórmula al código}
+\label{sec:formula-codigo}
+
+Cada regla de integridad es una fórmula $\forall x \in X : P(x)$, y en el código es un ciclo
+que recorre $X$. Por ejemplo, R3 ($\forall r \in \R : \hue(r) \neq \ane(r)$) queda así:
+\begin{footnotesize}
+\begin{verbatim}
+Resultado Plataforma::verificarNoAutoReserva() const {
+    for (const Reserva& r : reservas) {
+        if (r.getIdHuesped() == r.getIdAnfitrion()) {
+            return Resultado::error("R3: en " + r.getId() + " el usuario " +
+                   r.getIdHuesped() + " intenta reservar su propio alojamiento.");
+        }
+    }
+    return Resultado::ok("R3 se cumple.");
+}
+\end{verbatim}
+\end{footnotesize}
+Si algún $r$ cumple $\hue(r) = \ane(r)$, el ciclo se detiene y lo devuelve: ese $r$ es el
+testigo de $\exists r \in \R : \hue(r) = \ane(r)$, que es la negación de R3
+($\neg\forall x\, P(x) \equiv \exists x\, \neg P(x)$). Si el ciclo termina sin encontrarlo,
+la regla se cumple. Del mismo modo, un $\exists$ es un ciclo que se detiene en el primer
+elemento que cumple; así funciona \texttt{Conjunto::contiene}. En R4 y R6, que comparan
+parejas, el segundo ciclo empieza en $j = i + 1$: cada pareja se revisa una sola vez y
+ningún elemento se compara consigo mismo.
+
+El método \texttt{verificarReglas} es la conjunción
+$\mathrm{R1} \wedge \mathrm{R2} \wedge \cdots \wedge \mathrm{R6}$: llama a las seis reglas
+en orden y se detiene en la primera falsa, igual que el operador \texttt{\&\&} de C++.
+
+\subsection{Aplicar, verificar y deshacer}
+\label{sec:aplicar-verificar}
+
+Las operaciones que agregan un elemento siguen el patrón de la
+sección~\ref{sec:como-se-aplican}. Por ejemplo, al publicar un alojamiento:
+\begin{footnotesize}
+\begin{verbatim}
+if (!tienePrefijo(id, 'l'))  return Resultado::error(...);   // datos de entrada
+if (existeAlojamiento(id))   return Resultado::error(...);
+if (precio <= 0)             return Resultado::error(...);
+alojamientos.push_back(Alojamiento(id, idAnfitrion, idCategoria, precio, descripcion));
+Resultado r = verificarReglas();                             // R1 a R6
+if (!r.esExito()) {
+    alojamientos.pop_back();                                 // deshacer
+    return r;
+}
+\end{verbatim}
+\end{footnotesize}
+Primero se revisan los datos de entrada de la sección~\ref{sec:otras-condiciones}: el
+prefijo del identificador, que no esté repetido, el precio positivo y, según la
+operación, el correo o la fecha. Luego se agrega el elemento, se comprueban las seis
+reglas y, si alguna falla, \texttt{pop\_back} quita lo que se acababa de agregar.
+
+Esto hace que R1 a R6 sean \emph{invariantes}. Al iniciar, los cuatro conjuntos están
+vacíos y toda fórmula $\forall x \in \varnothing : P(x)$ es verdadera. Si el estado es
+válido antes de una operación, después de ella también lo es: o el nuevo estado cumple las
+seis reglas, o la operación se deshace y el estado queda igual. Por inducción sobre el
+número de operaciones, el sistema siempre está en un estado válido. Los datos de ejemplo
+se cargan con las mismas operaciones, así que también pasan por esta verificación.
+
+\subsection{El menú}
+\label{sec:menu}
+
+\begin{center}
+\small
+\begin{tabular}{@{}clp{7.4cm}@{}}
+\toprule
+Opción & Qué hace & Relación con el informe \\
+\midrule
+1, 2, 3 & Ver usuarios, alojamientos y reservas & Tablas de la sección~\ref{sec:ejemplo} \\
+4 & Ver conjuntos & $\U$, $\A$, $\Hu$, $\C$, $\Lo$, $\R$ y sus propiedades
+    (secciones~\ref{sec:conjuntos} y~\ref{sec:propiedades}) \\
+5 & Ver funciones & $\anf$, $\cat$, $\hue$, $\alo$, $\ane$ y $\ane = \anf \circ \alo$
+    (sección~\ref{sec:relaciones-funciones}) \\
+6 & Ver relaciones & $\Publica$ y $\SeHospedoCon$ con sus propiedades \\
+7 & Verificar reglas & R1 a R6 sobre los datos actuales (sección~\ref{sec:integridad}) \\
+8 & Probar conflictos & Los siete intentos prohibidos de la sección~\ref{sec:ejemplo-conflictos} \\
+9 & Registrar usuario & Agrega un elemento a $\U$ \\
+10 & Publicar alojamiento & Agrega un elemento a $\Lo$ \\
+11 & Reservar & Agrega un elemento a $\R$; $\ane(r)$ se calcula como $\anf(\alo(r))$ \\
+12 & Cambiar estado & De pendiente a completada o cancelada \\
+0 & Salir & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Recorrido de la simulación}
+\label{sec:recorrido}
+
+Esta es la salida real del programa con los datos de ejemplo. La opción 4 muestra los
+conjuntos y comprueba las propiedades de la sección~\ref{sec:propiedades}:
+\begin{footnotesize}
+\begin{verbatim}
+Conjuntos:
+  U = {u1, u2, u3, u4, u5, u6, u7, u8, u9}   |U| = 9
+  A = {u1, u3, u5}   (anfitriones)
+  H = {u2, u4, u6, u7, u8, u9, u3}   (huéspedes)
+  C = {c1, c2, c3, c4, c5}
+  L = {l1, l2, l3, l4, l5}
+  R = {r1, r2, r3, r4, r5, r6, r7}
+Propiedades:
+  A ⊆ U: sí
+  H ⊆ U: sí
+  A ∩ H = {u3}  (son anfitriones y huéspedes)
+  U − (A ∪ H) = ∅  (usuarios inactivos)
+  |A| ≤ |L|: sí
+\end{verbatim}
+\end{footnotesize}
+El orden en que aparece $\Hu$ no importa: en un conjunto solo cuenta qué elementos están.
+
+La opción 5 muestra las funciones como conjuntos de pares y comprueba R5 con la composición:
+\begin{footnotesize}
+\begin{verbatim}
+Funciones:
+  anf: L → U = {(l1, u1), (l2, u1), (l3, u3), (l4, u5), (l5, u5)}
+     total: sí · inyectiva: no · sobreyectiva sobre U: no · sobreyectiva sobre A: sí
+  cat: L → C = {(l1, c1), (l2, c3), (l3, c1), (l4, c5), (l5, c4)}
+     total: sí · inyectiva: no
+  hue: R → U = {(r1, u2), (r2, u4), (r3, u6), (r4, u7), (r5, u8), (r6, u9), (r7, u3)}
+     total: sí · sobreyectiva sobre H: sí
+  alo: R → L = {(r1, l1), (r2, l3), (r3, l4), (r4, l2), (r5, l5), (r6, l1), (r7, l4)}
+  ane: R → U = {(r1, u1), (r2, u3), (r3, u5), (r4, u1), (r5, u5), (r6, u1), (r7, u5)}
+  anf ∘ alo = {(r1, u1), (r2, u3), (r3, u5), (r4, u1), (r5, u5), (r6, u1), (r7, u5)}
+  ¿ane = anf ∘ alo? (R5 con composición): sí
+\end{verbatim}
+\end{footnotesize}
+
+La opción 7 comprueba que el estado inicial es válido:
+\begin{footnotesize}
+\begin{verbatim}
+Reglas de integridad:
+  [OK] R1 se cumple.
+  [OK] R2 se cumple.
+  [OK] R3 se cumple.
+  [OK] R4 se cumple.
+  [OK] R5 se cumple.
+  [OK] R6 se cumple.
+\end{verbatim}
+\end{footnotesize}
+
+La opción 8 intenta las siete operaciones prohibidas de la
+sección~\ref{sec:ejemplo-conflictos}. Cada mensaje nombra la regla que falla y el
+contraejemplo:
+\begin{footnotesize}
+\begin{verbatim}
+Conflictos evitados:
+  Intento: u1 intenta reservar su propia cabaña l2
+    [RECHAZADO] R3: en r90 el usuario u1 intenta reservar su propio alojamiento.
+  Intento: u1 publica otra vez el apartamento de l1 (mismo precio y descripción)
+    [RECHAZADO] R4: l1 y l90 tienen el mismo anfitrión, precio y descripción.
+  Intento: u90 (no registrado) intenta publicar una casa
+    [RECHAZADO] R1: el anfitrión u90 de l91 no está registrado.
+  Intento: u2 publica con la categoría c9, que no existe
+    [RECHAZADO] R2: la categoría c9 de l92 no existe.
+  Intento: u8 intenta reservar l3 el 2026-12-20, día que ya tiene r2
+    [RECHAZADO] R6: r2 y r91 reservan l3 el mismo día (2026-12-20).
+  Intento: u91 (no registrado) intenta reservar l3
+    [RECHAZADO] El huésped u91 no está registrado (hue: R -> U).
+  Intento: Volver a cambiar r1, que ya está completada
+    [RECHAZADO] La reserva r1 ya está completada y no puede cambiar.
+\end{verbatim}
+\end{footnotesize}
+
+Por último, una sesión con la opción 11 muestra una reserva aceptada, una rechazada por R6
+y una aceptada en un día que había quedado libre porque la reserva $r_3$ está cancelada:
+\begin{footnotesize}
+\begin{verbatim}
+Opción: 11
+  id (ej. r8): r8
+  id del huésped: u2
+  id del alojamiento: l2
+  fecha (AAAA-MM-DD): 2027-03-01
+  [OK] Reserva r8: u2 reserva l2 el 2027-03-01.
+Opción: 11
+  id (ej. r8): r9
+  id del huésped: u4
+  id del alojamiento: l2
+  fecha (AAAA-MM-DD): 2027-03-01
+  [RECHAZADO] R6: r8 y r9 reservan l2 el mismo día (2027-03-01).
+Opción: 11
+  id (ej. r8): r10
+  id del huésped: u6
+  id del alojamiento: l4
+  fecha (AAAA-MM-DD): 2026-12-24
+  [OK] Reserva r10: u6 reserva l4 el 2026-12-24.
+\end{verbatim}
+\end{footnotesize}
+
+\subsection{Pruebas automáticas}
+\label{sec:pruebas}
+
+El archivo \texttt{pruebas/prueba\_base.cpp} hace 53 comprobaciones automáticas,
+agrupadas en cinco bloques: operaciones de \texttt{Conjunto}; operaciones de la
+plataforma; \texttt{Relacion} y \texttt{Funcion}; el escenario de ejemplo con las reglas; y
+los conflictos de la opción 8 después de crear datos a mano. Entre otras cosas comprueban
+que cada intento prohibido lo detiene la regla correcta, que tras un rechazo los datos no
+cambian, que $\SeHospedoCon$ es irreflexiva, que $\ane = \anf \circ \alo$, que una fecha
+como 2027-13-01 se rechaza y que 2028-02-29 se acepta porque 2028 es bisiesto. Se compilan
+con todos los archivos menos \texttt{main.cpp}:
+\begin{footnotesize}
+\begin{verbatim}
+g++ -std=c++17 -Wall -Wextra -Isrc pruebas\prueba_base.cpp `
+  (Get-ChildItem src -Recurse -Filter *.cpp | Where-Object Name -ne 'main.cpp').FullName `
+  -o prueba_base
+.\prueba_base.exe
+\end{verbatim}
+\end{footnotesize}
+Las 53 comprobaciones dan OK y el programa termina con el mensaje \texttt{Todo bien.}

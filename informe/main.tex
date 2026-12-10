@@ -10,6 +10,17 @@
 \usepackage{booktabs}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{hyperref}
+\hypersetup{hidelinks}
+
+% Símbolos que aparecen en la salida del programa (sección 7).
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{2205}{\ensuremath{\varnothing}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
 
 % ----- Notación común (glosario). Usar SIEMPRE estos comandos. -----
 \newcommand{\U}{\mathcal{U}}   % usuarios
@@ -50,6 +61,7 @@ Docente: Luis Germán Toro Pareja}
 \begin{document}
 \maketitle
 \tableofcontents
+\clearpage
 
 \input{secciones/00_introduccion}
 \input{secciones/01_conjuntos}       % criterio 1 (0.5)

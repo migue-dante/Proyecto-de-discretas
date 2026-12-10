@@ -1,5 +1,36 @@
 % Sección: Introducción
-\section{Introducción}
+\section{Introducción}\label{sec:introduccion}
 
-% TODO(Miguel (al final, cuando estén las demás secciones)): escribir esta sección. Usar la notación de main.tex (\U, \Lo, \anf, ...).
-\textit{Pendiente.}
+Airbnb es una plataforma de comercio electrónico en la que unas personas publican
+alojamientos (apartamentos, casas, cabañas, habitaciones, fincas) y otras los reservan
+para hospedarse. Detrás de algo tan cotidiano hay reglas que el sistema debe respetar
+siempre: todo alojamiento tiene un dueño registrado, nadie reserva su propio alojamiento,
+un mismo anuncio no se publica dos veces y un alojamiento no se reserva dos veces para el
+mismo día.
+
+En este informe se construye un modelo matemático de ese sistema de publicación y
+reserva con las herramientas de Matemáticas Discretas~I:
+\begin{itemize}
+  \item \emph{conjuntos} para los usuarios, los alojamientos, las categorías y las
+        reservas, y conjuntos definidos por comprensión para los anfitriones y los
+        huéspedes;
+  \item \emph{funciones} para los atributos que cada elemento tiene exactamente una vez
+        (el anfitrión, la categoría y el precio de un alojamiento; el huésped, la fecha y el
+        estado de una reserva) y \emph{relaciones} para los vínculos entre usuarios y
+        alojamientos;
+  \item \emph{lógica de primer orden} para escribir, con cuantificadores, las propiedades
+        del modelo y las reglas de integridad que lo mantienen consistente;
+  \item una \emph{simulación en C++} que guarda los datos, comprueba las reglas después de
+        cada operación y rechaza, con un contraejemplo, toda operación que las rompa.
+\end{itemize}
+
+El informe sigue el orden de los criterios del enunciado. La
+sección~\ref{sec:conjuntos} identifica los conjuntos del sistema y la
+sección~\ref{sec:propiedades} sus propiedades. La sección~\ref{sec:relaciones-funciones}
+define las relaciones y las funciones entre ellos. La sección~\ref{sec:logica} expresa
+propiedades del modelo con fórmulas lógicas y la sección~\ref{sec:integridad} formula las
+seis reglas de integridad, R1 a R6. La sección~\ref{sec:ejemplo} aplica todo a un ejemplo
+con 9 usuarios, 5 alojamientos y 7 reservas, incluidos los conflictos que el sistema
+evita. La sección~\ref{sec:simulacion} describe el programa que simula la plataforma y la
+sección~\ref{sec:conclusiones} cierra con un análisis crítico del modelo y de su
+aplicación en sistemas reales.

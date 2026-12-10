@@ -2,13 +2,15 @@
 
 Simulación en C++ de un sistema de publicación y reserva de alojamientos
 inspirado en Airbnb. El modelo matemático (conjuntos, relaciones, funciones y
-lógica de primer orden) está en el informe PDF que se entrega aparte; este
-programa lo implementa y permite interactuar con él.
+lógica de primer orden) está en el informe
+`Informe_ProyectoFinal_Grupo52.pdf`, que va en el mismo .zip; este programa lo
+implementa y permite interactuar con él.
 
 ## Contenido
 
 ```
 .
+├── Informe_ProyectoFinal_Grupo52.pdf   # El informe
 ├── src/
 │   ├── dominio/      # Usuario, Categoria, Alojamiento, Reserva, EstadoReserva (elementos de U, C, L, R y E)
 │   ├── app/          # Plataforma (operaciones, reglas R1–R6, vistas), DatosEjemplo, Menu, Resultado
@@ -19,7 +21,7 @@ programa lo implementa y permite interactuar con él.
 └── README.md
 ```
 
-En el repositorio está además la fuente LaTeX del informe (`informe/`).
+En el repositorio de GitHub está además la fuente LaTeX del informe (`informe/`).
 
 ## Cómo compilar y ejecutar
 

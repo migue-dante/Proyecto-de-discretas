@@ -1,35 +1,38 @@
-// PlataformaOperaciones.cpp: registrar, crear, publicar, reservar, cambiar estado.
-// Todas siguen el patrón "aplicar → verificar → deshacer": se agrega el elemento,
-// se comprueban R1–R6 y, si alguna falla, se quita con pop_back. Así las reglas
-// son invariantes: se cumplen antes y después de cada operación.
-// Antes de agregar se revisan los datos de entrada (prefijo del id, correo y
+// PlataformaOperaciones.cpp: registrar, crear categoría, publicar, reservar y
+// cambiar estado.
+// Para no tener que pensar cada regla en cada operación, elegimos un mismo
+// esquema para todas las que agregan algo: primero metemos el elemento, luego
+// revisamos R1 a R6 y, si alguna falla, lo sacamos con pop_back. Como el último
+// en entrar es el que acabamos de meter, pop_back deja todo como estaba. Así
+// las reglas se cumplen antes y después de cada operación.
+// Antes de meter nada revisamos los datos de entrada (prefijo del id, correo y
 // fecha), para que nunca entre a los conjuntos algo mal escrito.
 #include "app/Plataforma.h"
 
-// ¿El id empieza por la letra de su conjunto (u, c, l o r) y trae algo después?
-// Así U, C, L y R nunca comparten elementos: son disjuntos dos a dos.
-// Recibe: el id y la letra. Devuelve: true si cumple.
+// Revisa que el id empiece por la letra de su conjunto (u, c, l o r) y tenga
+// algo después. Lo pedimos para que U, C, L y R nunca compartan elementos, o
+// sea, para que sean disjuntos. Devuelve true si el id está bien.
 static bool tienePrefijo(const std::string& id, char letra) {
     return id.size() >= 2 && id[0] == letra;
 }
 
-// ¿El correo tiene la forma texto@texto? Recibe: el correo.
-// Devuelve: true si hay una '@' que no está ni al principio ni al final.
+// Revisión sencilla del correo: que tenga una '@' que no esté ni al principio
+// ni al final. No quisimos complicarnos más que eso. Devuelve true si pasa.
 static bool esCorreoValido(const std::string& correo) {
     std::string::size_type arroba = correo.find('@');
     return arroba != std::string::npos && arroba > 0 && arroba + 1 < correo.size();
 }
 
-// ¿El año es bisiesto? (a divisible por 4 ∧ a no divisible por 100) ∨ a divisible por 400.
-// Recibe: el año. Devuelve: true si febrero tiene 29 días.
+// Año bisiesto: divisible por 4 y no por 100, o divisible por 400.
+// Devuelve true si ese año febrero tiene 29 días.
 static bool esBisiesto(int anio) {
     return (anio % 4 == 0 && anio % 100 != 0) || anio % 400 == 0;
 }
 
-// ¿El texto es una fecha válida "AAAA-MM-DD", es decir, un elemento de F?
-// Revisa el formato (10 caracteres, guiones en las posiciones 4 y 7 y dígitos en
-// el resto), que el mes esté entre 1 y 12 y que el día exista en ese mes.
-// Recibe: el texto. Devuelve: true si es una fecha válida.
+// Revisa que el texto sea una fecha real escrita "AAAA-MM-DD", es decir, un
+// elemento de F. Primero el formato (10 caracteres, guiones en las posiciones
+// 4 y 7 y dígitos en lo demás), después que el mes vaya de 1 a 12 y que el día
+// exista en ese mes, contando los bisiestos. Devuelve true si es válida.
 static bool esFechaValida(const std::string& f) {
     if (f.size() != 10 || f[4] != '-' || f[7] != '-') return false;
     for (int i = 0; i < 10; i++) {
@@ -46,9 +49,10 @@ static bool esFechaValida(const std::string& f) {
     return dia >= 1 && dia <= maximo;
 }
 
-// Agrega un usuario a U. Recibe: id, nombre, correo, ubicación.
-// Devuelve: ok, o error si el id no empieza por 'u', si ya existe (id: U → ids
-// es inyectiva), si el correo no es válido o si otro usuario ya lo usa.
+// Agrega un usuario a U con su id, nombre, correo y ubicación.
+// Lo rechazamos si el id no empieza por 'u', si el id ya existe (dos usuarios
+// no pueden tener el mismo id), si el correo no es válido o si ya lo usa otro.
+// Devuelve ok o el error que corresponda.
 Resultado Plataforma::registrarUsuario(const std::string& id, const std::string& nombre,
                                        const std::string& correo, const std::string& ubicacion) {
     if (!tienePrefijo(id, 'u'))
@@ -70,8 +74,8 @@ Resultado Plataforma::registrarUsuario(const std::string& id, const std::string&
     return Resultado::ok("Usuario " + id + " (" + nombre + ") registrado.");
 }
 
-// Agrega una categoría a C. Recibe: id y nombre.
-// Devuelve: ok, o error si el id no empieza por 'c' o ya existe.
+// Agrega una categoría a C con su id y nombre. La rechazamos si el id no
+// empieza por 'c' o si ya existe. Devuelve ok o el error.
 Resultado Plataforma::crearCategoria(const std::string& id, const std::string& nombre) {
     if (!tienePrefijo(id, 'c'))
         return Resultado::error("El id de una categoría debe empezar por 'c' (U, C, L y R son disjuntos).");
@@ -85,9 +89,10 @@ Resultado Plataforma::crearCategoria(const std::string& id, const std::string& n
     return Resultado::ok("Categoría " + id + " (" + nombre + ") creada.");
 }
 
-// Agrega un alojamiento a L. Recibe: id, anfitrión, categoría, precio, descripción.
-// Devuelve: ok, o error si el id no empieza por 'l', ya existe o el precio no es
-// positivo, o con la regla violada (R1, R2 o R4).
+// Publica un alojamiento en L con su id, anfitrión, categoría, precio y
+// descripción. Antes de meterlo revisamos el prefijo 'l', que el id no exista y
+// que el precio sea positivo. Si después de meterlo falla R1, R2 o R4, lo
+// sacamos. Devuelve ok o el error con la regla que falló.
 Resultado Plataforma::publicarAlojamiento(const std::string& id, const std::string& idAnfitrion,
                                           const std::string& idCategoria, int precio,
                                           const std::string& descripcion) {
@@ -98,16 +103,17 @@ Resultado Plataforma::publicarAlojamiento(const std::string& id, const std::stri
     alojamientos.push_back(Alojamiento(id, idAnfitrion, idCategoria, precio, descripcion));
     Resultado r = verificarReglas();
     if (!r.esExito()) {
-        alojamientos.pop_back();   // deshacer: volvemos al último estado válido
+        alojamientos.pop_back();   // lo sacamos y queda todo como antes
         return r;
     }
     return Resultado::ok("Alojamiento " + id + " publicado por " + idAnfitrion + ".");
 }
 
-// Agrega una reserva a R. ane(r) se toma de anf(alo(r)), así R5 se cumple.
-// Recibe: id, huésped, alojamiento y fecha "AAAA-MM-DD".
-// Devuelve: ok, o error (id sin 'r', huésped o alojamiento inexistente, fecha
-// inválida, o la regla violada: R3 o R6).
+// Agrega una reserva a R con su id, huésped, alojamiento y fecha "AAAA-MM-DD".
+// El anfitrión no se le pide al usuario: lo sacamos del alojamiento, o sea
+// ane(r) = anf(alo(r)), y por eso R5 siempre se cumple.
+// La rechazamos si el id no empieza por 'r', si el huésped o el alojamiento no
+// existen, si la fecha no es válida, o si después de meterla falla R3 o R6.
 Resultado Plataforma::reservar(const std::string& id, const std::string& idHuesped,
                                const std::string& idAlojamiento, const std::string& fecha) {
     if (!tienePrefijo(id, 'r'))
@@ -130,9 +136,11 @@ Resultado Plataforma::reservar(const std::string& id, const std::string& idHuesp
                          " el " + fecha + ".");
 }
 
-// Cambia est(r). Solo se permite salir de PENDIENTE (a COMPLETADA o CANCELADA);
-// una reserva completada o cancelada ya no cambia.
-// Recibe: id de la reserva y el nuevo estado. Devuelve: ok o error.
+// Cambia el estado de una reserva. Decidimos que solo una reserva pendiente
+// puede pasar a completada o cancelada; una vez completada o cancelada ya no
+// cambia. Aquí no hace falta revisar R1 a R6, porque cambiar el estado no
+// puede romper ninguna (una cancelada incluso libera el día para R6).
+// Recibe el id de la reserva y el nuevo estado. Devuelve ok o el error.
 Resultado Plataforma::cambiarEstado(const std::string& idReserva, EstadoReserva nuevo) {
     for (Reserva& r : reservas) {
         if (r.getId() == idReserva) {

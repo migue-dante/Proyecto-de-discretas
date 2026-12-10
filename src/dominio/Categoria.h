@@ -1,4 +1,4 @@
-// Categoria: elemento del conjunto C (Apartamento, Casa, Cabaña...).
+// Categoria: cada objeto es un elemento del conjunto C (Apartamento, Casa, Cabaña...).
 #pragma once
 
 #include <string>
@@ -9,8 +9,8 @@ private:
     std::string nombre;
 
 public:
-    // Crea una categoría. Recibe: id y nombre.
+    // Crea la categoría con su id y su nombre.
     Categoria(const std::string& id, const std::string& nombre);
 
-    const std::string& getNombre() const;  // Devuelve el nombre.
+    const std::string& getNombre() const;  // el nombre, por ejemplo "Cabaña"
 };

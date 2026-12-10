@@ -1,8 +1,9 @@
 // Implementación de Funcion.
 #include "discretas/Funcion.h"
 
-// Agrega (a, b) solo si a todavía no tiene imagen, para que siga siendo función.
-// Recibe: a y b. Devuelve: true si lo agregó, false si a ya tenía imagen.
+// Antes de agregar (a, b) revisamos que a no tenga ya una imagen. Si la tiene,
+// no lo dejamos entrar, porque entonces dejaría de ser función.
+// Devuelve true si lo agregó y false si a ya tenía imagen.
 bool Funcion::agregar(const std::string& a, const std::string& b) {
     for (const auto& p : pares) {
         if (p.first == a) return false;   // a ya tiene imagen
@@ -10,7 +11,8 @@ bool Funcion::agregar(const std::string& a, const std::string& b) {
     return Relacion::agregar(a, b);
 }
 
-// f(a). Recibe: a. Devuelve: su imagen, o "" si a no está en el dominio.
+// Buscamos el par que empieza por a y devolvemos su segunda componente.
+// Si no hay ninguno, a no está en el dominio y devolvemos "".
 std::string Funcion::evaluar(const std::string& a) const {
     for (const auto& p : pares) {
         if (p.first == a) return p.second;
@@ -18,8 +20,8 @@ std::string Funcion::evaluar(const std::string& a) const {
     return "";
 }
 
-// Total sobre D: ∀x ∈ D, x tiene imagen. Recibe: D.
-// Devuelve: false en el primer x de D sin imagen.
+// Total sobre D: a cada x de D le pedimos su imagen. Si alguno no tiene,
+// devolvemos false.
 bool Funcion::esTotal(const Conjunto& D) const {
     for (const std::string& x : D.getElementos()) {
         if (evaluar(x) == "") return false;
@@ -27,8 +29,8 @@ bool Funcion::esTotal(const Conjunto& D) const {
     return true;
 }
 
-// Inyectiva: ∀a1 ∀a2 (f(a1) = f(a2) → a1 = a2).
-// Devuelve: false si dos elementos distintos tienen la misma imagen.
+// Inyectiva: comparamos los pares de dos en dos. Si dos elementos distintos
+// van a la misma imagen, no es inyectiva.
 bool Funcion::esInyectiva() const {
     for (const auto& p : pares) {
         for (const auto& q : pares) {
@@ -38,14 +40,14 @@ bool Funcion::esInyectiva() const {
     return true;
 }
 
-// Sobreyectiva sobre B: ∀b ∈ B ∃a f(a) = b, es decir, B ⊆ imagen(f).
-// Recibe: el codominio B. Devuelve: true si cada b ∈ B tiene preimagen.
+// Sobreyectiva sobre B: que todo elemento de B sea imagen de alguien es lo
+// mismo que decir que B está contenido en la imagen, y eso ya lo sabíamos hacer.
 bool Funcion::esSobreyectiva(const Conjunto& B) const {
     return B.esSubconjuntoDe(imagen());
 }
 
-// Composición (this ∘ g)(x) = this(g(x)). Para cada (x, y) de g, si y tiene
-// imagen en this, agrega (x, this(y)). Recibe: g. Devuelve: la compuesta.
+// Composición: para cada par (x, y) de g calculamos f(y). Si existe, guardamos
+// (x, f(y)). Así sale la función que manda x a f(g(x)).
 Funcion Funcion::compuestaCon(const Funcion& g) const {
     Funcion h;
     for (const auto& p : g.getPares()) {

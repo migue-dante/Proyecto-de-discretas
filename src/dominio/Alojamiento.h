@@ -1,9 +1,10 @@
-// Alojamiento: elemento del conjunto L.
-// Cada atributo es una función del modelo evaluada en este alojamiento:
+// Alojamiento: cada objeto es un elemento del conjunto L.
+// Sus atributos son las funciones del modelo evaluadas en este alojamiento:
 //   anf(l) = getIdAnfitrion(),  cat(l) = getIdCategoria(),
 //   pre(l) = getPrecio(),       des(l) = getDescripcion().
-// Guarda IDs (no punteros): así R1 y R2 son comprobaciones reales, porque
-// puede llegar un id que no existe en U o en C.
+// Decidimos guardar los ids del anfitrión y de la categoría, y no punteros a
+// esos objetos. Así puede llegar un id que no existe en U o en C, y las reglas
+// R1 y R2 tienen algo real que revisar.
 #pragma once
 
 #include <string>
@@ -13,12 +14,12 @@ class Alojamiento : public Entidad {
 private:
     std::string idAnfitrion;
     std::string idCategoria;
-    int precio;               // pesos por noche, en ℕ⁺
+    int precio;               // pesos por noche; tiene que ser positivo
     std::string descripcion;
 
 public:
-    // Crea un alojamiento. Recibe: id, id del anfitrión, id de la categoría,
-    // precio por noche y descripción.
+    // Crea el alojamiento con su id, el id del anfitrión, el id de la
+    // categoría, el precio por noche y la descripción.
     Alojamiento(const std::string& id, const std::string& idAnfitrion,
                 const std::string& idCategoria, int precio,
                 const std::string& descripcion);

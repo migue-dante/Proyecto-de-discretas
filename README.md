@@ -70,9 +70,11 @@ Las 53 comprobaciones deben dar `OK` y el programa termina con `Todo bien.`
 | 9–12 | Registrar usuario, publicar alojamiento, reservar, cambiar estado |
 | 0 | Salir |
 
-## Reglas del código
+## Cómo lo hicimos
 
-- Comentarios en cada función: qué hace, qué recibe y qué devuelve.
-- Sin `using namespace std`, sin `new` ni `delete`.
-- Las operaciones de conjuntos están hechas a mano; `std::vector` solo guarda datos.
+- Comentamos cada función: qué hace, qué recibe y qué devuelve.
+- No usamos `using namespace std`, ni `new` ni `delete`.
+- Las operaciones de conjuntos las programamos a mano. `std::vector` lo usamos
+  solo para guardar los elementos (el profesor lo permitió); que no haya
+  repetidos y que el orden no importe lo controlamos nosotros en `Conjunto`.
 - Cada operación aplica el cambio, verifica R1 ∧ … ∧ R6 y, si alguna falla, lo deshace.

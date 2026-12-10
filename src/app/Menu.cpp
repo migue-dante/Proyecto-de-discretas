@@ -1,16 +1,17 @@
-// Menu.cpp: menú de consola de la simulación.
+// Menu.cpp: el menú de consola de la simulación.
 #include "app/Menu.h"
 #include <iostream>
 #include "app/DatosEjemplo.h"
 
-// Devuelve "sí" o "no" según el valor. Recibe: un booleano.
+// Pequeña ayuda para imprimir "sí" o "no" en vez de 1 o 0.
 static std::string siNo(bool v) { return v ? "sí" : "no"; }
 
-// Guarda la referencia a la plataforma. Recibe: la plataforma.
+// Guarda la referencia a la plataforma.
 Menu::Menu(Plataforma& p) : plataforma(p) {}
 
-// Muestra la pregunta y lee una línea completa (con espacios).
-// Recibe: la pregunta. Devuelve: lo que escribió el usuario.
+// Muestra la pregunta y lee la línea completa con getline, porque cin >> se
+// corta en el primer espacio y los nombres y descripciones tienen espacios.
+// Devuelve lo que escribió el usuario.
 std::string Menu::leerTexto(const std::string& pregunta) {
     std::cout << pregunta;
     std::string texto;
@@ -18,11 +19,11 @@ std::string Menu::leerTexto(const std::string& pregunta) {
     return texto;
 }
 
-// Muestra la pregunta y lee la línea completa como un entero positivo. Los
-// puntos y espacios se toman como separadores de miles ("180.000" = 180000);
-// cualquier otro carácter hace repetir la pregunta. Se leen como mucho 9
-// dígitos para que el número quepa en un int.
-// Recibe: la pregunta. Devuelve: el número leído (o 0 si se acabó la entrada).
+// Muestra la pregunta y lee la línea como un entero positivo. Los puntos y
+// espacios los tomamos como separadores de miles, porque en Colombia se
+// escribe "180.000"; cualquier otro carácter hace repetir la pregunta.
+// Leemos máximo 9 dígitos para que el número quepa en un int.
+// Devuelve el número leído, o 0 si se acabó la entrada.
 int Menu::leerEntero(const std::string& pregunta) {
     while (true) {
         std::cout << pregunta;
@@ -39,12 +40,12 @@ int Menu::leerEntero(const std::string& pregunta) {
     }
 }
 
-// Imprime el resultado de una operación. Recibe: el resultado.
+// Imprime el resultado de una operación con [OK] o [RECHAZADO] adelante.
 void Menu::mostrar(const Resultado& r) {
     std::cout << (r.esExito() ? "  [OK] " : "  [RECHAZADO] ") << r.getMensaje() << "\n";
 }
 
-// Lista los usuarios con sus atributos.
+// Opción 1: lista los usuarios con sus datos.
 void Menu::mostrarUsuarios() {
     std::cout << "\nUsuarios (U):\n";
     for (const Usuario& u : plataforma.getUsuarios()) {
@@ -53,7 +54,7 @@ void Menu::mostrarUsuarios() {
     }
 }
 
-// Lista los alojamientos con anf(l), cat(l), pre(l) y des(l).
+// Opción 2: lista los alojamientos con anfitrión, categoría, precio y descripción.
 void Menu::mostrarAlojamientos() {
     std::cout << "\nAlojamientos (L):\n";
     for (const Alojamiento& l : plataforma.getAlojamientos()) {
@@ -64,7 +65,7 @@ void Menu::mostrarAlojamientos() {
     }
 }
 
-// Lista las reservas como tuplas (hue, alo, ane, fec, est).
+// Opción 3: lista las reservas como tuplas (huésped, alojamiento, anfitrión, fecha, estado).
 void Menu::mostrarReservas() {
     std::cout << "\nReservas (R) como tuplas (huésped, alojamiento, anfitrión, fecha, estado):\n";
     for (const Reserva& r : plataforma.getReservas()) {
@@ -74,7 +75,7 @@ void Menu::mostrarReservas() {
     }
 }
 
-// Muestra los conjuntos por extensión y sus propiedades (criterios 1 y 2).
+// Opción 4: muestra los conjuntos por extensión y revisa sus propiedades.
 void Menu::mostrarConjuntos() {
     Conjunto U = plataforma.conjuntoUsuarios();
     Conjunto A = plataforma.anfitriones();
@@ -94,7 +95,7 @@ void Menu::mostrarConjuntos() {
     std::cout << "  |A| ≤ |L|: " << siNo(A.cardinalidad() <= plataforma.conjuntoAlojamientos().cardinalidad()) << "\n";
 }
 
-// Muestra las funciones del modelo y si son totales, inyectivas o sobreyectivas.
+// Opción 5: muestra las funciones y si son totales, inyectivas o sobreyectivas.
 void Menu::mostrarFunciones() {
     Conjunto U = plataforma.conjuntoUsuarios();
     Conjunto L = plataforma.conjuntoAlojamientos();
@@ -118,8 +119,8 @@ void Menu::mostrarFunciones() {
     std::cout << "  ane: R → U = " << ane.aTexto() << "\n";
     Funcion compuesta = anf.compuestaCon(alo);
     std::cout << "  anf ∘ alo = " << compuesta.aTexto() << "\n";
-    // Dos funciones son iguales si tienen los mismos pares: mismo tamaño y
-    // cada par de ane está en la compuesta.
+    // Para ver si ane y anf ∘ alo son la misma función comparamos sus pares:
+    // tienen que tener el mismo tamaño y cada par de ane tiene que estar en la otra.
     bool iguales = compuesta.cardinalidad() == ane.cardinalidad();
     for (const auto& par : ane.getPares()) {
         if (!compuesta.contiene(par.first, par.second)) iguales = false;
@@ -127,7 +128,7 @@ void Menu::mostrarFunciones() {
     std::cout << "  ¿ane = anf ∘ alo? (R5 con composición): " << siNo(iguales) << "\n";
 }
 
-// Muestra las relaciones del modelo y sus propiedades.
+// Opción 6: muestra las relaciones y sus propiedades.
 void Menu::mostrarRelaciones() {
     Relacion publica = plataforma.relacionPublica();
     Relacion seHospedo = plataforma.relacionSeHospedoCon();
@@ -142,7 +143,7 @@ void Menu::mostrarRelaciones() {
               << " · transitiva: " << siNo(seHospedo.esTransitiva()) << "\n";
 }
 
-// Verifica cada regla por separado y muestra su resultado.
+// Opción 7: revisa cada regla por separado y muestra si se cumple.
 void Menu::mostrarReglas() {
     std::cout << "\nReglas de integridad:\n";
     mostrar(plataforma.verificarAnfitrionRegistrado());
@@ -153,7 +154,7 @@ void Menu::mostrarReglas() {
     mostrar(plataforma.verificarSinDobleReserva());
 }
 
-// Ejecuta los intentos prohibidos del escenario y muestra por qué se rechazan.
+// Opción 8: hace los intentos prohibidos y muestra por qué se rechazó cada uno.
 void Menu::probarConflictos() {
     std::cout << "\nConflictos evitados:\n";
     for (const auto& intento : DatosEjemplo::probarConflictos(plataforma)) {
@@ -162,7 +163,7 @@ void Menu::probarConflictos() {
     }
 }
 
-// Pide los datos de un usuario y lo registra.
+// Opción 9: pide los datos de un usuario y lo registra.
 void Menu::registrarUsuario() {
     std::string id = leerTexto("  id (ej. u10): ");
     std::string nombre = leerTexto("  nombre: ");
@@ -171,7 +172,7 @@ void Menu::registrarUsuario() {
     mostrar(plataforma.registrarUsuario(id, nombre, correo, ubicacion));
 }
 
-// Pide los datos de un alojamiento y lo publica.
+// Opción 10: pide los datos de un alojamiento y lo publica.
 void Menu::publicarAlojamiento() {
     std::string id = leerTexto("  id (ej. l6): ");
     std::string anf = leerTexto("  id del anfitrión: ");
@@ -181,7 +182,7 @@ void Menu::publicarAlojamiento() {
     mostrar(plataforma.publicarAlojamiento(id, anf, cat, precio, des));
 }
 
-// Pide los datos de una reserva y la registra.
+// Opción 11: pide los datos de una reserva y la registra.
 void Menu::reservar() {
     std::string id = leerTexto("  id (ej. r8): ");
     std::string hue = leerTexto("  id del huésped: ");
@@ -190,8 +191,8 @@ void Menu::reservar() {
     mostrar(plataforma.reservar(id, hue, alo, fecha));
 }
 
-// Pide una reserva y el nuevo estado, y lo cambia. Solo acepta 1 o 2: si se
-// escribe otra cosa, vuelve a preguntar.
+// Opción 12: pide la reserva y el nuevo estado. Solo aceptamos 1 o 2; si
+// escriben otra cosa, volvemos a preguntar.
 void Menu::cambiarEstado() {
     std::string id = leerTexto("  id de la reserva: ");
     int op = leerEntero("  nuevo estado (1 = completada, 2 = cancelada): ");
@@ -204,7 +205,7 @@ void Menu::cambiarEstado() {
     mostrar(plataforma.cambiarEstado(id, nuevo));
 }
 
-// Ciclo principal del menú: muestra opciones y ejecuta la elegida hasta salir.
+// El ciclo del menú: muestra las opciones y ejecuta la elegida hasta que escriban 0.
 void Menu::ejecutar() {
     std::cout << "=== Plataforma tipo Airbnb · Matemáticas Discretas I · Grupo 52 ===\n";
     while (true) {
